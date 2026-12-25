@@ -30,7 +30,6 @@ photographs so the garment reads against the colourway panel; the artwork files 
 
 | File | Source |
 |---|---|
-| drop/hukum-art-front.webp, drop/hukum-art-back.webp | Owner-supplied print artwork |
 | drop/hukum-black-1.webp, drop/hukum-black-2.webp | Owner-supplied, washed black colourway |
 | drop/hukum-pine-1.webp, drop/hukum-pine-2.webp, drop/hukum-pine-back.webp | Owner-supplied, pine colourway |
 | drop/hukum-bone-back.webp | Owner-supplied, bone colourway |
@@ -41,6 +40,11 @@ cleared before publishing.
 
 **Content gaps:** there is no front-on photograph of the bone colourway and no back view
 of the washed black colourway. [NEEDS: both shots, so every colourway shows front and back.]
+
+The flat print artwork the owner supplied is **not published**. It was used to build the
+garment shots and the film and then removed from the site, because a flat, straight-on
+file of the print is the one thing a competitor could take and print themselves. The
+photographs show the print on the garment, which is what a buyer needs.
 
 The six garment-only shots were made in Kittl: the supplied artwork was cut out and placed
 on a studio t-shirt mockup, the garment was cut out of that render, and the cotton was

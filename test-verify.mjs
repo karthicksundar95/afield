@@ -238,10 +238,14 @@ async function product() {
   check('colourway name updates', (await p.textContent('.color-value')) === 'Pine');
   await p.click('.stage-next');
   check('next image moves the gallery', (await p.getAttribute('.stage img', 'src')).includes('pine-back'));
-  const artAt = await p.evaluate(() => findColor(findProduct('hukum'), 'pine').images.findIndex((i) => i.art));
-  await p.locator('.thumb').nth(artAt).click();
-  check('thumbnail opens the artwork', await p.$eval('.stage img', (i) => i.classList.contains('art')));
-  check('artwork gets a light stage', await p.$eval('.stage', (s) => getComputedStyle(s).backgroundColor === 'rgb(231, 224, 211)'));
+  // the flat print artwork is deliberately not published anywhere — it is the one asset a
+  // competitor could lift and print, and the garment shots already show what it looks like
+  const artOut = await p.evaluate(() => ({
+    inData: CATALOG.some((pr) => pr.colors.some((c) => c.images.some((i) => i.art || /hukum-art/.test(i.src)))),
+    onPage: document.querySelectorAll('[src*="hukum-art"], .artwork, .art-panel').length,
+  }));
+  check('the flat print artwork is not in the catalog', !artOut.inData);
+  check('the flat print artwork is not on the page', artOut.onPage === 0);
 
   await p.locator('.size-row input[value="XL"]').check();
   await p.click('.qty-up');

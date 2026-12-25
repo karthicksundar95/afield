@@ -74,7 +74,6 @@ if (pdp) {
     stageImg.alt = image.alt;
     stageImg.width = image.w;
     stageImg.height = image.h;
-    stageImg.classList.toggle('art', !!image.art);
     stageEl.classList.toggle('stage--photo', !!image.photo);
     stageEl.style.setProperty('--stage', image.stage || color.stage);
     $$('.thumb', thumbs).forEach((b, n) => b.setAttribute('aria-current', String(n === index)));
@@ -91,7 +90,6 @@ if (pdp) {
       button.setAttribute('aria-label', `View image ${i + 1}: ${image.alt}`);
       const img = document.createElement('img');
       Object.assign(img, { src: image.src, alt: '', width: image.w, height: image.h, loading: 'lazy' });
-      img.classList.toggle('art', !!image.art);
       button.append(img);
       button.addEventListener('click', () => show(i));
       thumbs.append(button);
@@ -176,9 +174,6 @@ if (pdp) {
     $('.pdp .added').textContent = `Added to bag — ${color.name}, size ${size}, ${qty}`;
   });
 
-  // the artwork panels belong to the printed drop only
-  const artwork = $('.artwork');
-  if (artwork) artwork.hidden = product.id !== 'hukum';
   $$('.related .card').forEach((c) => { c.hidden = c.dataset.id === product.id; });
 
   // The stage is flat colour behind a cut-out, or a photograph that fills it.

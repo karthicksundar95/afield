@@ -36,16 +36,6 @@ const HOME_COUNTRY = 'GB';
 const countryOf = (code) => COUNTRIES.find((c) => c[0] === code) || COUNTRIES[0];
 const currencyOf = (code) => countryOf(code)[2];
 
-const ART = {
-  front: {
-    src: 'assets/drop/hukum-art-front.webp', w: 815, h: 980, art: true, stage: '#e7e0d3',
-    alt: 'Front print artwork: HUKUM in brush lettering above an inked portrait on red brush strokes, ANIRUDH beneath',
-  },
-  back: {
-    src: 'assets/drop/hukum-art-back.webp', w: 823, h: 980, art: true, stage: '#e7e0d3',
-    alt: 'Back print artwork: HUKUM above three inked portraits on red brush strokes, ANIRUDH in large brush lettering beneath',
-  },
-};
 
 /* The live date and venue for the HUKUM drop. */
 const DROP = {
@@ -93,7 +83,6 @@ const CATALOG = [
             alt: 'The HUKUM tee in washed black, full back print, shown on its own' },
           { src: 'assets/drop/hukum-black-1.webp', w: 677, h: 1200, alt: 'Model wearing the HUKUM tee in washed black, front print' },
           { src: 'assets/drop/hukum-black-2.webp', w: 719, h: 1200, alt: 'Model wearing the HUKUM tee in washed black, standing in side light' },
-          ART.front, ART.back,
         ],
       },
       {
@@ -107,7 +96,6 @@ const CATALOG = [
           { src: 'assets/drop/hukum-pine-1.webp', w: 701, h: 1200, alt: 'Model wearing the HUKUM tee in pine, front print' },
           { src: 'assets/drop/hukum-pine-back.webp', w: 640, h: 1200, alt: 'Model seen from behind wearing the HUKUM tee in pine, full back print' },
           { src: 'assets/drop/hukum-pine-2.webp', w: 930, h: 1200, alt: 'Model seated wearing the HUKUM tee in pine' },
-          ART.front, ART.back,
         ],
       },
       {
@@ -119,7 +107,6 @@ const CATALOG = [
           { src: 'assets/drop/hukum-bone-back-flat.webp', small: 'assets/drop/hukum-bone-back-flat-620.webp', w: 900, h: 1200, flat: true,
             alt: 'The HUKUM tee in bone, full back print, shown on its own' },
           { src: 'assets/drop/hukum-bone-back.webp', w: 648, h: 1200, alt: 'Model seen from behind wearing the HUKUM tee in bone, full back print' },
-          ART.front, ART.back,
         ],
       },
     ],

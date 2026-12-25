@@ -59,7 +59,7 @@ svg { width: 16px; height: 16px; flex: none; }
 }
 .skip-link:focus { transform: none; }
 @supports (corner-shape: squircle) {
-  .tile, .card-media, .quick, .quick-image, .stage, .thumb, .line-media, .summary, .art-panel {
+  .tile, .card-media, .quick, .quick-image, .stage, .thumb, .line-media, .summary {
     corner-shape: squircle; border-radius: 48px;
   }
   .thumb, .line-media { border-radius: 26px; }
@@ -191,7 +191,6 @@ svg { width: 16px; height: 16px; flex: none; }
 @keyframes quick-in { from { opacity: 0; transform: translateY(28px) scale(.98); } }
 .quick-image { height: min(640px, 74dvh); padding: 28px; border-radius: 18px; background: var(--stage, var(--light)); overflow: hidden; }
 .quick-image img { width: 100%; height: 100%; object-fit: contain; }
-.quick-image img.art { mix-blend-mode: multiply; }
 .quick-image--photo { padding: 0; background: var(--panel); }
 .quick-image--photo img { object-fit: cover; }
 .quick-body { position: relative; display: flex; flex-direction: column; padding: 20px; }
