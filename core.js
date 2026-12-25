@@ -187,6 +187,32 @@ function paintBag() {
 }
 paintBag();
 
+/* ── Country and currency. The catalog prices in pence sterling; this decides what a
+   person reads. Every price in the markup carries data-price so it can be repainted. ── */
+const COUNTRY_KEY = 'afield-country';
+function setCountry(code, remember = true) {
+  COUNTRY = countryOf(code)[0];
+  if (remember) { try { store.setItem(COUNTRY_KEY, COUNTRY); } catch { /* blocked */ } }
+  document.documentElement.dataset.country = COUNTRY;
+  paintPrices();
+  $$('.country-picker select').forEach((sel) => { sel.value = COUNTRY; });
+  dispatchEvent(new Event('afield:country'));
+}
+function paintPrices() {
+  $$('[data-price]').forEach((el) => { el.textContent = money(Number(el.dataset.price)); });
+}
+$$('.country-picker').forEach((wrap) => {
+  const sel = wrap.querySelector('select');
+  sel.replaceChildren(...COUNTRIES.map(([code, name, currency]) => {
+    const o = document.createElement('option');
+    o.value = code;
+    o.textContent = `${name} — ${currency}`;
+    return o;
+  }));
+  sel.addEventListener('change', () => setCountry(sel.value));
+});
+setCountry(store.getItem(COUNTRY_KEY) || HOME_COUNTRY, false);
+
 /* ── Quick view ── */
 const quick = $('.quick');
 if (quick) {
@@ -207,6 +233,7 @@ if (quick) {
     $('.quick-code').textContent = `${product.code} · ${color.name}`;
     $('#quick-title').textContent = product.name;
     $('.quick-desc').textContent = product.blurb;
+    $('.quick-price').dataset.price = product.price;
     $('.quick-price').textContent = money(product.price);
     $('.quick-more').href = `product.html?p=${product.id}&c=${color.id}`;
     $('.quick .added').textContent = '';

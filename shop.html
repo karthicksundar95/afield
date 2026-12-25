@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Shop — AFIELD</title>
-    <meta name="description" content="The HUKUM drop: a fan tee printed front and back for the London live date, in three colourways.">
+    <meta name="description" content="The HUKUM tee: printed front and back for Anirudh at The O2 on 15 January 2027. Three colourways, one run.">
     <meta name="theme-color" content="#000000">
     <meta property="og:title" content="Shop — AFIELD">
-    <meta property="og:description" content="The HUKUM drop: a fan tee printed front and back for the London live date, in three colourways.">
+    <meta property="og:description" content="The HUKUM tee: printed front and back for Anirudh at The O2 on 15 January 2027. Three colourways, one run.">
     <meta property="og:type" content="website">
     <!-- [NEEDS: og:image as an absolute URL once the domain is known] -->
     <script>document.documentElement.classList.add('js')</script>
@@ -24,7 +24,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <a class="wordmark" href="index.html" aria-label="AFIELD home"><span class="wordmark-stem">af</span>ield</a>
+      <a class="wordmark" href="index.html" aria-label="AFIELD home"><span class="wordmark-af">af</span><span class="wordmark-rest">ield</span></a>
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="shop.html" aria-current="page">Shop</a>
         <a href="index.html#stories">Stories</a>
@@ -51,9 +51,9 @@
         <div class="heat" data-depth="-.1" aria-hidden="true"><i></i><i></i><i></i></div>
 
         <div class="drop-copy">
-          <p class="eyebrow">The HUKUM drop — limited run</p>
           <h1 id="drop-title" class="reveal" data-fit><span>HUKUM.</span></h1>
-          <p>Printed front and back for the London live date. Garment-dyed heavyweight cotton, boxy oversized cut, three colourways.</p>
+          <p class="drop-lead">Anirudh is playing The O2. Twenty thousand of us, one room, every word screamed back at him. Don't turn up in whatever was on the chair — turn up in this.</p>
+          <p>Printed front and back. Three colourways. One run for the night, then it's gone.</p>
           <dl class="drop-meta">
             <div><dt>Live date</dt><dd><time datetime="2027-01-15">15.01.2027</time></dd></div>
             <div><dt>Venue</dt><dd>The O2, Greenwich · London</dd></div>
@@ -62,7 +62,7 @@
         </div>
 
         <div class="drop-stage">
-          <div class="drop-figure" data-depth=".06">
+          <a class="drop-figure" data-depth=".06" href="product.html?p=hukum&amp;c=black">
             <img class="is-on" data-colorway="black" src="assets/drop/hukum-black-1.webp"
                  srcset="assets/drop/hukum-black-1-620.webp 350w, assets/drop/hukum-black-1.webp 677w"
                  sizes="(max-width: 900px) 62vw, 34vw" width="677" height="1200" fetchpriority="high"
@@ -75,7 +75,8 @@
                  srcset="assets/drop/hukum-bone-back-620.webp 335w, assets/drop/hukum-bone-back.webp 648w"
                  sizes="(max-width: 900px) 62vw, 34vw" width="648" height="1200" loading="lazy"
                  alt="The HUKUM tee in bone, full back print">
-          </div>
+            <span class="drop-figure-cue">See the tee <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
           <div class="drop-colors" role="group" aria-label="Preview a colourway">
             <button type="button" data-colorway="black" aria-pressed="true" style="--c:#232020"><span>Washed Black</span></button>
             <button type="button" data-colorway="pine" aria-pressed="false" style="--c:#4c6560"><span>Pine</span></button>
@@ -84,13 +85,13 @@
         </div>
       </section>
 
-      <div class="ticker" aria-hidden="true"><p><span>HUKUM · 15.01.2027 · THE O2 GREENWICH · LIMITED RUN · </span><span>HUKUM · 15.01.2027 · THE O2 GREENWICH · LIMITED RUN · </span></p></div>
+      <div class="ticker" aria-hidden="true"><p><span>HUKUM · 15.01.2027 · THE O2 GREENWICH · SEE YOU DOWN THE FRONT · </span><span>HUKUM · 15.01.2027 · THE O2 GREENWICH · SEE YOU DOWN THE FRONT · </span></p></div>
 
       <!-- THE DROP: one tile per colourway -->
       <section class="catalog" id="catalog" aria-labelledby="catalog-title">
         <div class="catalog-head">
-          <h2 id="catalog-title" class="reveal">Three<br>colourways.</h2>
-          <p class="note">One tee, AF-05, printed front and back. Prices in Japanese yen. [NEEDS: the currency and tax treatment for a UK drop.]</p>
+          <h2 id="catalog-title" class="reveal">Pick your<br>colour.</h2>
+          <p class="note">Same tee, same print, three ways to wear it. Sizes S to XXL, cut boxy on purpose. Prices change with the country in the footer. [NEEDS: tax and duty treatment per country before launch.]</p>
         </div>
 
         <div class="grid grid--drop">
@@ -103,7 +104,7 @@
               <button type="button" class="card-quick" data-quick="hukum" data-color="black">Quick view</button>
             </div>
             <div class="card-body">
-              <div class="card-title"><h3><a href="product.html?p=hukum&amp;c=black">HUKUM Tee — Washed Black</a></h3><span class="price">¥9,800</span></div>
+              <div class="card-title"><h3><a href="product.html?p=hukum&amp;c=black">HUKUM Tee — Washed Black</a></h3><span class="price" data-price="899">£8.99</span></div>
               <div class="card-sub"><span>AF-05</span><span class="swatches" aria-label="Washed Black"><span class="swatch" style="--c:#232020"></span></span></div>
             </div>
           </article>
@@ -117,7 +118,7 @@
               <button type="button" class="card-quick" data-quick="hukum" data-color="pine">Quick view</button>
             </div>
             <div class="card-body">
-              <div class="card-title"><h3><a href="product.html?p=hukum&amp;c=pine">HUKUM Tee — Pine</a></h3><span class="price">¥9,800</span></div>
+              <div class="card-title"><h3><a href="product.html?p=hukum&amp;c=pine">HUKUM Tee — Pine</a></h3><span class="price" data-price="899">£8.99</span></div>
               <div class="card-sub"><span>AF-05</span><span class="swatches" aria-label="Pine"><span class="swatch" style="--c:#4c6560"></span></span></div>
             </div>
           </article>
@@ -131,7 +132,7 @@
               <button type="button" class="card-quick" data-quick="hukum" data-color="bone">Quick view</button>
             </div>
             <div class="card-body">
-              <div class="card-title"><h3><a href="product.html?p=hukum&amp;c=bone">HUKUM Tee — Bone</a></h3><span class="price">¥9,800</span></div>
+              <div class="card-title"><h3><a href="product.html?p=hukum&amp;c=bone">HUKUM Tee — Bone</a></h3><span class="price" data-price="899">£8.99</span></div>
               <div class="card-sub"><span>AF-05</span><span class="swatches" aria-label="Bone"><span class="swatch" style="--c:#e8e1d0"></span></span></div>
             </div>
           </article>
@@ -142,7 +143,7 @@
       <section class="catalog range" id="range" aria-labelledby="range-title">
         <div class="catalog-head">
           <h2 id="range-title" class="reveal">The rest<br>of AFIELD.</h2>
-          <p class="note">Carried year round, printed with nothing.</p>
+          <p class="note">No print, no tour date, no expiry. The pieces we make every season.</p>
         </div>
 
         <div class="grid">
@@ -155,7 +156,7 @@
               <button type="button" class="card-quick" data-quick="af-03">Quick view</button>
             </div>
             <div class="card-body">
-              <div class="card-title"><h3><a href="product.html?p=af-03">Field Jacket</a></h3><span class="price">¥38,000</span></div>
+              <div class="card-title"><h3><a href="product.html?p=af-03">Field Jacket</a></h3><span class="price" data-price="18900">£189.00</span></div>
               <div class="card-sub"><span>AF-03</span><span class="swatches" aria-label="1 colourway"><span class="swatch" style="--c:#8a8a5c"></span></span></div>
             </div>
           </article>
@@ -169,7 +170,7 @@
               <button type="button" class="card-quick" data-quick="af-01">Quick view</button>
             </div>
             <div class="card-body">
-              <div class="card-title"><h3><a href="product.html?p=af-01">Heavyweight Tee</a></h3><span class="price">¥8,500</span></div>
+              <div class="card-title"><h3><a href="product.html?p=af-01">Heavyweight Tee</a></h3><span class="price" data-price="899">£8.99</span></div>
               <div class="card-sub"><span>AF-01</span><span class="swatches" aria-label="1 colourway"><span class="swatch" style="--c:#232020"></span></span></div>
             </div>
           </article>
@@ -183,7 +184,7 @@
               <button type="button" class="card-quick" data-quick="af-02">Quick view</button>
             </div>
             <div class="card-body">
-              <div class="card-title"><h3><a href="product.html?p=af-02">Wide Leg Trouser</a></h3><span class="price">¥18,000</span></div>
+              <div class="card-title"><h3><a href="product.html?p=af-02">Wide Leg Trouser</a></h3><span class="price" data-price="8900">£89.00</span></div>
               <div class="card-sub"><span>AF-02</span><span class="swatches" aria-label="1 colourway"><span class="swatch" style="--c:#e8e1d0"></span></span></div>
             </div>
           </article>
@@ -197,7 +198,7 @@
               <button type="button" class="card-quick" data-quick="af-04">Quick view</button>
             </div>
             <div class="card-body">
-              <div class="card-title"><h3><a href="product.html?p=af-04">Utility Pack</a></h3><span class="price">¥14,500</span></div>
+              <div class="card-title"><h3><a href="product.html?p=af-04">Utility Pack</a></h3><span class="price" data-price="6900">£69.00</span></div>
               <div class="card-sub"><span>AF-04</span><span class="swatches" aria-label="1 colourway"><span class="swatch" style="--c:#8d8d8d"></span></span></div>
             </div>
           </article>
@@ -230,7 +231,12 @@
         <a href="index.html#stories">Stories</a>
         <a href="index.html#about">About</a>
       </nav>
-      <p>Made to move beyond.</p>
+      <form class="country-picker" aria-label="Delivery country">
+        <label for="country">Ship to</label>
+        <select id="country" name="country">
+          <option value="GB">United Kingdom — GBP</option>
+        </select>
+      </form>
     </footer>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">

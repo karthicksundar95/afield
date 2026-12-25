@@ -51,6 +51,17 @@
 - Wordmark reset lower case in branding orange with the AF underscored; the sign-off mark
   is the same wordmark at scale, filled with a travelling brushed-metal sheen.
 
+## Revised 2026-12-25 — currency, identity and copy
+- Prices moved to pence sterling with a country picker in the footer (13 countries, 9
+  currencies, choice remembered in `localStorage`). Tees are £8.99; the other three were
+  converted from their yen placeholders. Rates are hand-fixed — see README.
+- Wordmark redrawn as an `af` squircle lockup rather than an underlined word, and the
+  sign-off mark follows it.
+- Drop copy rewritten as a pitch to people going to the show, not a spec sheet. The
+  "limited run" eyebrow is gone.
+- The banner garment is now a link to the colourway it is showing, and the banner
+  degrades to a single still image without scripting.
+
 ## Redirects
 - `#collection` → `/shop.html`
 - `#story` → `/stories.html`

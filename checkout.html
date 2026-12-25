@@ -24,7 +24,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <a class="wordmark" href="index.html" aria-label="AFIELD home"><span class="wordmark-stem">af</span>ield</a>
+      <a class="wordmark" href="index.html" aria-label="AFIELD home"><span class="wordmark-af">af</span><span class="wordmark-rest">ield</span></a>
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="shop.html">Shop</a>
         <a href="index.html#stories">Stories</a>
@@ -108,9 +108,9 @@
         <aside class="summary" aria-labelledby="summary-title">
           <h2 id="summary-title">Summary</h2>
           <div class="sum-row"><span>Items</span><span class="sum-items">0 items</span></div>
-          <div class="sum-row"><span>Subtotal</span><span class="sum-subtotal price">¥0</span></div>
+          <div class="sum-row"><span>Subtotal</span><span class="sum-subtotal price" data-price="0">£0.00</span></div>
           <div class="sum-row sum-row--muted"><span>Shipping</span><span>Not set</span></div>
-          <div class="sum-row sum-row--total"><span>Total</span><span class="sum-total price">¥0</span></div>
+          <div class="sum-row sum-row--total"><span>Total</span><span class="sum-total price" data-price="0">£0.00</span></div>
           <button type="button" class="button button--wide" disabled aria-describedby="pay-why">Pay <svg aria-hidden="true"><use href="#arrow"/></svg></button>
           <p class="note" id="pay-why">Checkout isn't connected on this preview. The total excludes shipping.</p>
         </aside>
@@ -138,7 +138,12 @@
         <a href="index.html#stories">Stories</a>
         <a href="index.html#about">About</a>
       </nav>
-      <p>Made to move beyond.</p>
+      <form class="country-picker" aria-label="Delivery country">
+        <label for="country">Ship to</label>
+        <select id="country" name="country">
+          <option value="GB">United Kingdom — GBP</option>
+        </select>
+      </form>
     </footer>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">

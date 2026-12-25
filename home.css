@@ -105,24 +105,29 @@
 .closing { position: relative; isolation: isolate; overflow: hidden; height: clamp(720px, 70vw, 1080px); padding: clamp(72px, 9vw, 144px) var(--pad) 0; }
 .closing-copy { position: relative; z-index: 4; max-width: 640px; }
 .closing-copy p { margin: 24px 0 28px; max-width: 30ch; }
-/* The sign-off mark is the wordmark at scale, filled with brushed metal that a
-   highlight travels across — the gradient moves, the type does not. */
+/* The sign-off mark is the header lockup at scale: the AF slab in solid orange, IELD
+   filled with brushed metal that a highlight travels across. */
 .closing-mark {
-  position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: .19em;
-  font-size: min(26vw, 500px); font-weight: 900; font-stretch: 112%; letter-spacing: -.055em;
+  position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: .1em;
+  font-size: min(25vw, 480px); font-weight: 900; font-stretch: 108%; letter-spacing: -.05em;
   line-height: .74; white-space: nowrap; text-transform: lowercase;
 }
-.closing-mark span {
-  display: inline-block;
-  background-image: var(--chrome); background-size: 260% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+.closing-mark span { display: inline-flex; align-items: stretch; }
+.closing-mark .mark-af {
+  position: relative; display: flex; align-items: center; overflow: hidden;
+  padding: .07em .1em .11em .08em; border-radius: .2em; corner-shape: squircle;
+  background: var(--orange); color: var(--black); font-style: normal;
+}
+.closing-mark .mark-af::after {
+  content: ''; position: absolute; inset: 0; mix-blend-mode: overlay; opacity: .55;
+  background-image: linear-gradient(104deg, transparent 38%, #fff 46%, transparent 54%);
+  background-size: 260% 100%;
   animation: sheen 9s linear infinite;
 }
-/* The rule under the AF is its own box, so it carries its own highlight. */
-.closing-mark .wordmark-stem { display: inline-block; }
-.closing-mark .wordmark-stem::after {
-  top: calc(100% + .035em); bottom: auto; height: .1em; border-radius: 0;
-  background-image: var(--chrome); background-size: 1100% 100%;
+.closing-mark .mark-rest {
+  padding-left: .08em; font-style: normal;
+  background-image: var(--chrome); background-size: 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: sheen 9s linear infinite;
 }
 @keyframes sheen { from { background-position: 150% 0; } to { background-position: -150% 0; } }
@@ -166,7 +171,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .closing-mark span, .closing-mark .wordmark-stem::after { animation: none; background-position: 42% 0; }
+  .closing-mark .mark-rest, .closing-mark .mark-af::after { animation: none; background-position: 42% 0; }
   .js .tile { opacity: 1; translate: none; }
   .tile-quick { opacity: 1; translate: none; }
 }

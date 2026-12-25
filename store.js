@@ -14,6 +14,9 @@ if (dropBanner) {
     dropBanner.style.setProperty('--g2', g2);
     dropBanner.style.setProperty('--g3', g3);
     figures.forEach((img) => img.classList.toggle('is-on', img.dataset.colorway === color.id));
+    const link = $('.drop-figure', dropBanner);
+    link.href = `product.html?p=${drop.id}&c=${color.id}`;
+    link.setAttribute('aria-label', `${drop.name}, ${color.name} — see the product`);
     $$('.drop-colors button', dropBanner).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.colorway === color.id)));
   };
   $('.drop-colors', dropBanner).addEventListener('click', (e) => {
@@ -92,6 +95,7 @@ if (pdp) {
   $('.crumb-current').textContent = product.name;
   $('.pdp-code').textContent = product.code;
   $('#pdp-title').textContent = product.name;
+  $('.pdp-price').dataset.price = product.price;
   $('.pdp-price').textContent = money(product.price);
   $('.pdp-blurb').textContent = product.blurb;
 
@@ -222,6 +226,7 @@ if (checkout) {
       end.className = 'line-end';
       const price = document.createElement('p');
       price.className = 'line-price price';
+      price.dataset.price = product.price * line.qty;
       price.textContent = money(product.price * line.qty);
       end.append(price);
 
@@ -231,9 +236,14 @@ if (checkout) {
 
     const subtotal = bagTotal();
     $('.sum-items').textContent = `${bagCount()} item${bagCount() === 1 ? '' : 's'}`;
-    $('.sum-subtotal').textContent = money(subtotal);
-    $('.sum-total').textContent = money(subtotal);
+    for (const el of [$('.sum-subtotal'), $('.sum-total')]) {
+      el.dataset.price = subtotal;
+      el.textContent = money(subtotal);
+    }
   };
+
+  // a change of country repaints every price, these included
+  addEventListener('afield:country', render);
 
   linesEl.addEventListener('click', (e) => {
     const row = e.target.closest('.line');

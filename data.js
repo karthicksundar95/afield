@@ -1,5 +1,40 @@
 /* AFIELD catalog: one source of truth for the listing, product and checkout pages.
-   Prices and garment specs are placeholders. See README.md before launch. */
+   Prices are held in pence sterling and converted for display. Garment specs are
+   placeholders. See README.md before launch. */
+
+/* [NEEDS: live FX. These rates were fixed by hand and will drift — a shop must price in
+   each currency itself, or convert at the rate it settles at.] */
+const MONEY = {
+  GBP: { rate: 1,    step: 0.01 },
+  EUR: { rate: 1.17, step: 0.01 },
+  USD: { rate: 1.27, step: 0.01 },
+  CAD: { rate: 1.73, step: 0.01 },
+  AUD: { rate: 1.93, step: 0.01 },
+  AED: { rate: 4.66, step: 0.01 },
+  SGD: { rate: 1.71, step: 0.01 },
+  INR: { rate: 106,  step: 1 },
+  JPY: { rate: 191,  step: 1 },
+};
+
+/* Where we ship, and what each country pays in. */
+const COUNTRIES = [
+  ['GB', 'United Kingdom', 'GBP'],
+  ['IE', 'Ireland', 'EUR'],
+  ['DE', 'Germany', 'EUR'],
+  ['FR', 'France', 'EUR'],
+  ['NL', 'Netherlands', 'EUR'],
+  ['ES', 'Spain', 'EUR'],
+  ['US', 'United States', 'USD'],
+  ['CA', 'Canada', 'CAD'],
+  ['AU', 'Australia', 'AUD'],
+  ['AE', 'United Arab Emirates', 'AED'],
+  ['SG', 'Singapore', 'SGD'],
+  ['IN', 'India', 'INR'],
+  ['JP', 'Japan', 'JPY'],
+];
+const HOME_COUNTRY = 'GB';
+const countryOf = (code) => COUNTRIES.find((c) => c[0] === code) || COUNTRIES[0];
+const currencyOf = (code) => countryOf(code)[2];
 
 const ART = {
   front: {
@@ -28,7 +63,7 @@ const CATALOG = [
     code: 'AF-05',
     name: 'HUKUM Oversized Tee',
     category: 'tees',
-    price: 9800,
+    price: 899,
     featured: true,
     blurb: 'Garment-dyed heavyweight cotton, boxy oversized cut, screen printed front and back.',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
@@ -69,7 +104,7 @@ const CATALOG = [
     ],
   },
   {
-    id: 'af-03', code: 'AF-03', name: 'Field Jacket', category: 'outerwear', price: 38000,
+    id: 'af-03', code: 'AF-03', name: 'Field Jacket', category: 'outerwear', price: 18900,
     blurb: 'Waxed cotton canvas. Five pockets. Removable liner.',
     sizes: ['S', 'M', 'L', 'XL'],
     specs: [
@@ -81,7 +116,7 @@ const CATALOG = [
         alt: 'Close crop of a hand drawing up the zip of an olive field jacket in low light' }] }],
   },
   {
-    id: 'af-01', code: 'AF-01', name: 'Heavyweight Tee', category: 'tees', price: 8500,
+    id: 'af-01', code: 'AF-01', name: 'Heavyweight Tee', category: 'tees', price: 899,
     blurb: '360gsm cotton. Dropped shoulder. Garment washed.',
     sizes: ['S', 'M', 'L', 'XL'],
     specs: [
@@ -93,7 +128,7 @@ const CATALOG = [
         alt: 'Man in a black heavyweight tee against a near-black studio wall' }] }],
   },
   {
-    id: 'af-02', code: 'AF-02', name: 'Wide Leg Trouser', category: 'bottoms', price: 18000,
+    id: 'af-02', code: 'AF-02', name: 'Wide Leg Trouser', category: 'bottoms', price: 8900,
     blurb: 'Japanese linen blend. Relaxed, tapered hem.',
     sizes: ['S', 'M', 'L', 'XL'],
     specs: [
@@ -105,7 +140,7 @@ const CATALOG = [
         alt: 'Seated figure in bone wide leg trousers against a black backdrop' }] }],
   },
   {
-    id: 'af-04', code: 'AF-04', name: 'Utility Pack', category: 'accessories', price: 14500,
+    id: 'af-04', code: 'AF-04', name: 'Utility Pack', category: 'accessories', price: 6900,
     blurb: 'Waxed canvas roll top. Padded back. Inner zip pocket.',
     sizes: ['One size'],
     specs: [
@@ -122,7 +157,18 @@ const CATEGORIES = [
   ['all', 'All'], ['tees', 'Tees'], ['outerwear', 'Outerwear'], ['bottoms', 'Bottoms'], ['accessories', 'Accessories'],
 ];
 
-const money = (n) => '¥' + n.toLocaleString('en-US');
+/* Prices are pence sterling everywhere in this file; money() is the only place they
+   become a currency a person reads. */
+let COUNTRY = HOME_COUNTRY;
+const money = (pence, country = COUNTRY) => {
+  const currency = currencyOf(country);
+  const { rate, step } = MONEY[currency];
+  const value = Math.round((pence / 100) * rate / step) * step;
+  const places = step < 1 ? 2 : 0;
+  return new Intl.NumberFormat('en-GB', {
+    style: 'currency', currency, minimumFractionDigits: places, maximumFractionDigits: places,
+  }).format(value);
+};
 const findProduct = (id) => CATALOG.find((p) => p.id === id);
 const findColor = (product, id) => product.colors.find((c) => c.id === id) || product.colors[0];
 /* The drop reads as three tiles, one per colourway, not one product. */

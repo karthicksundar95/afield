@@ -16,6 +16,17 @@
 | Mesh gradient, noise grain | Glow behind the hero and closing figures; grain prevents banding |
 | Colour-reactive gradient | The drop banner's mesh takes the colourway it is showing, eased through `@property` custom properties |
 | Brushed-metal sheen | The sign-off mark is filled with a chrome gradient that travels across it |
+
+**Wordmark:** a two-part lockup — `af` held in a solid orange squircle, `ield` set against
+it in white. The squircle is the shape the whole site is built from, so the mark is made of
+the system rather than applied to it. It stands on its own in the header: no pill, no menu
+icon attached. The sign-off mark at the foot of the home page is the same lockup at scale,
+with `ield` filled in brushed metal and a highlight travelling across both parts.
+
+**Money:** the catalog prices in pence sterling and nothing else. `money()` is the only
+place a price becomes a currency a person reads, and the country picker in the footer is
+the only thing that changes it. Every price in the markup carries `data-price` so a change
+of country repaints the page without a reload.
 | Duotone / gradient map | Hero photo |
 | Halftone | Manifesto portrait only |
 | Bento, squircle | Collection (squircle where the browser supports it, rounded elsewhere) |

@@ -24,7 +24,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <a class="wordmark" href="index.html" aria-label="AFIELD home"><span class="wordmark-stem">af</span>ield</a>
+      <a class="wordmark" href="index.html" aria-label="AFIELD home"><span class="wordmark-af">af</span><span class="wordmark-rest">ield</span></a>
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="shop.html">Shop</a>
         <a href="index.html#stories">Stories</a>
@@ -68,7 +68,7 @@
         <div class="pdp-info">
           <p class="pdp-code">AF-05</p>
           <h1 id="pdp-title">HUKUM Oversized Tee</h1>
-          <p class="pdp-price price">¥9,800</p>
+          <p class="pdp-price price" data-price="899">£8.99</p>
           <p class="pdp-blurb">Garment-dyed heavyweight cotton, boxy oversized cut, screen printed front and back.</p>
 
           <fieldset class="colors-field">
@@ -122,7 +122,7 @@
                    sizes="(max-width: 767px) 50vw, 25vw" width="900" height="1200" loading="lazy" alt="Close crop of a hand drawing up the zip of an olive field jacket in low light">
               <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
             </div>
-            <div class="card-body"><div class="card-title"><h3><a href="product.html?p=af-03">Field Jacket</a></h3><span class="price">¥38,000</span></div><div class="card-sub"><span>AF-03</span></div></div>
+            <div class="card-body"><div class="card-title"><h3><a href="product.html?p=af-03">Field Jacket</a></h3><span class="price" data-price="18900">£189.00</span></div><div class="card-sub"><span>AF-03</span></div></div>
           </article>
           <article class="card card--photo" data-id="af-01" style="--i:1">
             <div class="card-media">
@@ -130,7 +130,7 @@
                    sizes="(max-width: 767px) 50vw, 25vw" width="900" height="1200" loading="lazy" alt="Man in a black heavyweight tee against a near-black studio wall">
               <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
             </div>
-            <div class="card-body"><div class="card-title"><h3><a href="product.html?p=af-01">Heavyweight Tee</a></h3><span class="price">¥8,500</span></div><div class="card-sub"><span>AF-01</span></div></div>
+            <div class="card-body"><div class="card-title"><h3><a href="product.html?p=af-01">Heavyweight Tee</a></h3><span class="price" data-price="899">£8.99</span></div><div class="card-sub"><span>AF-01</span></div></div>
           </article>
           <article class="card card--photo" data-id="af-04" style="--i:2">
             <div class="card-media">
@@ -138,7 +138,7 @@
                    sizes="(max-width: 767px) 50vw, 25vw" width="900" height="1200" loading="lazy" alt="Roll top utility pack on a stand in a dark studio">
               <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
             </div>
-            <div class="card-body"><div class="card-title"><h3><a href="product.html?p=af-04">Utility Pack</a></h3><span class="price">¥14,500</span></div><div class="card-sub"><span>AF-04</span></div></div>
+            <div class="card-body"><div class="card-title"><h3><a href="product.html?p=af-04">Utility Pack</a></h3><span class="price" data-price="6900">£69.00</span></div><div class="card-sub"><span>AF-04</span></div></div>
           </article>
           <article class="card card--photo" data-id="af-02" style="--i:3">
             <div class="card-media">
@@ -146,7 +146,7 @@
                    sizes="(max-width: 767px) 50vw, 25vw" width="900" height="1200" loading="lazy" alt="Seated figure in bone wide leg trousers against a black backdrop">
               <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
             </div>
-            <div class="card-body"><div class="card-title"><h3><a href="product.html?p=af-02">Wide Leg Trouser</a></h3><span class="price">¥18,000</span></div><div class="card-sub"><span>AF-02</span></div></div>
+            <div class="card-body"><div class="card-title"><h3><a href="product.html?p=af-02">Wide Leg Trouser</a></h3><span class="price" data-price="8900">£89.00</span></div><div class="card-sub"><span>AF-02</span></div></div>
           </article>
         </div>
       </section>
@@ -159,7 +159,12 @@
         <a href="index.html#stories">Stories</a>
         <a href="index.html#about">About</a>
       </nav>
-      <p>Made to move beyond.</p>
+      <form class="country-picker" aria-label="Delivery country">
+        <label for="country">Ship to</label>
+        <select id="country" name="country">
+          <option value="GB">United Kingdom — GBP</option>
+        </select>
+      </form>
     </footer>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">

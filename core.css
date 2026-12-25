@@ -73,20 +73,23 @@ svg { width: 16px; height: 16px; flex: none; }
 }
 .site-header.away:not(:focus-within) { transform: translateY(-110%); }
 .site-header > * { pointer-events: auto; }
-/* The wordmark is set lower case in branding orange, with the AF of the product
-   codes underscored. No chrome around it: the menu button stands on its own. */
+/* The wordmark is a two-part lockup: AF held in a solid orange squircle, IELD set
+   against it. The squircle is the shape the whole site is built from, and holding the
+   AF in it keeps the joke without leaning on a rule under the letters. */
 .wordmark {
-  justify-self: start; display: flex; align-items: center; min-height: 44px;
-  padding-right: 4px;
-  font-weight: 900; font-stretch: 112%; font-size: 27px; letter-spacing: -.045em;
-  line-height: 1; text-transform: lowercase; color: var(--orange);
+  justify-self: start; display: flex; align-items: stretch; min-height: 44px;
+  font-weight: 900; font-stretch: 108%; font-size: 26px; letter-spacing: -.045em;
+  line-height: 1; text-transform: lowercase; color: var(--white);
 }
-.wordmark:hover { color: var(--flame); }
-.wordmark-stem { position: relative; }
-.wordmark-stem::after {
-  content: ''; position: absolute; left: 0; right: -.02em; bottom: -.1em;
-  height: .13em; border-radius: .02em; background: currentColor;
+.wordmark-af, .wordmark-rest { display: flex; align-items: center; }
+.wordmark-af {
+  padding: .1em .2em .14em .18em; border-radius: .28em; corner-shape: squircle;
+  background: var(--orange); color: var(--black);
+  transition: background .3s, letter-spacing .4s var(--out);
 }
+.wordmark-rest { padding-left: .12em; }
+.wordmark:hover .wordmark-af { background: var(--white); }
+
 .header-end { justify-self: end; display: flex; align-items: center; gap: 8px; }
 .desktop-nav, .menu-toggle, .bag-link {
   border: 1px solid rgb(255 255 255 / .16); border-radius: 99px;
@@ -204,7 +207,17 @@ svg { width: 16px; height: 16px; flex: none; }
 .footer nav { display: flex; }
 .footer nav a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; }
 .footer nav a:hover { color: var(--orange); }
-.footer > p:last-child { text-align: right; }
+/* Country picker: the only control in the footer, so it carries its own chrome. */
+.country-picker { justify-self: end; display: flex; align-items: center; gap: 10px; }
+.country-picker label { font-size: 13px; }
+.country-picker select {
+  min-height: 44px; padding: 0 34px 0 14px; border: 1px solid var(--dark); border-radius: 99px;
+  background: var(--panel) no-repeat right 14px center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23a7a7a7' stroke-width='1.6'/%3E%3C/svg%3E");
+  color: var(--white); font: inherit; font-size: 14px; cursor: pointer; appearance: none;
+}
+.country-picker select:hover { border-color: var(--light); }
+.country-picker select:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
 
 @media (max-width: 767px) {
   .desktop-nav { display: none; }
@@ -218,7 +231,7 @@ svg { width: 16px; height: 16px; flex: none; }
   .mobile-menu a:active { color: var(--orange); }
   .footer { grid-template-columns: 1fr; gap: 8px; }
   .footer nav { margin-left: -14px; }
-  .footer > p:last-child { text-align: left; }
+  .country-picker { justify-self: start; }
   .quick[open] { grid-template-columns: 1fr; }
   .quick-image { height: 42dvh; }
   .quick-body { padding: 12px 8px; }

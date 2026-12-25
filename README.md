@@ -38,6 +38,10 @@ split into `core` + `home`), and the older `base.css` and `tokens.css`. Safe to 
 
 ## Clear these rights before publishing
 
+Prices are held in pence sterling in `data.js` and converted for display. **The exchange
+rates are fixed placeholders** and will drift: a real shop prices in each currency itself,
+or converts at the rate it settles at. Tax and duty are not handled at all.
+
 The HUKUM artwork carries the name and likeness of a real, living performer, and the
 page names a real venue. Before this is published or takes any money, get written
 confirmation that you hold:

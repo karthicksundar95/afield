@@ -169,9 +169,19 @@ async function product() {
   await p.waitForTimeout(500);
   check('checkout shows the line', (await p.locator('.line').count()) === 1);
   check('checkout names the colourway and size', (await p.textContent('.line-meta')).includes('Pine · Size XL'));
-  check('checkout totals the line', (await p.textContent('.sum-subtotal')) === '¥19,600');
+  check('checkout totals the line', (await p.textContent('.sum-subtotal')) === '£17.98');
   await p.click('.line .step[data-step="1"]');
-  check('checkout quantity updates the total', await settles(p, () => document.querySelector('.sum-total').textContent === '¥29,400'));
+  check('checkout quantity updates the total', await settles(p, () => document.querySelector('.sum-total').textContent === '£26.97'));
+
+  // a change of country repriced the whole page, bag total included
+  await p.selectOption('.country-picker select', 'IN');
+  check('country change reprices the bag', await settles(p, () => document.querySelector('.sum-total').textContent.startsWith('₹')));
+  check('country change reprices the lines', (await p.textContent('.line-price')).startsWith('₹'));
+  await p.reload({ waitUntil: 'networkidle' });
+  await p.waitForTimeout(400);
+  check('the chosen country is remembered', (await p.inputValue('.country-picker select')) === 'IN');
+  await p.selectOption('.country-picker select', 'GB');
+  check('switching back restores sterling', await settles(p, () => document.querySelector('.sum-total').textContent === '£26.97'));
   const spill = await p.$$eval('.line-media', (frames) => frames.flatMap((f) => {
     const img = f.querySelector('img');
     const a = f.getBoundingClientRect(), b = img.getBoundingClientRect();
