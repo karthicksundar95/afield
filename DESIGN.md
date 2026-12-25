@@ -15,6 +15,7 @@
 | Kinetic type, variable font, stagger | Hero lines enter in sequence and gain weight; manifesto weight follows scroll |
 | Mesh gradient, noise grain | Glow behind the hero and closing figures; grain prevents banding |
 | Colour-reactive gradient | The drop banner's mesh takes the colourway it is showing, eased through `@property` custom properties |
+| Film that dissolves into the page | The banner clip was shot on a near-black plate and is masked with a soft radial, so it has no frame; the mesh behind it follows the clip's own timeline |
 | Brushed-metal sheen | The sign-off mark is filled with a chrome gradient that travels across it |
 
 **Wordmark:** a two-part lockup — `af` held in a solid orange squircle, `ield` set against

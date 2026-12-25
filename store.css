@@ -38,6 +38,21 @@
 }
 .drop-figure-cue svg { width: 14px; height: 14px; }
 .drop-figure:hover .drop-figure-cue, .drop-figure:focus-visible .drop-figure-cue { opacity: 1; translate: none; }
+/* The banner film: the walk, with the shirt moving through the three colourways. */
+.drop-film {
+  position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0; transition: opacity 1.2s var(--out);
+  /* The film was shot on a near-black plate, so a feathered mask is enough to dissolve its
+     frame into the page. Screen blending did that too, but washed the print out. */
+  --film-mask: radial-gradient(74% 72% at 50% 45%, #000 38%, rgb(0 0 0 / .5) 68%, transparent 89%);
+  -webkit-mask-image: var(--film-mask); mask-image: var(--film-mask);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.has-film .drop-film { opacity: 1; }
+.has-film .drop-figure img { opacity: 0 !important; animation: none !important; }
+.drop-film::-webkit-media-controls { display: none; }
+
 /* The garment hangs on its own, so it can turn slowly in the light. */
 .drop-figure img {
   position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain;

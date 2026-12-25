@@ -47,3 +47,14 @@ on a studio t-shirt mockup, the garment was cut out of that render, and the cott
 tinted to each colourway in a local pass that leaves the print untouched. No image was
 generated from a prompt — the print is the owner's own file throughout. The front view is
 template #16263 and the back view #16262.
+
+`drop/hukum-walk.mp4` / `.webm` is different in kind: it **is** AI generated. The supplied
+washed-black photograph was composited onto a black plate and fed to Kittl's HappyWan 720p
+model as a start frame, which animated it into an eight second runway walk where the shirt
+moves through the three colourways. 120 Kittl tokens. `drop/hukum-walk-poster.webp` is its
+first frame.
+
+**This is synthetic footage of a real, identifiable person.** The model did not walk that
+runway; the clip was made from a still of them. A release covering still photography does
+not usually cover synthesising moving images of someone. See README.md — this sits with the
+other rights that must be cleared before the site goes anywhere public.

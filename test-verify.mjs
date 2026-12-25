@@ -142,6 +142,27 @@ async function listing() {
   });
   check('nothing overlaps the drop call to action', clash === '', clash);
 
+  // the banner film and the colourway it is showing must agree
+  const film = await p.evaluate(() => {
+    const v = document.querySelector('.drop-film');
+    if (!v) return 'no film';
+    const bad = [];
+    if (!v.muted || !v.loop || !v.playsInline) bad.push('film must be muted, looping and inline');
+    if (!v.getAttribute('poster')) bad.push('film has no poster');
+    if (v.querySelectorAll('source').length < 2) bad.push('film needs more than one format');
+    // every cue must name a real colourway, in order, inside the clip
+    let last = -1;
+    for (const [cid, at] of DROP.film.cues) {
+      if (!findProduct(DROP.product).colors.some((c) => c.id === cid)) bad.push(`cue ${cid} is not a colourway`);
+      if (at <= last) bad.push(`cue ${cid} is out of order`);
+      if (at >= DROP.film.duration) bad.push(`cue ${cid} is past the end`);
+      last = at;
+    }
+    if (colorwayAt(0) !== 'black' || colorwayAt(DROP.film.duration - 0.1) !== 'bone') bad.push('cues do not span the clip');
+    return bad;
+  });
+  check('the banner film is set up to blend and loop', Array.isArray(film) && !film.length, String(film));
+
   // choosing a colourway swaps the garment and recolours the mesh behind it
   const before = await p.$eval('.drop', (d) => getComputedStyle(d).getPropertyValue('--g1').trim());
   await p.click('.drop-colors button[data-colorway="pine"]');

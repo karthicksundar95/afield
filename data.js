@@ -55,7 +55,16 @@ const DROP = {
   iso: '2027-01-15',
   venue: 'The O2, Greenwich',
   city: 'London',
+  /* The banner film walks through the three colourways. These are the seconds at which
+     each one takes over, so the mesh behind the film can follow it. */
+  film: { duration: 8.1, cues: [['black', 0], ['pine', 2.3], ['bone', 5.9]] },
 };
+const colorwayAt = (t) => {
+  let id = DROP.film.cues[0][0];
+  for (const [cid, at] of DROP.film.cues) if (t >= at) id = cid;
+  return id;
+};
+const cueFor = (id) => (DROP.film.cues.find((c) => c[0] === id) || DROP.film.cues[0])[1];
 
 const CATALOG = [
   {

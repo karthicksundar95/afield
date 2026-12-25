@@ -19,21 +19,33 @@ if (dropBanner) {
     link.setAttribute('aria-label', `${drop.name}, ${color.name} — see the product`);
     $$('.drop-colors button', dropBanner).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.colorway === color.id)));
   };
+  const film = $('.drop-film', dropBanner);
+  const calmHere = matchMedia('(prefers-reduced-motion: reduce)');
+
   $('.drop-colors', dropBanner).addEventListener('click', (e) => {
     const b = e.target.closest('button');
-    if (b) paint(b.dataset.colorway);
+    if (!b) return;
+    paint(b.dataset.colorway);
+    // the film holds the colourways in sequence, so jump to where this one starts
+    if (film && dropBanner.classList.contains('has-film')) {
+      try { film.currentTime = cueFor(b.dataset.colorway) + 0.15; film.play(); } catch { /* not seekable yet */ }
+    }
   });
   paint(dropBanner.dataset.colorway || drop.colors[0].id);
 
-  // Cycle the colourways on their own until someone takes over.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let n = 0;
-    const tick = setInterval(() => {
-      if (document.hidden) return;
-      paint(drop.colors[++n % drop.colors.length].id);
-    }, 3800);
-    dropBanner.addEventListener('pointerdown', () => clearInterval(tick), { once: true });
-    $('.drop-colors', dropBanner).addEventListener('focusin', () => clearInterval(tick), { once: true });
+  if (film && !calmHere.matches) {
+    // the mesh behind the film follows the shirt the film is showing
+    film.addEventListener('timeupdate', () => {
+      const next = colorwayAt(film.currentTime);
+      if (next !== dropBanner.dataset.colorway) paint(next);
+    });
+    const showFilm = () => dropBanner.classList.add('has-film');
+    if (film.readyState >= 2) showFilm();            // already buffered, no event coming
+    else film.addEventListener('loadeddata', showFilm, { once: true });
+    film.play().catch(() => { /* a browser that will not autoplay keeps the stills */ });
+  } else if (film) {
+    film.removeAttribute('autoplay');
+    film.pause();
   }
 }
 
