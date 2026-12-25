@@ -73,9 +73,14 @@ body:not(.js) .drop-colors { display: none; }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grid--drop { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .range { padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--dark); }
-.card { display: flex; flex-direction: column; gap: 14px; }
+/* position: relative is load-bearing. The card title's ::after stretches over the whole
+   card to make it clickable; without a positioned ancestor it resolves against the
+   initial containing block and covers the first screenful of the page instead — which
+   put the last card's link over the drop banner. */
+.card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 14px; }
 .card--featured { grid-column: span 2; }
 .card-media {
+  grid-area: 1 / 1;
   position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden;
   aspect-ratio: 3 / 4; border-radius: var(--radius); background: var(--tile, var(--panel));
 }
@@ -94,8 +99,11 @@ body:not(.js) .drop-colors { display: none; }
 .card--light .card-arrow { background: var(--black); color: var(--white); }
 .card--dark .card-arrow, .card--photo .card-arrow { background: var(--white); color: var(--black); }
 .card:hover .card-arrow { transform: rotate(45deg) scale(1.12); }
+/* Placed in the media's grid row rather than inside it: a button nested in the media
+   would sit inside that element's stacking context, under the card's click overlay. */
 .card-quick {
-  position: absolute; z-index: 4; left: 18px; bottom: 18px; min-height: 40px; padding: 0 18px;
+  grid-area: 1 / 1; justify-self: start; align-self: end; margin: 18px;
+  position: relative; z-index: 4; min-height: 40px; padding: 0 18px;
   border: 1px solid rgb(0 0 0 / .35); border-radius: 99px; background: rgb(255 255 255 / .9); color: var(--black);
   font-size: 13px; font-weight: 600; cursor: pointer;
   opacity: 0; translate: 0 8px; transition: opacity .3s, translate .4s var(--out), background .25s;
@@ -103,10 +111,10 @@ body:not(.js) .drop-colors { display: none; }
 .card--dark .card-quick, .card--photo .card-quick { border-color: rgb(255 255 255 / .35); }
 .card:hover .card-quick, .card-quick:focus-visible { opacity: 1; translate: none; }
 .card-quick:hover { background: var(--orange); }
-.card-body { display: grid; gap: 6px; }
+.card-body { grid-area: 2 / 1; display: grid; gap: 6px; }
 .card-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .card-title h3 { font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
-.card-title h3 a::after { content: ''; position: absolute; inset: 0; z-index: 3; }
+.card-title h3 a::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: var(--radius); }
 .card-title .price { font-weight: 600; }
 .card-sub { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--light); font-size: 13px; }
 .swatches { display: flex; gap: 6px; }

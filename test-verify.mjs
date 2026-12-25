@@ -109,6 +109,31 @@ async function listing() {
     () => { const t = document.querySelector('.drop-meta time'); return t && t.dateTime === DROP.iso && !document.querySelector('.drop-meta').textContent.includes('NEEDS'); }));
   check('the old Drop 01 label is gone', !(await p.content()).includes('Drop 01'));
 
+  // A card's clickable overlay is absolutely positioned. If its card is not positioned,
+  // the overlay resolves against the initial containing block and lands on the first
+  // screenful of the page — which once put the Utility Pack link over the drop banner.
+  await p.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+    scrollTo(0, 0);
+  });
+  await p.waitForTimeout(900);
+  const stray = await p.evaluate(() => {
+    const bad = [];
+    for (const card of document.querySelectorAll('.card')) {
+      if (getComputedStyle(card).position === 'static') bad.push(`${card.dataset.id} is not positioned`);
+    }
+    // nothing in the banner may lead anywhere but the banner's own links
+    const own = new Set([...document.querySelectorAll('.drop a')].map((a) => a.getAttribute('href')));
+    const r = document.querySelector('.drop').getBoundingClientRect();
+    for (const [fx, fy] of [[0.2, 0.2], [0.3, 0.55], [0.5, 0.8], [0.75, 0.35], [0.9, 0.7]]) {
+      const hit = document.elementFromPoint(r.width * fx, r.top + r.height * fy);
+      const href = hit?.closest('a')?.getAttribute('href');
+      if (href && !own.has(href)) bad.push(`banner at ${fx},${fy} leads to ${href}`);
+    }
+    return bad;
+  });
+  check('no card link escapes onto the banner', !stray.length, stray.join('; '));
+
   // the banner must not let anything sit on top of the call to action
   const clash = await p.evaluate(() => {
     const b = document.querySelector('.drop .button').getBoundingClientRect();

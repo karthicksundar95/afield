@@ -54,7 +54,7 @@
 .tile h3 { position: relative; z-index: 2; font-size: clamp(26px, 3vw, 50px); font-weight: 600; letter-spacing: -.045em; line-height: .94; max-width: 7ch; }
 .tile-jacket h3 { font-size: clamp(44px, 6.8vw, 116px); font-weight: 700; margin-left: -.04em; }
 .tile h3 a { position: static; }
-.tile h3 a::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+.tile h3 a::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; } /* .tile is positioned; see .card in store.css */
 .tile h3 a:focus-visible::after { outline: 3px solid var(--white); outline-offset: -8px; box-shadow: inset 0 0 0 6px var(--black); }
 .tile-meta { position: relative; z-index: 2; display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; }
 .tile-arrow {
