@@ -54,7 +54,8 @@ reference images — not as a locked start frame, which is what made the first a
 still: that photograph is cropped at the thigh, so there were no legs to walk with. Freed
 from the crop, the model builds a full-length figure on a seamless dark runway with a floor
 and a reflection under the boots, and walks six seconds while the shirt moves through the
-three colourways. 90 Kittl tokens. `drop/hukum-walk-poster.webp` is a frame from it.
+three colourways. 90 Kittl tokens. `drop/hukum-walk-poster.webp` is a frame from it. The banner's background
+is drawn to match that runway — the tones in `store.css` were sampled from this clip.
 
 **This is synthetic footage of a real, identifiable person.** The model did not walk that
 runway; the clip was made from a still of them. A release covering still photography does

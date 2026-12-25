@@ -14,10 +14,55 @@
 .drop {
   position: relative; isolation: isolate; overflow: hidden;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
-  align-items: center; gap: clamp(24px, 4vw, 64px);
+  align-items: center; gap: var(--drop-gap);
   min-height: clamp(660px, 88svh, 1000px);
-  padding: clamp(116px, 12vw, 180px) var(--pad) clamp(48px, 5vw, 80px);
+  padding: var(--drop-pt) var(--pad) var(--drop-pb);
   transition: --g1 .9s var(--out), --g2 .9s var(--out), --g3 .9s var(--out);
+
+  /* The banner is built out of these four, because the room behind the film has to be
+     drawn from them too: the floor meets the wall at the same height as it does inside
+     the clip, and the light pools where the figure actually stands. Change one and the
+     room follows. */
+  --drop-pt: clamp(116px, 12vw, 180px);
+  --drop-pb: clamp(48px, 5vw, 80px);
+  --drop-gap: clamp(24px, 4vw, 64px);
+  --fig-h: clamp(340px, 58svh, 680px);
+  /* Centre of the right-hand column: the two tracks are 1fr and .82fr, so the figure's
+     middle is 77.5% of the way across what is left after the padding and the gap. */
+  --fx: calc(var(--pad) + var(--drop-gap) + (100% - 2 * var(--pad) - var(--drop-gap)) * .7747);
+}
+
+/* ── The runway. The film was shot in a dark cyclorama with a lit floor, so the banner
+   is that room continued past the edges of the clip: same horizon, same pool of light,
+   same falloff. Nothing here is decoration — it is what stops the video reading as a
+   rectangle dropped on a gradient. Tones sampled from the clip itself. ── */
+.runway { position: absolute; z-index: 0; inset: 0; overflow: hidden; background: #070707; }
+
+/* The wall: haze lit from behind the figure, in whichever colourway is showing. */
+.runway::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(46vmax 36vmax at var(--fx) 34%,
+      color-mix(in oklab, var(--g1, var(--ember)) 46%, transparent), transparent 70%),
+    radial-gradient(24vmax 22vmax at var(--fx) 50%,
+      color-mix(in oklab, var(--g2, var(--flame)) 34%, transparent), transparent 72%),
+    radial-gradient(30vmax 18vmax at var(--fx) 16%, rgb(90 104 110 / .3), transparent 72%);
+  filter: blur(34px);
+}
+
+/* The room falls away at the edges, as it does in the clip. */
+.runway-edge {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(86% 72% at var(--fx) 44%, transparent 18%, rgb(0 0 0 / .5) 62%, rgb(0 0 0 / .9) 100%),
+    /* and the room closes to black at the foot, so the banner hands over to the ticker
+       without a seam */
+    linear-gradient(transparent 76%, rgb(0 0 0 / .55) 92%, var(--black));
+}
+/* Grain, so none of those gradients band on a wide screen. */
+.runway::after {
+  content: ''; position: absolute; inset: 0; opacity: .2; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .drop-copy { position: relative; z-index: 4; max-width: 620px; display: grid; gap: 20px; justify-items: start; }
 .drop-copy h1 { justify-self: stretch; min-width: 0; /* one unbreakable word must not widen the grid column */ font-size: clamp(64px, 10vw, 184px); line-height: .8; margin-left: -.05em; font-weight: 900; text-transform: uppercase; }
@@ -29,7 +74,26 @@
 .drop-meta dd { margin: 4px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 
 .drop-stage { position: relative; z-index: 3; display: grid; justify-items: center; gap: 24px; }
-.drop-figure { position: relative; display: block; height: clamp(340px, 58svh, 680px); aspect-ratio: 3 / 4; width: auto; max-width: 100%; }
+.drop-figure { position: relative; display: block; height: var(--fig-h); aspect-ratio: 3 / 4; width: auto; max-width: 100%; }
+/* The floor hangs off the figure rather than off the section, because the only thing it
+   has to agree with is the film: its horizon is 85% down the 3:4 box, so that is where
+   this one starts, whatever the padding or the viewport does. It runs out past both
+   edges of the page so the room does not stop where the clip does. */
+.drop-figure::before {
+  content: ''; position: absolute; z-index: 0; pointer-events: none;
+  left: -100vw; right: -100vw; top: 85%; bottom: -100vh;
+  background:
+    /* the room closing to black away from the light */
+    radial-gradient(64vmax 42vmax at 50% 0%, transparent 24%, rgb(0 0 0 / .55) 62%, rgb(0 0 0 / .93) 100%),
+    /* the join itself, a thin bloom where floor meets wall */
+    radial-gradient(26vmax 3px at 50% 0%, rgb(226 236 240 / .6), transparent 72%),
+    /* the pool he stands in, in whichever colourway is showing */
+    radial-gradient(22vmax 30vmax at 50% -2%,
+      color-mix(in oklab, var(--g3, var(--sand)) 50%, transparent), transparent 62%),
+    radial-gradient(34vmax 26vmax at 50% -6%, rgb(120 137 144 / .62), transparent 66%),
+    /* and the floor itself, lit at the horizon and sinking towards the viewer */
+    linear-gradient(#141a1c 0, #0b0f10 72px, #070809 168px, var(--black) 300px);
+}
 .drop-figure-cue {
   position: absolute; z-index: 2; inset: auto 0 0; justify-self: center;
   display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -47,8 +111,8 @@
      leaves the middle — and the floor — intact. The old tight oval cut the legs off and put
      the cut-out look back. */
   --film-mask:
-    linear-gradient(to right, transparent 0, #000 13%, #000 87%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 11%, #000 84%, transparent 100%);
+    linear-gradient(to right, transparent 0, #000 19%, #000 81%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 15%, #000 86%, transparent 100%);
   -webkit-mask-composite: source-in; mask-composite: intersect;
   -webkit-mask-image: var(--film-mask); mask-image: var(--film-mask);
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
@@ -273,7 +337,15 @@ body:not(.js) .drop-colors { display: none; }
   .thumb { width: 64px; }
 }
 @media (max-width: 900px) {
-  .drop { grid-template-columns: 1fr; min-height: 0; gap: 36px; padding-bottom: clamp(36px, 8vw, 64px); }
+  .drop {
+    grid-template-columns: 1fr; min-height: 0; gap: 36px;
+    --drop-gap: 36px; --drop-pb: clamp(36px, 8vw, 64px);
+    /* One column now: the figure is centred across the whole width and sits at the
+       bottom of the stack, above the colourway buttons — so the horizon is measured up
+       from the foot of the section instead of out from its middle. */
+    --fx: 50%;
+    --fig-h: calc(min(76vw, 400px) * 4 / 3);
+  }
   .drop-copy { max-width: none; }
   .drop-figure { height: auto; width: min(76vw, 400px); }
 }

@@ -14,8 +14,8 @@
 |---|---|
 | Kinetic type, variable font, stagger | Hero lines enter in sequence and gain weight; manifesto weight follows scroll |
 | Mesh gradient, noise grain | Glow behind the hero and closing figures; grain prevents banding |
-| Colour-reactive gradient | The drop banner's mesh takes the colourway it is showing, eased through `@property` custom properties |
-| Film that dissolves into the page | The banner clip was shot on a near-black plate and is masked with a soft radial, so it has no frame; the mesh behind it follows the clip's own timeline |
+| Colour-reactive light | The drop banner's room takes the colourway it is showing, eased through `@property` custom properties |
+| A banner that is the film's own room | The clip was shot in a dark cyclorama with a lit floor, so the banner continues that room past the clip's edges: the drawn floor hangs off the figure's box and meets the wall 85% down it, exactly where the filmed one does. The clip is feathered at the edges rather than cut out, and the light follows its timeline |
 | Brushed-metal sheen | The sign-off mark is filled with a chrome gradient that travels across it |
 
 **Wordmark:** a two-part lockup — `af` held in a solid orange squircle, `ield` set against

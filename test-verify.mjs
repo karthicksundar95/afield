@@ -163,6 +163,32 @@ async function listing() {
   });
   check('the banner film is set up to blend and loop', Array.isArray(film) && !film.length, String(film));
 
+  // The banner paints the same room the film was shot in, and the whole illusion rests on
+  // the drawn floor meeting the wall where the filmed one does: 85% down the figure's box.
+  // If the padding, the figure height or the column ratio move, this is what catches it.
+  const innerWidthPx = await p.evaluate(() => innerWidth);
+  const room = await p.evaluate(() => {
+    const fig = document.querySelector('.drop-figure');
+    const box = fig.getBoundingClientRect();
+    const floor = getComputedStyle(fig, '::before');
+    return { want: box.height * 0.85, got: parseFloat(floor.top),
+             bleed: parseFloat(floor.left), figMidX: box.left + box.width / 2 };
+  });
+  check('the drawn floor meets the film at its own horizon', Math.abs(room.want - room.got) <= 2,
+    `want ${Math.round(room.want)}, got ${Math.round(room.got)}`);
+  check('the floor runs out past both edges of the page', room.bleed <= -innerWidthPx + 1,
+    String(room.bleed));
+  const lightX = await p.evaluate(() => {
+    const d = document.querySelector('.drop');
+    const px = getComputedStyle(d).getPropertyValue('--fx').trim();
+    const probe = document.createElement('div');
+    probe.style.cssText = `position:absolute;left:${px};width:0;height:0`;
+    d.appendChild(probe);
+    const x = probe.getBoundingClientRect().left; probe.remove(); return x;
+  });
+  check('the room lights where the figure actually stands', Math.abs(lightX - room.figMidX) <= 8,
+    `light ${Math.round(lightX)}, figure ${Math.round(room.figMidX)}`);
+
   // choosing a colourway swaps the garment and recolours the mesh behind it.
   // Hold the film first: it loops and drives the mesh off its own clock, so an unpaused
   // clip can roll past the picked colourway while this check waits on the transition.
