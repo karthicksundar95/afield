@@ -10,26 +10,38 @@ if (dropBanner) {
   const swirl = $('.drop-swirl', dropBanner);
   const swirlImg = swirl && $('img', swirl);
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  // Send the tee round him in the colour that is taking over. Restarting a running CSS
-  // animation needs the class off, a forced reflow, then the class back on — without the
-  // reflow the browser coalesces both changes and nothing replays.
+  // The tee circles him, bumps to the front and then holds there until the next colour is
+  // due. So this is a small state machine, not a one-shot: if one is already resting it
+  // has to be sent away first, and the next one waits in `queued` while that happens.
+  let queued = null;
+  const landTee = (flat) => {
+    queued = null;
+    swirlImg.src = flat.src;
+    swirl.classList.remove('is-out', 'is-in');
+    void swirl.offsetWidth;   // without this the browser coalesces both and nothing replays
+    swirl.classList.add('is-in');
+  };
   const sendRound = (color) => {
     if (!swirl || calm.matches) return;
     const flat = color.images.find((i) => i.flat);
     if (!flat) return;
-    swirlImg.src = flat.src;
     const tab = $(`.drop-colors button[data-colorway="${color.id}"]`, dropBanner);
-    for (const el of [swirl, tab]) {
-      if (!el) continue;
-      el.classList.remove('is-turning');
-      void el.offsetWidth;
-      el.classList.add('is-turning');
+    if (tab) { tab.classList.remove('is-turning'); void tab.offsetWidth; tab.classList.add('is-turning'); }
+    // one is on screen: clear it out of the way, and come back for this one
+    if (swirl.classList.contains('is-in') && !swirl.classList.contains('is-out')) {
+      queued = flat;
+      swirl.classList.add('is-out');
+      return;
     }
+    if (swirl.classList.contains('is-out')) { queued = flat; return; }
+    landTee(flat);
   };
-  // Clear the flag when the orbit finishes, so the element is back at rest and picking the
-  // same colour again still replays it.
   if (swirl) {
-    swirlImg.addEventListener('animationend', () => swirl.classList.remove('is-turning'));
+    swirlImg.addEventListener('animationend', (e) => {
+      if (e.animationName !== 'swirl-out') return;
+      swirl.classList.remove('is-out', 'is-in');
+      if (queued) landTee(queued);
+    });
     $('.drop-colors', dropBanner).addEventListener('animationend', (e) => {
       e.target.closest('button')?.classList.remove('is-turning');
     });

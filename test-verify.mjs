@@ -183,24 +183,40 @@ async function listing() {
   const feather = await p.evaluate(() => getComputedStyle(document.querySelector('.drop-film')).maskImage);
   check('the film is feathered on every edge', (feather.match(/linear-gradient/g) || []).length === 2, feather.slice(0, 60));
 
-  // The tee orbits the model whenever the colourway turns over. It is an img inside
-  // .drop-figure, same as the stills, and the stills carry `animation: none !important`
-  // under .has-film — so this also guards the child combinator that keeps them apart.
+  // The tee orbits the model whenever the colourway turns over, bumps to the front and
+  // then holds there until the next colour is due. It is an img inside .drop-figure, same
+  // as the stills, and the stills carry `animation: none !important` under .has-film — so
+  // this also guards the child combinator that keeps the two apart.
   await p.click('.drop-colors button[data-colorway="bone"]');
-  const orbit = await p.evaluate(() => {
-    const im = document.querySelector('.drop-swirl img');
-    return { name: getComputedStyle(im).animationName, running: im.getAnimations().length, src: im.getAttribute('src'),
-             turning: im.closest('.drop-swirl').classList.contains('is-turning'),
-             tab: document.querySelector('.drop-colors button[data-colorway="bone"]').classList.contains('is-turning') };
-  });
-  check('a colour change sends the tee round the model', orbit.name === 'orbit' && orbit.running === 1,
-    `${orbit.name} / ${orbit.running}`);
-  check('the orbiting tee is the colour that is taking over', /hukum-bone-front-flat/.test(orbit.src), orbit.src);
-  check('the colour tab moves with the swirl', orbit.turning && orbit.tab);
-  // and it comes back to rest, or picking the same colour again would never replay it
+  check('the colour tab moves with the swirl',
+    await p.$eval('.drop-colors button[data-colorway="bone"]', (b) => b.classList.contains('is-turning')));
+  check('a colour change sends the tee round the model',
+    await settles(p, () => {
+      const im = document.querySelector('.drop-swirl img');
+      return getComputedStyle(im).animationName === 'swirl-in' && /hukum-bone-front-flat/.test(im.src);
+    }), 'waiting for swirl-in on the bone tee');
+  // and then stops, and stays stopped — the frame is held, not looped
   await p.evaluate(() => document.querySelector('.drop-swirl img').getAnimations()[0]?.finish());
-  check('the swirl clears itself when it lands',
-    await settles(p, () => !document.querySelector('.drop-swirl').classList.contains('is-turning')));
+  await p.waitForTimeout(240);
+  const held = await p.evaluate(() => {
+    const sw = document.querySelector('.drop-swirl');
+    const im = sw.querySelector('img');
+    const a = im.getAnimations()[0];
+    return { on: sw.classList.contains('is-in'), out: sw.classList.contains('is-out'),
+             opacity: getComputedStyle(im).opacity, state: a && a.playState };
+  });
+  check('the tee holds still once it lands',
+    held.on && !held.out && Number(held.opacity) > 0.9 && held.state === 'finished',
+    JSON.stringify(held));
+  // the next colour clears it out of the way first, then takes its place
+  await p.click('.drop-colors button[data-colorway="pine"]');
+  check('the next colour pushes the last one out of the way',
+    await p.$eval('.drop-swirl', (el) => el.classList.contains('is-out')));
+  check('and then takes its place',
+    await settles(p, () => {
+      const im = document.querySelector('.drop-swirl img');
+      return /hukum-pine-front-flat/.test(im.src) && im.closest('.drop-swirl').classList.contains('is-in');
+    }), 'waiting for the pine tee to land');
 
   // choosing a colourway swaps the garment and recolours the mesh behind it.
   // Hold the film first: it loops and drives the mesh off its own clock, so an unpaused
