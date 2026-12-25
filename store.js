@@ -1,39 +1,51 @@
 /* AFIELD store: catalog filtering, the product page and the bag. */
 
 const say = (msg) => { const s = $('#status'); if (s) s.textContent = msg; };
-/* ── Listing: category filter ── */
-const filters = $('.filters');
-if (filters) {
-  const cards = $$('.grid .card');
-  const count = $('.result-count');
-  const empty = $('.empty-filter');
-  const apply = (key) => {
-    let shown = 0;
-    for (const card of cards) {
-      const match = key === 'all' || card.dataset.category === key;
-      card.hidden = !match;
-      if (match) { shown++; card.classList.add('in'); }
-    }
-    $$('.chip', filters).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
-    count.textContent = `${shown} ${shown === 1 ? 'product' : 'products'}`;
-    empty.hidden = shown > 0;
+/* ── Drop banner: the mesh behind the tee takes the colourway it is showing ── */
+const dropBanner = $('.drop');
+if (dropBanner) {
+  const drop = findProduct(DROP.product);
+  const figures = $$('.drop-figure img', dropBanner);
+  const paint = (id) => {
+    const color = findColor(drop, id);
+    dropBanner.dataset.colorway = color.id;
+    const [g1, g2, g3] = color.glow;
+    dropBanner.style.setProperty('--g1', g1);
+    dropBanner.style.setProperty('--g2', g2);
+    dropBanner.style.setProperty('--g3', g3);
+    figures.forEach((img) => img.classList.toggle('is-on', img.dataset.colorway === color.id));
+    $$('.drop-colors button', dropBanner).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.colorway === color.id)));
   };
-  filters.addEventListener('click', (e) => {
-    const chip = e.target.closest('.chip');
-    if (chip) apply(chip.dataset.filter);
+  $('.drop-colors', dropBanner).addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) paint(b.dataset.colorway);
   });
+  paint(dropBanner.dataset.colorway || drop.colors[0].id);
+
+  // Cycle the colourways on their own until someone takes over.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let n = 0;
+    const tick = setInterval(() => {
+      if (document.hidden) return;
+      paint(drop.colors[++n % drop.colors.length].id);
+    }, 3800);
+    dropBanner.addEventListener('pointerdown', () => clearInterval(tick), { once: true });
+    $('.drop-colors', dropBanner).addEventListener('focusin', () => clearInterval(tick), { once: true });
+  }
 }
 
 /* ── Product page ── */
 const pdp = $('.pdp');
 if (pdp) {
-  const product = findProduct(new URLSearchParams(location.search).get('p')) || CATALOG[0];
+  const params = new URLSearchParams(location.search);
+  const product = findProduct(params.get('p')) || CATALOG[0];
+  const opening = findColor(product, params.get('c'));
   const stageEl = $('.stage');
   const stageImg = $('.stage img');
   const thumbs = $('.thumbs');
   const sizeRow = $('.pdp .size-row');
   const qtyOut = $('.qty output');
-  let color = product.colors[0];
+  let color = opening;
   let index = 0;
   let qty = 1;
 
@@ -45,6 +57,7 @@ if (pdp) {
     stageImg.width = image.w;
     stageImg.height = image.h;
     stageImg.classList.toggle('art', !!image.art);
+    stageEl.classList.toggle('stage--photo', !!image.photo);
     stageEl.style.setProperty('--stage', image.stage || color.stage);
     $$('.thumb', thumbs).forEach((b, n) => b.setAttribute('aria-current', String(n === index)));
     $('.stage-count').textContent = `${index + 1} / ${color.images.length}`;
@@ -90,7 +103,7 @@ if (pdp) {
     label.className = 'color-label';
     label.style.setProperty('--c', c.swatch);
     const input = Object.assign(document.createElement('input'), {
-      type: 'radio', name: 'colorway', value: c.id, checked: i === 0,
+      type: 'radio', name: 'colorway', value: c.id, checked: c.id === opening.id,
     });
     const dot = document.createElement('i');
     const name = document.createElement('span');
@@ -120,7 +133,7 @@ if (pdp) {
     specs.append(d);
   });
 
-  setColor(product.colors[0]);
+  setColor(opening);
 
   $('.stage-prev').addEventListener('click', () => show(index - 1));
   $('.stage-next').addEventListener('click', () => show(index + 1));
@@ -148,6 +161,9 @@ if (pdp) {
   const artwork = $('.artwork');
   if (artwork) artwork.hidden = product.id !== 'hukum';
   $$('.related .card').forEach((c) => { c.hidden = c.dataset.id === product.id; });
+
+  // The stage is flat colour behind a cut-out, or a photograph that fills it.
+  stageEl.classList.toggle('stage--photo', !!color.images[0].photo);
 }
 
 /* ── Checkout ── */
@@ -175,7 +191,7 @@ if (checkout) {
       row.dataset.index = i;
 
       const media = document.createElement('div');
-      media.className = 'line-media';
+      media.className = image.photo ? 'line-media line-media--photo' : 'line-media';
       media.style.setProperty('--tile', color.stage);
       const img = document.createElement('img');
       Object.assign(img, { src: image.src, alt: '', width: image.w, height: image.h, loading: 'lazy' });

@@ -6,7 +6,7 @@
 
 **Type:** Archivo, one variable font, with its width (62 to 125) and weight (100 to 900) axes. Headlines are tight (-.045em). Prices use tabular figures.
 
-**Imagery:** People are black and white, halftone or lit by the gradient, so mixed sources read as one shoot. Products keep their true colour, except the black tee, which is neutral gray.
+**Imagery:** Two kinds. Editorial people are black and white, halftone or lit by the gradient. Product photography is used whole, on the dark background it was shot against, filling its tile under a scrim — no cut-outs, which crop badly on wide garments. The HUKUM photographs are the exception: those are cut out so the colourway panel behind them can carry the colour.
 
 ## Techniques, and what each is for
 
@@ -14,6 +14,8 @@
 |---|---|
 | Kinetic type, variable font, stagger | Hero lines enter in sequence and gain weight; manifesto weight follows scroll |
 | Mesh gradient, noise grain | Glow behind the hero and closing figures; grain prevents banding |
+| Colour-reactive gradient | The drop banner's mesh takes the colourway it is showing, eased through `@property` custom properties |
+| Brushed-metal sheen | The sign-off mark is filled with a chrome gradient that travels across it |
 | Duotone / gradient map | Hero photo |
 | Halftone | Manifesto portrait only |
 | Bento, squircle | Collection (squircle where the browser supports it, rounded elsewhere) |
@@ -29,7 +31,7 @@
 
 Same system, no new devices. The listing is a flat-colour squircle grid, one tile colour
 per product, chosen so the garment reads against it: a black tee needs a light tile, a
-bone tee needs a dark one. The Drop 01 banner repeats the home page's layering — big type
+bone tee needs a dark one. The drop banner repeats the home page's layering — big type
 behind, cut-out figure, bigger type in front — at a smaller scale, so it reads as a
 section rather than a second hero.
 

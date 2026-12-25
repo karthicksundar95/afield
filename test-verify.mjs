@@ -26,7 +26,7 @@ async function layout(page, width, height) {
   const at = `${page.split('?')[0]} ${width}x${height}`;
   check(`${at} no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   check(`${at} one h1`, (await p.locator('h1').count()) === 1);
-  const over = await p.$$eval('.line > span, .closing-mark > span, .wl, .drop-mark > span, .drop-copy h1 > span',
+  const over = await p.$$eval('.line > span, .closing-mark > span, .wl, .drop-copy h1 > span',
     (els) => els.filter((e) => { const r = e.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1; }).map((e) => e.textContent));
   check(`${at} display type fits`, !over.length, over.join());
   await p.evaluate(async () => {
@@ -74,41 +74,71 @@ async function home() {
   await p.context().close();
 }
 
-/* ── Listing: the page and the catalog agree, and filtering works ── */
+/* ── Listing: the drop reads as three colourways, the range as the rest ── */
 async function listing() {
   const p = await open('shop.html', { viewport: { width: 1440, height: 900 } });
   const drift = await p.evaluate(() => {
     const out = [];
-    for (const card of document.querySelectorAll('.grid .card')) {
+    const drop = CATALOG.find((x) => x.id === DROP.product);
+    const tiles = [...document.querySelectorAll('.grid--drop .card')];
+    if (tiles.length !== drop.colors.length) out.push('drop tile count');
+    tiles.forEach((card) => {
+      if (card.dataset.id !== drop.id) out.push(`drop tile ${card.dataset.id} is not the drop`);
+      const color = drop.colors.find((c) => c.id === card.dataset.colorway);
+      if (!color) { out.push(`unknown colourway ${card.dataset.colorway}`); return; }
+      const h3 = card.querySelector('h3').textContent.trim();
+      if (!h3.includes(color.name)) out.push(`colourway name ${color.id}`);
+      if (card.querySelector('.price').textContent.trim() !== money(drop.price)) out.push(`price ${color.id}`);
+      if (!card.querySelector('a').href.includes(`c=${color.id}`)) out.push(`link ${color.id}`);
+    });
+    const rest = [...document.querySelectorAll('#range .card')];
+    if (rest.length !== restOfRange().length) out.push('range count');
+    for (const card of rest) {
       const prod = CATALOG.find((x) => x.id === card.dataset.id);
       if (!prod) { out.push(`unknown ${card.dataset.id}`); continue; }
+      if (prod.id === DROP.product) out.push('the drop is in the range too');
       if (card.querySelector('h3').textContent.trim() !== prod.name) out.push(`name ${prod.id}`);
       if (card.querySelector('.price').textContent.trim() !== money(prod.price)) out.push(`price ${prod.id}`);
-      if (card.dataset.category !== prod.category) out.push(`category ${prod.id}`);
-    }
-    if (document.querySelectorAll('.grid .card').length !== CATALOG.length) out.push('card count');
-    for (const chip of document.querySelectorAll('.chip')) {
-      const key = chip.dataset.filter;
-      const n = key === 'all' ? CATALOG.length : CATALOG.filter((x) => x.category === key).length;
-      if (Number(chip.querySelector('.chip-n').textContent) !== n) out.push(`chip ${key}`);
     }
     return out;
   });
   check('listing matches the catalog', !drift.length, drift.join(' '));
+  check('the drop page carries no other product', await p.evaluate(
+    () => [...document.querySelectorAll('.grid--drop .card')].every((c) => c.dataset.id === DROP.product)));
+  check('the live date is set, not a placeholder', await p.evaluate(
+    () => { const t = document.querySelector('.drop-meta time'); return t && t.dateTime === DROP.iso && !document.querySelector('.drop-meta').textContent.includes('NEEDS'); }));
+  check('the old Drop 01 label is gone', !(await p.content()).includes('Drop 01'));
 
-  await p.click('[data-filter="outerwear"]');
-  check('filter shows one product', (await p.locator('.grid .card:visible').count()) === 1);
-  check('filter updates the count', (await p.textContent('.result-count')).trim() === '1 product');
-  check('filter marks the chip', (await p.getAttribute('[data-filter="outerwear"]', 'aria-pressed')) === 'true');
-  await p.click('[data-filter="all"]');
-  check('filter resets', (await p.locator('.grid .card:visible').count()) === 5);
+  // the banner must not let anything sit on top of the call to action
+  const clash = await p.evaluate(() => {
+    const b = document.querySelector('.drop .button').getBoundingClientRect();
+    const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+    return hit && hit.closest('.button') ? '' : (hit ? hit.className || hit.tagName : 'nothing');
+  });
+  check('nothing overlaps the drop call to action', clash === '', clash);
+
+  // choosing a colourway swaps the garment and recolours the mesh behind it
+  const before = await p.$eval('.drop', (d) => getComputedStyle(d).getPropertyValue('--g1').trim());
+  await p.click('.drop-colors button[data-colorway="pine"]');
+  // the mesh eases to the new colour, so wait for the transition rather than reading mid-flight
+  await p.waitForFunction((from) => getComputedStyle(document.querySelector('.drop')).getPropertyValue('--g1').trim() !== from, before, { timeout: 3000 }).catch(() => {});
+  await p.waitForTimeout(1100);
+  const after = await p.$eval('.drop', (d) => getComputedStyle(d).getPropertyValue('--g1').trim());
+  check('colourway recolours the banner gradient', before !== after && after !== '', `${before} -> ${after}`);
+  check('colourway swaps the garment', await p.$eval('.drop-figure img.is-on', (i) => i.dataset.colorway === 'pine'));
+  check('only one garment shows at a time', (await p.locator('.drop-figure img.is-on').count()) === 1);
 
   await p.click('[data-quick="af-04"]');
   check('quick view opens from the listing', await p.$eval('.quick', (d) => d.open));
-  check('quick view shows the product', (await p.textContent('#quick-title')) === 'Utility Tote');
-  check('quick view links to the product page', (await p.getAttribute('.quick-more', 'href')) === 'product.html?p=af-04');
+  check('quick view shows the product', (await p.textContent('#quick-title')) === 'Utility Pack');
+  check('quick view links to the product page', (await p.getAttribute('.quick-more', 'href')) === 'product.html?p=af-04&c=stone');
   await p.keyboard.press('Escape');
   check('quick view closes', !(await p.$eval('.quick', (d) => d.open)));
+
+  // a drop tile opens its own colourway
+  await p.click('.grid--drop .card[data-colorway="bone"] [data-quick]');
+  check('a colourway tile opens that colourway', (await p.textContent('.quick-code')).includes('Bone'));
+  await p.keyboard.press('Escape');
   await p.context().close();
 }
 

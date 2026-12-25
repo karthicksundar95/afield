@@ -191,10 +191,10 @@ paintBag();
 const quick = $('.quick');
 if (quick) {
   const row = $('.size-row', quick);
-  const open = (id) => {
+  const open = (id, colorId) => {
     const product = findProduct(id);
     if (!product) return;
-    const color = product.colors[0];
+    const color = findColor(product, colorId);
     const image = color.images[0];
     const img = $('.quick-image img');
     img.src = image.src;
@@ -202,15 +202,17 @@ if (quick) {
     img.width = image.w;
     img.height = image.h;
     img.classList.toggle('art', !!image.art);
+    $('.quick-image').classList.toggle('quick-image--photo', !!image.photo);
     $('.quick-image').style.setProperty('--stage', image.stage || color.stage);
     $('.quick-code').textContent = `${product.code} · ${color.name}`;
     $('#quick-title').textContent = product.name;
     $('.quick-desc').textContent = product.blurb;
     $('.quick-price').textContent = money(product.price);
-    $('.quick-more').href = `product.html?p=${product.id}`;
+    $('.quick-more').href = `product.html?p=${product.id}&c=${color.id}`;
     $('.quick .added').textContent = '';
     renderSizes(row, product.sizes);
     quick.dataset.product = product.id;
+    quick.dataset.color = color.id;
     quick.showModal();
     placeMark(row);
   };
@@ -218,13 +220,14 @@ if (quick) {
     const button = e.target.closest('[data-quick]');
     if (!button) return;
     e.preventDefault();
-    open(button.dataset.quick);
+    open(button.dataset.quick, button.dataset.color);
   });
   $('.quick-add').addEventListener('click', () => {
     const product = findProduct(quick.dataset.product);
     const size = $('input:checked', row).value;
-    addLine(product.id, product.colors[0].id, size, 1);
-    $('.quick .added').textContent = `Added — ${product.name}, size ${size}`;
+    const color = findColor(product, quick.dataset.color);
+    addLine(product.id, color.id, size, 1);
+    $('.quick .added').textContent = `Added — ${product.name}, ${color.name}, size ${size}`;
   });
   $('.quick-close').addEventListener('click', () => quick.close());
   quick.addEventListener('click', (e) => { if (e.target === quick) quick.close(); });

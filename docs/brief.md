@@ -42,7 +42,7 @@ Confident, minimal, intentional. Japanese restraint meets streetwear edge.
 ## Reference
 Uniqlo (clean Japanese retail UX), plus the existing AFIELD dark editorial energy.
 
-## Drop 01 — HUKUM (added 2026-12-25)
+## The HUKUM drop (added 2026-12-25)
 
 A printed fan tee for a London live date at The O2, Greenwich, in three colourways
 (washed black, pine, bone), printed front and back. Owner-supplied photography and

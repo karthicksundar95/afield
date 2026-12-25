@@ -37,6 +37,20 @@
 - Drop 01 added to `data.js`, which is now the single catalog for every page.
 - Bag kept in `localStorage`; checkout deliberately collects no payment details.
 
+## Revised 2026-12-25 — drop page and product photography
+- "Drop 01" retired: the drop is named HUKUM everywhere, and the shop lists it as three
+  colourway tiles, nothing else. The rest of the range sits in its own section below.
+- Category filter removed — five products across two sections do not need one.
+- The live date is set: 15.01.2027, The O2, Greenwich, London.
+- Banner rebuilt as a two-column grid, so the call to action no longer sits under the
+  oversized mark. Choosing a colourway swaps the garment and eases the mesh behind it to
+  that colourway, through `@property` registered custom properties.
+- The four staple cut-outs were dropped for photographs shot on dark backgrounds, used
+  whole and filling their tiles. `assets/tee|jacket|tote|trouser.webp` deleted.
+  AF-04 renamed Utility Tote → Utility Pack to match what the photograph shows.
+- Wordmark reset lower case in branding orange with the AF underscored; the sign-off mark
+  is the same wordmark at scale, filled with a travelling brushed-metal sheen.
+
 ## Redirects
 - `#collection` → `/shop.html`
 - `#story` → `/stories.html`

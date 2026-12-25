@@ -12,6 +12,16 @@ const ART = {
   },
 };
 
+/* The live date and venue for the HUKUM drop. */
+const DROP = {
+  name: 'HUKUM',
+  product: 'hukum',
+  date: '15.01.2027',
+  iso: '2027-01-15',
+  venue: 'The O2, Greenwich',
+  city: 'London',
+};
+
 const CATALOG = [
   {
     id: 'hukum',
@@ -31,6 +41,7 @@ const CATALOG = [
     colors: [
       {
         id: 'black', name: 'Washed Black', swatch: '#232020', stage: '#a7a7a7',
+        glow: ['#c10801', '#e85002', '#d9c3ab'],
         images: [
           { src: 'assets/drop/hukum-black-1.webp', w: 677, h: 1200, alt: 'Model wearing the HUKUM tee in washed black, front print' },
           { src: 'assets/drop/hukum-black-2.webp', w: 719, h: 1200, alt: 'Model wearing the HUKUM tee in washed black, standing in side light' },
@@ -39,6 +50,7 @@ const CATALOG = [
       },
       {
         id: 'pine', name: 'Pine', swatch: '#4c6560', stage: '#f9f9f9',
+        glow: ['#12443c', '#4c6560', '#cfd8cf'],
         images: [
           { src: 'assets/drop/hukum-pine-1.webp', w: 701, h: 1200, alt: 'Model wearing the HUKUM tee in pine, front print' },
           { src: 'assets/drop/hukum-pine-back.webp', w: 640, h: 1200, alt: 'Model seen from behind wearing the HUKUM tee in pine, full back print' },
@@ -48,6 +60,7 @@ const CATALOG = [
       },
       {
         id: 'bone', name: 'Bone', swatch: '#e8e1d0', stage: '#141414',
+        glow: ['#7a5a36', '#c79a5e', '#e8e1d0'],
         images: [
           { src: 'assets/drop/hukum-bone-back.webp', w: 648, h: 1200, alt: 'Model seen from behind wearing the HUKUM tee in bone, full back print' },
           ART.front, ART.back,
@@ -63,8 +76,9 @@ const CATALOG = [
       ['Fabric and fit', 'Waxed cotton canvas with a relaxed body. [NEEDS: confirmed weight, lining and measurements.]'],
       ['Delivery and returns', '[NEEDS: carrier, delivery times and returns window.]'],
     ],
-    colors: [{ id: 'olive', name: 'Olive', swatch: '#8a8a5c', stage: '#f9f9f9',
-      images: [{ src: 'assets/jacket.webp', w: 868, h: 1100, alt: 'Olive field jacket seen from the back, with a woven check panel' }] }],
+    colors: [{ id: 'olive', name: 'Olive', swatch: '#8a8a5c', stage: '#101010',
+      images: [{ src: 'assets/af-03-photo.webp', small: 'assets/af-03-photo-450.webp', w: 900, h: 1200, photo: true,
+        alt: 'Close crop of a hand drawing up the zip of an olive field jacket in low light' }] }],
   },
   {
     id: 'af-01', code: 'AF-01', name: 'Heavyweight Tee', category: 'tees', price: 8500,
@@ -74,8 +88,9 @@ const CATALOG = [
       ['Fabric and fit', '360gsm cotton, garment washed, dropped shoulder. [NEEDS: confirmed composition and measurements.]'],
       ['Delivery and returns', '[NEEDS: carrier, delivery times and returns window.]'],
     ],
-    colors: [{ id: 'black', name: 'Black', swatch: '#232020', stage: '#a7a7a7',
-      images: [{ src: 'assets/tee.webp', w: 683, h: 1300, alt: 'Black heavyweight tee with dropped shoulders, worn' }] }],
+    colors: [{ id: 'black', name: 'Black', swatch: '#232020', stage: '#101010',
+      images: [{ src: 'assets/af-01-photo.webp', small: 'assets/af-01-photo-450.webp', w: 900, h: 1200, photo: true,
+        alt: 'Man in a black heavyweight tee against a near-black studio wall' }] }],
   },
   {
     id: 'af-02', code: 'AF-02', name: 'Wide Leg Trouser', category: 'bottoms', price: 18000,
@@ -85,19 +100,21 @@ const CATALOG = [
       ['Fabric and fit', 'Linen blend, relaxed through the leg with a tapered hem. [NEEDS: confirmed composition and measurements.]'],
       ['Delivery and returns', '[NEEDS: carrier, delivery times and returns window.]'],
     ],
-    colors: [{ id: 'clay', name: 'Clay', swatch: '#a4683f', stage: '#a7a7a7',
-      images: [{ src: 'assets/trouser.webp', w: 473, h: 1000, alt: 'Brown wide leg trousers, worn' }] }],
+    colors: [{ id: 'bone', name: 'Bone', swatch: '#e8e1d0', stage: '#101010',
+      images: [{ src: 'assets/af-02-photo.webp', small: 'assets/af-02-photo-450.webp', w: 900, h: 1200, photo: true,
+        alt: 'Seated figure in bone wide leg trousers against a black backdrop' }] }],
   },
   {
-    id: 'af-04', code: 'AF-04', name: 'Utility Tote', category: 'accessories', price: 14500,
-    blurb: 'Waxed canvas. Inner zip pocket. Leather straps.',
+    id: 'af-04', code: 'AF-04', name: 'Utility Pack', category: 'accessories', price: 14500,
+    blurb: 'Waxed canvas roll top. Padded back. Inner zip pocket.',
     sizes: ['One size'],
     specs: [
-      ['Fabric', 'Waxed canvas with leather straps and an inner zip pocket. [NEEDS: confirmed dimensions and capacity.]'],
+      ['Fabric', 'Waxed canvas with a roll top closure, padded back panel and an inner zip pocket. [NEEDS: confirmed dimensions and capacity.]'],
       ['Delivery and returns', '[NEEDS: carrier, delivery times and returns window.]'],
     ],
-    colors: [{ id: 'black', name: 'Black', swatch: '#232020', stage: '#e85002',
-      images: [{ src: 'assets/tote.webp', w: 882, h: 1000, alt: 'Black tote held up by its straps' }] }],
+    colors: [{ id: 'stone', name: 'Stone', swatch: '#8d8d8d', stage: '#101010',
+      images: [{ src: 'assets/af-04-photo.webp', small: 'assets/af-04-photo-450.webp', w: 900, h: 1200, photo: true,
+        alt: 'Roll top utility pack on a stand in a dark studio' }] }],
   },
 ];
 
@@ -108,3 +125,9 @@ const CATEGORIES = [
 const money = (n) => '¥' + n.toLocaleString('en-US');
 const findProduct = (id) => CATALOG.find((p) => p.id === id);
 const findColor = (product, id) => product.colors.find((c) => c.id === id) || product.colors[0];
+/* The drop reads as three tiles, one per colourway, not one product. */
+const dropColors = () => {
+  const p = findProduct(DROP.product);
+  return p ? p.colors.map((c) => ({ product: p, color: c })) : [];
+};
+const restOfRange = () => CATALOG.filter((p) => p.id !== DROP.product);

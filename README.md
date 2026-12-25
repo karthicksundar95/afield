@@ -12,7 +12,7 @@ Checks: `npm install` once, then `node test-verify.mjs` (add `layout`, `home`, `
 | File | What it is |
 | --- | --- |
 | `index.html` | Home |
-| `shop.html` | Catalog, with the Drop 01 banner and a category filter |
+| `shop.html` | The HUKUM drop banner, one tile per colourway, then the rest of the range |
 | `product.html?p=<id>` | Product page. Ids live in `data.js`; no id means the HUKUM tee |
 | `checkout.html` | Bag and checkout |
 
@@ -22,7 +22,7 @@ Checks: `npm install` once, then `node test-verify.mjs` (add `layout`, `home`, `
   hand-written cards in `shop.html` drift from it.
 - `core.css` / `core.js` — tokens, chrome and the components every page shares.
 - `home.css` / `home.js`, `store.css` / `store.js` — per page.
-- `assets/drop/` — Drop 01 photography and artwork.
+- `assets/drop/` — HUKUM photography and artwork.
 
 Superseded files, which nothing links to any more: `styles.css` and `script.js` (now
 split into `core` + `home`), and the older `base.css` and `tokens.css`. Safe to delete.
@@ -38,7 +38,7 @@ split into `core` + `home`), and the older `base.css` and `tokens.css`. Safe to 
 
 ## Clear these rights before publishing
 
-The Drop 01 artwork carries the name and likeness of a real, living performer, and the
+The HUKUM artwork carries the name and likeness of a real, living performer, and the
 page names a real venue. Before this is published or takes any money, get written
 confirmation that you hold:
 

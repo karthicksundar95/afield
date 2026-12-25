@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Shop — AFIELD</title>
-    <meta name="description" content="Drop 01: the HUKUM fan tee, printed front and back, plus the AFIELD staples.">
+    <meta name="description" content="The HUKUM drop: a fan tee printed front and back for the London live date, in three colourways.">
     <meta name="theme-color" content="#000000">
     <meta property="og:title" content="Shop — AFIELD">
-    <meta property="og:description" content="Drop 01: the HUKUM fan tee, printed front and back, plus the AFIELD staples.">
+    <meta property="og:description" content="The HUKUM drop: a fan tee printed front and back for the London live date, in three colourways.">
     <meta property="og:type" content="website">
     <!-- [NEEDS: og:image as an absolute URL once the domain is known] -->
     <script>document.documentElement.classList.add('js')</script>
@@ -24,7 +24,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <a class="wordmark" href="index.html" aria-label="AFIELD home">AFIELD</a>
+      <a class="wordmark" href="index.html" aria-label="AFIELD home"><span class="wordmark-stem">af</span>ield</a>
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="shop.html" aria-current="page">Shop</a>
         <a href="index.html#stories">Stories</a>
@@ -47,61 +47,110 @@
     <main id="main">
 
       <!-- DROP BANNER -->
-      <section class="drop" aria-labelledby="drop-title">
+      <section class="drop" aria-labelledby="drop-title" data-colorway="black">
         <div class="heat" data-depth="-.1" aria-hidden="true"><i></i><i></i><i></i></div>
+
         <div class="drop-copy">
-          <p class="eyebrow">Fan tee — limited run</p>
+          <p class="eyebrow">The HUKUM drop — limited run</p>
           <h1 id="drop-title" class="reveal" data-fit><span>HUKUM.</span></h1>
           <p>Printed front and back for the London live date. Garment-dyed heavyweight cotton, boxy oversized cut, three colourways.</p>
+          <dl class="drop-meta">
+            <div><dt>Live date</dt><dd><time datetime="2027-01-15">15.01.2027</time></dd></div>
+            <div><dt>Venue</dt><dd>The O2, Greenwich · London</dd></div>
+          </dl>
           <a class="button" href="#catalog">Shop the drop <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <p class="drop-meta">The O2, Greenwich · London<br>[NEEDS: live date]</p>
-        <img class="drop-figure" data-depth=".08" src="assets/drop/hukum-black-1.webp"
-             srcset="assets/drop/hukum-black-1-620.webp 350w, assets/drop/hukum-black-1.webp 677w"
-             sizes="(max-width: 767px) 60vw, 40vh" width="677" height="1200" fetchpriority="high"
-             alt="Model wearing the HUKUM tee in washed black, front print">
-        <p class="drop-mark" data-fit aria-hidden="true"><span>Drop 01</span></p>
+
+        <div class="drop-stage">
+          <div class="drop-figure" data-depth=".06">
+            <img class="is-on" data-colorway="black" src="assets/drop/hukum-black-1.webp"
+                 srcset="assets/drop/hukum-black-1-620.webp 350w, assets/drop/hukum-black-1.webp 677w"
+                 sizes="(max-width: 900px) 62vw, 34vw" width="677" height="1200" fetchpriority="high"
+                 alt="The HUKUM tee in washed black, front print">
+            <img data-colorway="pine" src="assets/drop/hukum-pine-1.webp"
+                 srcset="assets/drop/hukum-pine-1-620.webp 362w, assets/drop/hukum-pine-1.webp 701w"
+                 sizes="(max-width: 900px) 62vw, 34vw" width="701" height="1200" loading="lazy"
+                 alt="The HUKUM tee in pine, front print">
+            <img data-colorway="bone" src="assets/drop/hukum-bone-back.webp"
+                 srcset="assets/drop/hukum-bone-back-620.webp 335w, assets/drop/hukum-bone-back.webp 648w"
+                 sizes="(max-width: 900px) 62vw, 34vw" width="648" height="1200" loading="lazy"
+                 alt="The HUKUM tee in bone, full back print">
+          </div>
+          <div class="drop-colors" role="group" aria-label="Preview a colourway">
+            <button type="button" data-colorway="black" aria-pressed="true" style="--c:#232020"><span>Washed Black</span></button>
+            <button type="button" data-colorway="pine" aria-pressed="false" style="--c:#4c6560"><span>Pine</span></button>
+            <button type="button" data-colorway="bone" aria-pressed="false" style="--c:#e8e1d0"><span>Bone</span></button>
+          </div>
+        </div>
       </section>
 
-      <!-- CATALOG -->
+      <div class="ticker" aria-hidden="true"><p><span>HUKUM · 15.01.2027 · THE O2 GREENWICH · LIMITED RUN · </span><span>HUKUM · 15.01.2027 · THE O2 GREENWICH · LIMITED RUN · </span></p></div>
+
+      <!-- THE DROP: one tile per colourway -->
       <section class="catalog" id="catalog" aria-labelledby="catalog-title">
         <div class="catalog-head">
-          <h2 id="catalog-title" class="reveal">Everything<br>in stock.</h2>
-          <p class="note">Prices in Japanese yen. [NEEDS: the currency and tax treatment for a UK drop.]</p>
+          <h2 id="catalog-title" class="reveal">Three<br>colourways.</h2>
+          <p class="note">One tee, AF-05, printed front and back. Prices in Japanese yen. [NEEDS: the currency and tax treatment for a UK drop.]</p>
         </div>
 
-        <div class="filters" role="group" aria-label="Filter by category">
-          <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="chip-n num">5</span></button>
-          <button type="button" class="chip" data-filter="tees" aria-pressed="false">Tees <span class="chip-n num">2</span></button>
-          <button type="button" class="chip" data-filter="outerwear" aria-pressed="false">Outerwear <span class="chip-n num">1</span></button>
-          <button type="button" class="chip" data-filter="bottoms" aria-pressed="false">Bottoms <span class="chip-n num">1</span></button>
-          <button type="button" class="chip" data-filter="accessories" aria-pressed="false">Accessories <span class="chip-n num">1</span></button>
-        </div>
-        <p class="result-count" role="status">5 products</p>
+        <div class="grid grid--drop">
+          <article class="card card--light" data-id="hukum" data-colorway="black" style="--i:0; --tile:#a7a7a7">
+            <div class="card-media">
+              <img src="assets/drop/hukum-black-2.webp" srcset="assets/drop/hukum-black-2-620.webp 371w, assets/drop/hukum-black-2.webp 719w"
+                   sizes="(max-width: 767px) 50vw, 33vw" width="719" height="1200" loading="lazy"
+                   alt="Model wearing the HUKUM tee in washed black, standing in side light">
+              <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+              <button type="button" class="card-quick" data-quick="hukum" data-color="black">Quick view</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title"><h3><a href="product.html?p=hukum&amp;c=black">HUKUM Tee — Washed Black</a></h3><span class="price">¥9,800</span></div>
+              <div class="card-sub"><span>AF-05</span><span class="swatches" aria-label="Washed Black"><span class="swatch" style="--c:#232020"></span></span></div>
+            </div>
+          </article>
 
-        <div class="grid">
-          <article class="card card--featured card--light" data-id="hukum" data-category="tees" style="--i:0; --tile:#f9f9f9">
+          <article class="card card--light" data-id="hukum" data-colorway="pine" style="--i:1; --tile:#f9f9f9">
             <div class="card-media">
               <img src="assets/drop/hukum-pine-back.webp" srcset="assets/drop/hukum-pine-back-620.webp 331w, assets/drop/hukum-pine-back.webp 640w"
                    sizes="(max-width: 767px) 50vw, 33vw" width="640" height="1200" loading="lazy"
                    alt="Model seen from behind wearing the HUKUM tee in pine, full back print">
               <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
-              <button type="button" class="card-quick" data-quick="hukum">Quick view</button>
+              <button type="button" class="card-quick" data-quick="hukum" data-color="pine">Quick view</button>
             </div>
             <div class="card-body">
-              <div class="card-title"><h3><a href="product.html?p=hukum">HUKUM Oversized Tee</a></h3><span class="price">¥9,800</span></div>
-              <div class="card-sub">
-                <span>AF-05 · Drop 01</span>
-                <span class="swatches" aria-label="3 colourways">
-                  <span class="swatch" style="--c:#232020"></span><span class="swatch" style="--c:#4c6560"></span><span class="swatch" style="--c:#e8e1d0"></span>
-                </span>
-              </div>
+              <div class="card-title"><h3><a href="product.html?p=hukum&amp;c=pine">HUKUM Tee — Pine</a></h3><span class="price">¥9,800</span></div>
+              <div class="card-sub"><span>AF-05</span><span class="swatches" aria-label="Pine"><span class="swatch" style="--c:#4c6560"></span></span></div>
             </div>
           </article>
 
-          <article class="card card--light" data-id="af-03" data-category="outerwear" style="--i:1; --tile:#a7a7a7">
+          <article class="card card--dark" data-id="hukum" data-colorway="bone" style="--i:2; --tile:#141414">
             <div class="card-media">
-              <img src="assets/jacket.webp" width="868" height="1100" loading="lazy" alt="Olive field jacket seen from the back, with a woven check panel">
+              <img src="assets/drop/hukum-bone-back.webp" srcset="assets/drop/hukum-bone-back-620.webp 335w, assets/drop/hukum-bone-back.webp 648w"
+                   sizes="(max-width: 767px) 50vw, 33vw" width="648" height="1200" loading="lazy"
+                   alt="Model seen from behind wearing the HUKUM tee in bone, full back print">
+              <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+              <button type="button" class="card-quick" data-quick="hukum" data-color="bone">Quick view</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title"><h3><a href="product.html?p=hukum&amp;c=bone">HUKUM Tee — Bone</a></h3><span class="price">¥9,800</span></div>
+              <div class="card-sub"><span>AF-05</span><span class="swatches" aria-label="Bone"><span class="swatch" style="--c:#e8e1d0"></span></span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- THE REST OF THE RANGE -->
+      <section class="catalog range" id="range" aria-labelledby="range-title">
+        <div class="catalog-head">
+          <h2 id="range-title" class="reveal">The rest<br>of AFIELD.</h2>
+          <p class="note">Carried year round, printed with nothing.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card card--photo" data-id="af-03" style="--i:0">
+            <div class="card-media">
+              <img src="assets/af-03-photo-450.webp" srcset="assets/af-03-photo-450.webp 450w, assets/af-03-photo.webp 900w"
+                   sizes="(max-width: 767px) 50vw, 25vw" width="900" height="1200" loading="lazy"
+                   alt="Close crop of a hand drawing up the zip of an olive field jacket in low light">
               <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
               <button type="button" class="card-quick" data-quick="af-03">Quick view</button>
             </div>
@@ -111,9 +160,11 @@
             </div>
           </article>
 
-          <article class="card card--light" data-id="af-01" data-category="tees" style="--i:2; --tile:#f9f9f9">
+          <article class="card card--photo" data-id="af-01" style="--i:1">
             <div class="card-media">
-              <img src="assets/tee.webp" width="683" height="1300" loading="lazy" alt="Black heavyweight tee with dropped shoulders, worn">
+              <img src="assets/af-01-photo-450.webp" srcset="assets/af-01-photo-450.webp 450w, assets/af-01-photo.webp 900w"
+                   sizes="(max-width: 767px) 50vw, 25vw" width="900" height="1200" loading="lazy"
+                   alt="Man in a black heavyweight tee against a near-black studio wall">
               <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
               <button type="button" class="card-quick" data-quick="af-01">Quick view</button>
             </div>
@@ -123,31 +174,34 @@
             </div>
           </article>
 
-          <article class="card card--light" data-id="af-04" data-category="accessories" style="--i:3; --tile:#e85002">
+          <article class="card card--photo" data-id="af-02" style="--i:2">
             <div class="card-media">
-              <img src="assets/tote.webp" width="881" height="1000" loading="lazy" alt="Black tote held up by its straps">
-              <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
-              <button type="button" class="card-quick" data-quick="af-04">Quick view</button>
-            </div>
-            <div class="card-body">
-              <div class="card-title"><h3><a href="product.html?p=af-04">Utility Tote</a></h3><span class="price">¥14,500</span></div>
-              <div class="card-sub"><span>AF-04</span><span class="swatches" aria-label="1 colourway"><span class="swatch" style="--c:#232020"></span></span></div>
-            </div>
-          </article>
-
-          <article class="card card--dark" data-id="af-02" data-category="bottoms" style="--i:4; --tile:#141414">
-            <div class="card-media">
-              <img src="assets/trouser.webp" width="400" height="1000" loading="lazy" alt="Brown wide leg trousers, worn">
+              <img src="assets/af-02-photo-450.webp" srcset="assets/af-02-photo-450.webp 450w, assets/af-02-photo.webp 900w"
+                   sizes="(max-width: 767px) 50vw, 25vw" width="900" height="1200" loading="lazy"
+                   alt="Seated figure in bone wide leg trousers against a black backdrop">
               <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
               <button type="button" class="card-quick" data-quick="af-02">Quick view</button>
             </div>
             <div class="card-body">
               <div class="card-title"><h3><a href="product.html?p=af-02">Wide Leg Trouser</a></h3><span class="price">¥18,000</span></div>
-              <div class="card-sub"><span>AF-02</span><span class="swatches" aria-label="1 colourway"><span class="swatch" style="--c:#a4683f"></span></span></div>
+              <div class="card-sub"><span>AF-02</span><span class="swatches" aria-label="1 colourway"><span class="swatch" style="--c:#e8e1d0"></span></span></div>
+            </div>
+          </article>
+
+          <article class="card card--photo" data-id="af-04" style="--i:3">
+            <div class="card-media">
+              <img src="assets/af-04-photo-450.webp" srcset="assets/af-04-photo-450.webp 450w, assets/af-04-photo.webp 900w"
+                   sizes="(max-width: 767px) 50vw, 25vw" width="900" height="1200" loading="lazy"
+                   alt="Roll top utility pack on a stand in a dark studio">
+              <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+              <button type="button" class="card-quick" data-quick="af-04">Quick view</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title"><h3><a href="product.html?p=af-04">Utility Pack</a></h3><span class="price">¥14,500</span></div>
+              <div class="card-sub"><span>AF-04</span><span class="swatches" aria-label="1 colourway"><span class="swatch" style="--c:#8d8d8d"></span></span></div>
             </div>
           </article>
         </div>
-        <p class="empty-filter" hidden>Nothing in that category yet.</p>
       </section>
     </main>
 
