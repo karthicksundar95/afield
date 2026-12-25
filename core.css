@@ -73,22 +73,25 @@ svg { width: 16px; height: 16px; flex: none; }
 }
 .site-header.away:not(:focus-within) { transform: translateY(-110%); }
 .site-header > * { pointer-events: auto; }
-/* The wordmark is a two-part lockup: AF held in a solid orange squircle, IELD set
-   against it. The squircle is the shape the whole site is built from, and holding the
-   AF in it keeps the joke without leaning on a rule under the letters. */
+/* The wordmark is one word in two inks: AF in branding orange, IELD in white, closed by
+   an orange full stop — the same full stop the headlines end on, so the logo belongs to
+   the type system instead of being a badge sitting next to it. Nothing is boxed. A solid
+   orange panel holding two black letters is a lockup the internet already has a very
+   specific association with, and no amount of good kerning argues a viewer out of it. */
 .wordmark {
-  justify-self: start; display: flex; align-items: stretch; min-height: 44px;
+  justify-self: start; display: flex; align-items: center; min-height: 44px;
   font-weight: 900; font-stretch: 108%; font-size: 26px; letter-spacing: -.045em;
   line-height: 1; text-transform: lowercase; color: var(--white);
 }
-.wordmark-af, .wordmark-rest { display: flex; align-items: center; }
-.wordmark-af {
-  padding: .1em .2em .14em .18em; border-radius: .28em; corner-shape: squircle;
-  background: var(--orange); color: var(--black);
-  transition: background .3s, letter-spacing .4s var(--out);
+/* 900 weight at 26px clears the 3:1 that large bold text needs on black; this colour
+   would not pass at body size, so the mark must not be set smaller than this. */
+.wordmark-af { color: var(--orange); transition: color .3s; }
+.wordmark-stop {
+  color: var(--orange); display: inline-block; transform-origin: 60% 85%;
+  transition: scale .5s var(--spring), color .3s;
 }
-.wordmark-rest { padding-left: .12em; }
-.wordmark:hover .wordmark-af { background: var(--white); }
+.wordmark:hover .wordmark-af { color: var(--white); }
+.wordmark:hover .wordmark-stop, .wordmark:focus-visible .wordmark-stop { scale: 1.42; }
 
 .header-end { justify-self: end; display: flex; align-items: center; gap: 8px; }
 .desktop-nav, .menu-toggle, .bag-link {

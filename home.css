@@ -105,27 +105,27 @@
 .closing { position: relative; isolation: isolate; overflow: hidden; height: clamp(720px, 70vw, 1080px); padding: clamp(72px, 9vw, 144px) var(--pad) 0; }
 .closing-copy { position: relative; z-index: 4; max-width: 640px; }
 .closing-copy p { margin: 24px 0 28px; max-width: 30ch; }
-/* The sign-off mark is the header lockup at scale: the AF slab in solid orange, IELD
-   filled with brushed metal that a highlight travels across. */
+/* The sign-off mark is the header lockup at scale: AF in orange, IELD filled with
+   brushed metal that a highlight travels across, and the orange full stop closing it. */
 .closing-mark {
   position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: .1em;
   font-size: min(25vw, 480px); font-weight: 900; font-stretch: 108%; letter-spacing: -.05em;
   line-height: .74; white-space: nowrap; text-transform: lowercase;
 }
 .closing-mark span { display: inline-flex; align-items: stretch; }
-.closing-mark .mark-af {
-  position: relative; display: flex; align-items: center; overflow: hidden;
-  padding: .07em .1em .11em .08em; border-radius: .2em; corner-shape: squircle;
-  background: var(--orange); color: var(--black); font-style: normal;
-}
-.closing-mark .mark-af::after {
-  content: ''; position: absolute; inset: 0; mix-blend-mode: overlay; opacity: .55;
-  background-image: linear-gradient(104deg, transparent 38%, #fff 46%, transparent 54%);
+.closing-mark .mark-af, .closing-mark .mark-stop { font-style: normal; color: var(--orange); }
+/* The same highlight crosses the orange letters, so the whole word is lit by one pass
+   rather than the metal half catching light on its own. */
+.closing-mark .mark-af, .closing-mark .mark-stop {
+  position: relative; display: inline-block;
+  background-image: linear-gradient(104deg,
+    #e85002 30%, #ff9154 36%, #fff0e4 39%, #ff8042 43%, #e85002 50%);
   background-size: 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: sheen 9s linear infinite;
 }
 .closing-mark .mark-rest {
-  padding-left: .08em; font-style: normal;
+  font-style: normal;
   background-image: var(--chrome); background-size: 260% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: sheen 9s linear infinite;
@@ -171,7 +171,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .closing-mark .mark-rest, .closing-mark .mark-af::after { animation: none; background-position: 42% 0; }
+  .closing-mark .mark-rest, .closing-mark .mark-af, .closing-mark .mark-stop { animation: none; background-position: 42% 0; }
   .js .tile { opacity: 1; translate: none; }
   .tile-quick { opacity: 1; translate: none; }
 }

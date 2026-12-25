@@ -18,11 +18,19 @@
 | A banner that is the film's own room | The clip was shot in a dark cyclorama with a lit floor, so the banner continues that room past the clip's edges: the drawn floor hangs off the figure's box and meets the wall 85% down it, exactly where the filmed one does. The clip is feathered at the edges rather than cut out, and the light follows its timeline |
 | Brushed-metal sheen | The sign-off mark is filled with a chrome gradient that travels across it |
 
-**Wordmark:** a two-part lockup — `af` held in a solid orange squircle, `ield` set against
-it in white. The squircle is the shape the whole site is built from, so the mark is made of
-the system rather than applied to it. It stands on its own in the header: no pill, no menu
-icon attached. The sign-off mark at the foot of the home page is the same lockup at scale,
-with `ield` filled in brushed metal and a highlight travelling across both parts.
+**Wordmark:** one word in two inks — `af` in branding orange, `ield` in white, closed by an
+orange full stop. The full stop is the one the headlines already end on (`HUKUM.`, `Go a
+little further.`), so the mark reads as part of the type system rather than a badge set
+beside it. Nothing is boxed: a solid orange panel holding two black letters is a lockup
+with a very specific association already attached to it, and kerning does not argue a
+viewer out of that. On hover the stop springs up and the `af` goes white. It stands alone
+in the header: no pill, no menu icon attached. The sign-off mark at the foot of the home
+page is the same word at scale, `ield` filled in brushed metal, with one highlight
+travelling across all three parts.
+
+Orange on black clears the 3:1 that large bold text needs, but only at display weight and
+size. The mark must not be set below 26px at 900, and the orange is never used for body
+copy on black.
 
 **Money:** the catalog prices in pence sterling and nothing else. `money()` is the only
 place a price becomes a currency a person reads, and the country picker in the footer is
