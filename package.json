@@ -1,0 +1,26 @@
+{
+  "name": "afield",
+  "version": "1.0.0",
+  "description": "Open `index.html` in a browser, or serve this folder with `python3 -m http.server 8000`.",
+  "main": "script.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karthicksundar95/afield.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/karthicksundar95/afield/issues"
+  },
+  "homepage": "https://github.com/karthicksundar95/afield#readme",
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}

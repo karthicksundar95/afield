@@ -1,9 +1,45 @@
 # AFIELD design direction
 
-**Audience and thesis:** Independent streetwear for people interested in culture and movement. A dark editorial storefront with confident type, human photography and warm, restrained accents. Avoid generic product cards, ornate luxury styling and loud hype.
+**Thesis:** Black space, one source of heat, and people cut out so they stand between the words. Everything else stays quiet.
 
-**System:** Void black `#11100f`, warm bone `#eae2d4`, dark cacao `#302720` and burnt orange `#c65d2e`. System Arial/Helvetica sans until brand fonts are approved. Fluid display typography and an 8px-oriented spacing rhythm. Asymmetric image compositions on desktop collapse naturally for mobile.
+**Colour:** Black `#000`, branding orange `#e85002`, white `#f9f9f9`, light gray `#a7a7a7`, gray `#646464`, dark gray `#333`. The brand gradient (black, `#c10801`, `#f16001`, `#d9c3ab`) appears only as light: the glow behind figures and the grade on the hero photo. Text on orange is black. `#646464` is too dark for text on black.
 
-**Interaction:** Clear links, minimum 44px navigation targets, visible focus, an accessible mobile menu and reduced-motion support. Image hover is optional and nonessential. Content remains usable without the menu script except for the mobile menu.
+**Type:** Archivo, one variable font, with its width (62 to 125) and weight (100 to 900) axes. Headlines are tight (-.045em). Prices use tabular figures.
 
-**Assets:** The photos and wordmark are placeholders; see README before publishing. Replace them with approved original imagery and artwork. Do not copy the supplied reference images or Hestory's assets.
+**Imagery:** People are black and white, halftone or lit by the gradient, so mixed sources read as one shoot. Products keep their true colour, except the black tee, which is neutral gray.
+
+## Techniques, and what each is for
+
+| Technique | Where |
+|---|---|
+| Kinetic type, variable font, stagger | Hero lines enter in sequence and gain weight; manifesto weight follows scroll |
+| Mesh gradient, noise grain | Glow behind the hero and closing figures; grain prevents banding |
+| Duotone / gradient map | Hero photo |
+| Halftone | Manifesto portrait only |
+| Bento, squircle | Collection (squircle where the browser supports it, rounded elsewhere) |
+| Parallax | Figure and glow move at different depths |
+| Masked reveal | Section headings |
+| Rubber banding | Ring resists vertical tilt and springs back; horizontal spin has inertia |
+| Overshoot | Arrow buttons and the size marker |
+| Scrim | Foot of the hero |
+| Glassmorphism | Navigation only |
+| Optical alignment, negative tracking | Large headings pulled to the margin |
+
+## Store pages
+
+Same system, no new devices. The listing is a flat-colour squircle grid, one tile colour
+per product, chosen so the garment reads against it: a black tee needs a light tile, a
+bone tee needs a dark one. The Drop 01 banner repeats the home page's layering — big type
+behind, cut-out figure, bigger type in front — at a smaller scale, so it reads as a
+section rather than a second hero.
+
+The print artwork is black, red and bone on paper, which already sits inside the brand
+gradient. It is shown on a sand panel with `mix-blend-mode: multiply`, so the paper takes
+the panel colour instead of punching a white rectangle into the page.
+
+The size picker's viewfinder marker is reused from the quick view. Prices use tabular
+figures everywhere, including the bag totals.
+
+**Left out:** skeuomorphism (fights the flat graphic look) and chromatic aberration (adds a second colour story beside the orange).
+
+**Motion:** All of it stops under reduced motion, and content is visible without JavaScript.

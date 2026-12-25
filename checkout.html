@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bag — AFIELD</title>
+    <meta name="description" content="Your AFIELD bag.">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:title" content="Bag — AFIELD">
+    <meta property="og:description" content="Your AFIELD bag.">
+    <meta property="og:type" content="website">
+    <!-- [NEEDS: og:image as an absolute URL once the domain is known] -->
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="core.css">
+    <link rel="stylesheet" href="store.css">
+    <script src="data.js" defer></script>
+    <script src="core.js" defer></script>
+    <script src="store.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="AFIELD home">AFIELD</a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="shop.html">Shop</a>
+        <a href="index.html#stories">Stories</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="header-end">
+        <a class="bag-link" href="checkout.html" aria-label="Bag, empty">Bag <span class="bag-count" data-empty>0</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#stories">Stories</a>
+      <a href="index.html#about">About</a>
+      <a href="checkout.html">Bag</a>
+    </nav>
+    <main id="main" class="checkout-page">
+      <div class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="shop.html">Shop</a> <span aria-hidden="true">/</span> <span>Bag</span>
+        </nav>
+        <h1 class="reveal">Bag.</h1>
+      </div>
+      <p id="status" class="visually-hidden" role="status"></p>
+
+      <section class="checkout" aria-label="Bag and checkout" hidden>
+        <div>
+          <ol class="steps">
+            <li aria-current="step"><span class="num">1</span> Bag</li>
+            <li><span class="num">2</span> Delivery</li>
+            <li><span class="num">3</span> Payment</li>
+          </ol>
+
+          <div class="lines"></div>
+
+          <form class="block" id="delivery" autocomplete="on">
+            <h2>Delivery</h2>
+            <div class="form-grid">
+              <div class="field field--span">
+                <label for="name">Full name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field field--span">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field field--span">
+                <label for="address">Address</label>
+                <input id="address" name="address" type="text" autocomplete="street-address" required>
+              </div>
+              <div class="field">
+                <label for="city">City</label>
+                <input id="city" name="city" type="text" autocomplete="address-level2" required>
+              </div>
+              <div class="field">
+                <label for="postcode">Postcode</label>
+                <input id="postcode" name="postcode" type="text" autocomplete="postal-code" required>
+              </div>
+              <div class="field field--span">
+                <label for="country">Country</label>
+                <select id="country" name="country" autocomplete="country-name">
+                  <option>United Kingdom</option>
+                  <option>Japan</option>
+                  <option>Other — [NEEDS: shipping regions]</option>
+                </select>
+              </div>
+            </div>
+            <p class="note" style="margin-top:14px">Nothing typed here is sent anywhere or saved. [NEEDS: a real order and address service before launch.]</p>
+          </form>
+
+          <section class="block pay-off" aria-labelledby="pay-title">
+            <h3 id="pay-title">Payment</h3>
+            <p>Payment isn't connected on this preview, so no order can be placed and no card details are asked for.</p>
+            <p>[NEEDS: a payment provider, order confirmation, tax and shipping rates, and the refund and returns policy.]</p>
+          </section>
+        </div>
+
+        <aside class="summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Summary</h2>
+          <div class="sum-row"><span>Items</span><span class="sum-items">0 items</span></div>
+          <div class="sum-row"><span>Subtotal</span><span class="sum-subtotal price">¥0</span></div>
+          <div class="sum-row sum-row--muted"><span>Shipping</span><span>Not set</span></div>
+          <div class="sum-row sum-row--total"><span>Total</span><span class="sum-total price">¥0</span></div>
+          <button type="button" class="button button--wide" disabled aria-describedby="pay-why">Pay <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p class="note" id="pay-why">Checkout isn't connected on this preview. The total excludes shipping.</p>
+        </aside>
+      </section>
+
+      <section class="empty wrap" hidden>
+        <h2>Your bag is empty.</h2>
+        <p class="note">Nothing in here yet.</p>
+        <a class="button" href="shop.html">Shop the drop <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </section>
+
+      <noscript>
+        <div class="empty wrap">
+          <h2>Your bag needs JavaScript.</h2>
+          <p class="note">The bag is kept in your browser, so this page can't show it without JavaScript.</p>
+          <a class="button" href="shop.html">Back to the shop <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </noscript>
+    </main>
+
+    <footer class="footer">
+      <p>© AFIELD</p>
+      <nav aria-label="Footer navigation">
+        <a href="shop.html">Shop</a>
+        <a href="index.html#stories">Stories</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <p>Made to move beyond.</p>
+    </footer>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="arrow-right" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="close" viewBox="0 0 16 16"><path d="m3.5 3.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    </svg>
+  </body>
+</html>

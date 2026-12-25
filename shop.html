@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shop — AFIELD</title>
+    <meta name="description" content="Drop 01: the HUKUM fan tee, printed front and back, plus the AFIELD staples.">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:title" content="Shop — AFIELD">
+    <meta property="og:description" content="Drop 01: the HUKUM fan tee, printed front and back, plus the AFIELD staples.">
+    <meta property="og:type" content="website">
+    <!-- [NEEDS: og:image as an absolute URL once the domain is known] -->
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="core.css">
+    <link rel="stylesheet" href="store.css">
+    <script src="data.js" defer></script>
+    <script src="core.js" defer></script>
+    <script src="store.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="AFIELD home">AFIELD</a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="shop.html" aria-current="page">Shop</a>
+        <a href="index.html#stories">Stories</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="header-end">
+        <a class="bag-link" href="checkout.html" aria-label="Bag, empty">Bag <span class="bag-count" data-empty>0</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#stories">Stories</a>
+      <a href="index.html#about">About</a>
+      <a href="checkout.html">Bag</a>
+    </nav>
+    <main id="main">
+
+      <!-- DROP BANNER -->
+      <section class="drop" aria-labelledby="drop-title">
+        <div class="heat" data-depth="-.1" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="drop-copy">
+          <p class="eyebrow">Fan tee — limited run</p>
+          <h1 id="drop-title" class="reveal" data-fit><span>HUKUM.</span></h1>
+          <p>Printed front and back for the London live date. Garment-dyed heavyweight cotton, boxy oversized cut, three colourways.</p>
+          <a class="button" href="#catalog">Shop the drop <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <p class="drop-meta">The O2, Greenwich · London<br>[NEEDS: live date]</p>
+        <img class="drop-figure" data-depth=".08" src="assets/drop/hukum-black-1.webp"
+             srcset="assets/drop/hukum-black-1-620.webp 350w, assets/drop/hukum-black-1.webp 677w"
+             sizes="(max-width: 767px) 60vw, 40vh" width="677" height="1200" fetchpriority="high"
+             alt="Model wearing the HUKUM tee in washed black, front print">
+        <p class="drop-mark" data-fit aria-hidden="true"><span>Drop 01</span></p>
+      </section>
+
+      <!-- CATALOG -->
+      <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-head">
+          <h2 id="catalog-title" class="reveal">Everything<br>in stock.</h2>
+          <p class="note">Prices in Japanese yen. [NEEDS: the currency and tax treatment for a UK drop.]</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter by category">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="chip-n num">5</span></button>
+          <button type="button" class="chip" data-filter="tees" aria-pressed="false">Tees <span class="chip-n num">2</span></button>
+          <button type="button" class="chip" data-filter="outerwear" aria-pressed="false">Outerwear <span class="chip-n num">1</span></button>
+          <button type="button" class="chip" data-filter="bottoms" aria-pressed="false">Bottoms <span class="chip-n num">1</span></button>
+          <button type="button" class="chip" data-filter="accessories" aria-pressed="false">Accessories <span class="chip-n num">1</span></button>
+        </div>
+        <p class="result-count" role="status">5 products</p>
+
+        <div class="grid">
+          <article class="card card--featured card--light" data-id="hukum" data-category="tees" style="--i:0; --tile:#f9f9f9">
+            <div class="card-media">
+              <img src="assets/drop/hukum-pine-back.webp" srcset="assets/drop/hukum-pine-back-620.webp 331w, assets/drop/hukum-pine-back.webp 640w"
+                   sizes="(max-width: 767px) 50vw, 33vw" width="640" height="1200" loading="lazy"
+                   alt="Model seen from behind wearing the HUKUM tee in pine, full back print">
+              <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+              <button type="button" class="card-quick" data-quick="hukum">Quick view</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title"><h3><a href="product.html?p=hukum">HUKUM Oversized Tee</a></h3><span class="price">¥9,800</span></div>
+              <div class="card-sub">
+                <span>AF-05 · Drop 01</span>
+                <span class="swatches" aria-label="3 colourways">
+                  <span class="swatch" style="--c:#232020"></span><span class="swatch" style="--c:#4c6560"></span><span class="swatch" style="--c:#e8e1d0"></span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--light" data-id="af-03" data-category="outerwear" style="--i:1; --tile:#a7a7a7">
+            <div class="card-media">
+              <img src="assets/jacket.webp" width="868" height="1100" loading="lazy" alt="Olive field jacket seen from the back, with a woven check panel">
+              <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+              <button type="button" class="card-quick" data-quick="af-03">Quick view</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title"><h3><a href="product.html?p=af-03">Field Jacket</a></h3><span class="price">¥38,000</span></div>
+              <div class="card-sub"><span>AF-03</span><span class="swatches" aria-label="1 colourway"><span class="swatch" style="--c:#8a8a5c"></span></span></div>
+            </div>
+          </article>
+
+          <article class="card card--light" data-id="af-01" data-category="tees" style="--i:2; --tile:#f9f9f9">
+            <div class="card-media">
+              <img src="assets/tee.webp" width="683" height="1300" loading="lazy" alt="Black heavyweight tee with dropped shoulders, worn">
+              <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+              <button type="button" class="card-quick" data-quick="af-01">Quick view</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title"><h3><a href="product.html?p=af-01">Heavyweight Tee</a></h3><span class="price">¥8,500</span></div>
+              <div class="card-sub"><span>AF-01</span><span class="swatches" aria-label="1 colourway"><span class="swatch" style="--c:#232020"></span></span></div>
+            </div>
+          </article>
+
+          <article class="card card--light" data-id="af-04" data-category="accessories" style="--i:3; --tile:#e85002">
+            <div class="card-media">
+              <img src="assets/tote.webp" width="881" height="1000" loading="lazy" alt="Black tote held up by its straps">
+              <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+              <button type="button" class="card-quick" data-quick="af-04">Quick view</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title"><h3><a href="product.html?p=af-04">Utility Tote</a></h3><span class="price">¥14,500</span></div>
+              <div class="card-sub"><span>AF-04</span><span class="swatches" aria-label="1 colourway"><span class="swatch" style="--c:#232020"></span></span></div>
+            </div>
+          </article>
+
+          <article class="card card--dark" data-id="af-02" data-category="bottoms" style="--i:4; --tile:#141414">
+            <div class="card-media">
+              <img src="assets/trouser.webp" width="400" height="1000" loading="lazy" alt="Brown wide leg trousers, worn">
+              <svg class="card-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+              <button type="button" class="card-quick" data-quick="af-02">Quick view</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title"><h3><a href="product.html?p=af-02">Wide Leg Trouser</a></h3><span class="price">¥18,000</span></div>
+              <div class="card-sub"><span>AF-02</span><span class="swatches" aria-label="1 colourway"><span class="swatch" style="--c:#a4683f"></span></span></div>
+            </div>
+          </article>
+        </div>
+        <p class="empty-filter" hidden>Nothing in that category yet.</p>
+      </section>
+    </main>
+
+    <dialog class="quick" aria-labelledby="quick-title">
+      <div class="quick-image"><img alt="" width="800" height="1000"></div>
+      <div class="quick-body">
+        <button type="button" class="round quick-close" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+        <p class="quick-code"></p>
+        <h2 id="quick-title"></h2>
+        <p class="quick-desc"></p>
+        <fieldset class="sizes"><legend>Choose your size</legend><div class="size-row" data-name="quick-size"><span class="size-mark" aria-hidden="true"></span></div></fieldset>
+        <p class="quick-price price"></p>
+        <div class="quick-foot">
+          <button type="button" class="button quick-add">Add to bag <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="text-link quick-more" href="shop.html">Full details <svg aria-hidden="true"><use href="#arrow-right"/></svg></a>
+        </div>
+        <p class="added" role="status"></p>
+        <p class="quick-note note">A preview bag. Checkout isn't connected yet.</p>
+      </div>
+    </dialog>
+
+    <footer class="footer">
+      <p>© AFIELD</p>
+      <nav aria-label="Footer navigation">
+        <a href="shop.html">Shop</a>
+        <a href="index.html#stories">Stories</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <p>Made to move beyond.</p>
+    </footer>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="arrow-right" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="close" viewBox="0 0 16 16"><path d="m3.5 3.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    </svg>
+  </body>
+</html>

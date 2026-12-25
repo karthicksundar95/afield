@@ -3,118 +3,196 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="AFIELD is an independent streetwear and lifestyle label. Made to move beyond.">
-    <meta name="theme-color" content="#11100f">
     <title>AFIELD — Made to move beyond</title>
-    <link rel="preconnect" href="https://images.unsplash.com">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <meta name="description" content="AFIELD is an independent Japanese streetwear label. Rooted in craft, made to move beyond.">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:title" content="AFIELD — Made to move beyond">
+    <meta property="og:description" content="Independent Japanese streetwear. Rooted in craft, made to move beyond.">
+    <meta property="og:type" content="website">
+    <!-- [NEEDS: og:image as an absolute URL once the domain is known] -->
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="core.css">
+    <link rel="stylesheet" href="home.css">
+    <script src="data.js" defer></script>
+    <script src="core.js" defer></script>
+    <script src="home.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="AFIELD home">AFIELD</a>
+      <a class="wordmark" href="index.html" aria-label="AFIELD home">AFIELD</a>
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#collection">Collection</a>
-        <a href="#story">Our story</a>
-        <a href="#world">The world</a>
+        <a href="shop.html">Shop</a>
+        <a href="#stories">Stories</a>
+        <a href="#about">About</a>
       </nav>
-      <a class="header-link" href="#collection">Explore AFIELD <span aria-hidden="true">↗</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
-        <span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
-      </button>
+      <div class="header-end">
+        <a class="bag-link" href="checkout.html" aria-label="Bag, empty">Bag <span class="bag-count" data-empty>0</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
     </header>
 
     <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
-      <a href="#collection">Collection <span aria-hidden="true">↗</span></a>
-      <a href="#story">Our story <span aria-hidden="true">↗</span></a>
-      <a href="#world">The world <span aria-hidden="true">↗</span></a>
+      <a href="shop.html">Shop</a>
+      <a href="#stories">Stories</a>
+      <a href="#about">About</a>
+      <a href="checkout.html">Bag</a>
     </nav>
 
     <main id="main">
+
+      <!-- HERO: type behind, figure, type in front -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <img class="hero-image" src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&amp;fit=crop&amp;w=2200&amp;q=85" alt="" width="2200" height="1467" fetchpriority="high">
-        <div class="hero-shade"></div>
-        <div class="hero-content">
-          <p class="eyebrow"><span class="orange-dot"></span> Independent by nature</p>
-          <h1 id="hero-title">MADE TO<br><em>MOVE</em> BEYOND<span class="orange-period">.</span></h1>
-          <div class="hero-bottom">
-            <p>For the places we come from.<br>And everywhere we go next.</p>
-            <a class="round-link" href="#collection">Explore the collection <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="hero-index" aria-hidden="true"><span>AF / 001</span><span>SCROLL TO EXPLORE ↓</span></div>
-      </section>
-
-      <div class="ticker" aria-hidden="true">
-        <div>MOVE WITH PURPOSE <span>✳</span> CARRY YOUR ROOTS <span>✳</span> FIND YOUR OWN WAY <span>✳</span> MOVE WITH PURPOSE <span>✳</span> CARRY YOUR ROOTS <span>✳</span> FIND YOUR OWN WAY <span>✳</span></div>
-      </div>
-
-      <section class="collection section-pad" id="collection" aria-labelledby="collection-title">
-        <div class="section-topline"><span>01 / THE COLLECTION</span><span>CONSIDERED FOR THE EVERYDAY</span></div>
-        <div class="section-heading">
-          <h2 id="collection-title">A DIFFERENT<br><span>POINT OF VIEW.</span></h2>
-          <p>Clothing is only the beginning. A way to carry where you've been, and move toward what's next.</p>
-        </div>
-        <p class="preview-note">Visual direction only. AFIELD's collection is being prepared.</p>
-        <div class="image-grid">
-          <figure class="image-card image-card-large">
-            <div class="image-wrap"><img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Streetwear-inspired fashion portrait" width="1200" height="1500" loading="lazy"></div>
-            <figcaption><span>01 — THE EVERYDAY</span><span>STUDY IN MOVEMENT</span></figcaption>
-          </figure>
-          <figure class="image-card image-card-small">
-            <div class="image-wrap"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Fashion portrait in an urban setting" width="1000" height="1250" loading="lazy"></div>
-            <figcaption><span>02 — THE INDIVIDUAL</span><span>STUDY IN FORM</span></figcaption>
-          </figure>
+        <div class="heat" data-depth="-.12" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h1 id="hero-title" class="hero-title">
+          <span class="line line-back" data-fit><span>Made</span> <span>to</span></span>
+          <span class="line line-front" data-fit><span>Move</span> <span>beyond.</span></span>
+        </h1>
+        <img class="hero-figure" data-depth=".1" src="assets/hero.webp" srcset="assets/hero-900.webp 566w, assets/hero.webp 943w"
+             sizes="(max-width: 767px) 100vw, 60vh" width="943" height="1500" fetchpriority="high"
+             alt="A person in an oversized puffer jacket, collar pulled up to their face, lit in deep orange">
+        <div class="hero-foot">
+          <p>For the places we come from.<br>And everywhere we go next.</p>
+          <a class="button" href="shop.html">Explore the collection <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </section>
 
-      <section class="manifesto section-pad" id="story" aria-labelledby="story-title">
-        <div class="section-topline"><span>02 / THE IDEA</span><span>ROOTED IN MOVEMENT</span></div>
-        <div class="manifesto-inner">
-          <p class="manifesto-mark" aria-hidden="true">A<span>.</span></p>
+      <!-- COLLECTION: bento -->
+      <section class="collection" id="collection" aria-labelledby="collection-title">
+        <div class="section-head">
+          <h2 id="collection-title" class="reveal">A different<br>point of view.</h2>
           <div>
-            <p class="eyebrow"><span class="orange-dot"></span> A FIELD OF YOUR OWN</p>
-            <h2 id="story-title">WHERE YOU'RE FROM<br>IS PART OF <em>WHERE<br>YOU'RE GOING.</em></h2>
-            <p class="manifesto-copy">Afield means away from familiar surroundings. We believe the things you carry with you — your roots, your ideas, your perspective — are what make the journey yours.</p>
-            <a class="text-link" href="#world">STEP INTO OUR WORLD <span aria-hidden="true">↗</span></a>
+            <p>Clothing is only the beginning. A way to carry where you've been, and move toward what's next.</p>
+            <a class="text-link" href="shop.html">Drop 01 — HUKUM is live <svg aria-hidden="true"><use href="#arrow-right"/></svg></a>
           </div>
+        </div>
+
+        <div class="bento">
+          <article class="tile tile-jacket" style="--i:0">
+            <h3><a href="product.html?p=af-03">Field Jacket</a></h3>
+            <img src="assets/jacket.webp" width="868" height="1100" loading="lazy" alt="Olive field jacket seen from the back, with a woven check panel">
+            <p class="tile-meta"><span>AF-03</span><span class="price">¥38,000</span></p>
+            <button type="button" class="tile-quick" data-quick="af-03"><span>Quick view</span></button>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+          </article>
+
+          <div class="runner" aria-hidden="true"><p>道 the way — 間 space between — 型 form — 根 roots — 道 the way — 間 space between — 型 form — 根 roots — </p></div>
+
+          <article class="tile tile-tee" style="--i:1">
+            <h3><a href="product.html?p=af-01">Heavyweight Tee</a></h3>
+            <img src="assets/tee.webp" width="683" height="1300" loading="lazy" alt="Black heavyweight tee with dropped shoulders, worn">
+            <p class="tile-meta"><span>AF-01</span><span class="price">¥8,500</span></p>
+            <button type="button" class="tile-quick" data-quick="af-01"><span>Quick view</span></button>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+          </article>
+
+          <article class="tile tile-tote" style="--i:2">
+            <h3><a href="product.html?p=af-04">Utility Tote</a></h3>
+            <img src="assets/tote.webp" width="881" height="1000" loading="lazy" alt="Black tote held up by its straps">
+            <p class="tile-meta"><span>AF-04</span><span class="price">¥14,500</span></p>
+            <button type="button" class="tile-quick" data-quick="af-04"><span>Quick view</span></button>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+          </article>
+
+          <article class="tile tile-trouser" style="--i:3">
+            <h3><a href="product.html?p=af-02">Wide Leg Trouser</a></h3>
+            <img src="assets/trouser.webp" width="400" height="1000" loading="lazy" alt="Brown wide leg trousers, worn">
+            <p class="tile-meta"><span>AF-02</span><span class="price">¥18,000</span></p>
+            <button type="button" class="tile-quick" data-quick="af-02"><span>Quick view</span></button>
+            <svg class="tile-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+          </article>
         </div>
       </section>
 
-      <section class="world section-pad" id="world" aria-labelledby="world-title">
-        <div class="section-topline"><span>03 / THE WORLD OF AFIELD</span><span>PEOPLE. PLACES. PERSPECTIVES.</span></div>
-        <div class="world-grid">
-          <div class="world-image"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Editorial fashion in a city setting" width="1400" height="1750" loading="lazy"></div>
-          <div class="world-content">
-            <span class="world-number">AF / 003</span>
-            <div>
-              <p class="eyebrow"><span class="orange-dot"></span> MORE THAN WHAT YOU WEAR</p>
-              <h2 id="world-title">DIFFERENT<br>ROOTS.<br><em>SHARED</em><br>GROUND.</h2>
-              <p>Shaped by movement, culture and individuality. Inspired by the stories, spaces and people that connect us.</p>
-              <a class="text-link" href="#about">GET TO KNOW AFIELD <span aria-hidden="true">↗</span></a>
+      <!-- STORIES: draggable ring -->
+      <section class="stories" id="stories" aria-labelledby="stories-title">
+        <div class="ring-stage" role="group" aria-label="Portraits. Drag, or use the arrow buttons, to turn the ring.">
+          <div class="ring">
+            <img src="assets/ring-1.webp" width="660" height="880" loading="lazy" draggable="false" alt="Person in white sunglasses with a jacket over one shoulder">
+            <img src="assets/ring-2.webp" width="660" height="880" loading="lazy" draggable="false" alt="Man in a cap and a pale puffer jacket">
+            <img src="assets/ring-3.webp" width="660" height="880" loading="lazy" draggable="false" alt="Person with cropped blonde hair in a puffer and long black skirt">
+            <img src="assets/ring-4.webp" width="660" height="880" loading="lazy" draggable="false" alt="Smiling man in a patterned jacket looking at his phone">
+            <img src="assets/ring-5.webp" width="660" height="880" loading="lazy" draggable="false" alt="Man in black mid-stride against a pale wall">
+            <img src="assets/ring-6.webp" width="660" height="880" loading="lazy" draggable="false" alt="Man in round sunglasses resting his chin on his hand">
+            <img src="assets/ring-7.webp" width="660" height="880" loading="lazy" draggable="false" alt="Man in a black overshirt and cap, seen from above">
+            <img src="assets/ring-8.webp" width="660" height="880" loading="lazy" draggable="false" alt="Blonde person in sunglasses and a leather jacket, crouching">
+          </div>
+        </div>
+        <div class="stories-foot">
+          <h2 id="stories-title" class="reveal">Different roots.<br>Shared ground.</h2>
+          <div class="stories-side">
+            <p>Shaped by movement, culture and individuality. Inspired by the stories, spaces and people that connect us.</p>
+            <div class="ring-controls">
+              <button type="button" class="round" data-turn="-1" aria-label="Turn ring left"><svg class="flip" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+              <button type="button" class="round" data-turn="1" aria-label="Turn ring right"><svg aria-hidden="true"><use href="#arrow-right"/></svg></button>
             </div>
-            <span class="world-caption">A DIFFERENT PLACE. A DIFFERENT PERSPECTIVE.</span>
           </div>
         </div>
       </section>
 
-      <section class="closing section-pad" id="about" aria-labelledby="closing-title">
-        <p class="eyebrow"><span class="orange-dot"></span> THE JOURNEY STARTS HERE</p>
-        <h2 id="closing-title">GO A LITTLE<br><em>FURTHER.</em></h2>
-        <p>Independent streetwear. Culture, movement and individuality.</p>
-        <a class="round-link" href="#top">Back to the beginning <span aria-hidden="true">↗</span></a>
+      <!-- MANIFESTO: halftone on orange, weight follows scroll -->
+      <section class="manifesto" id="about" aria-labelledby="about-title">
+        <img class="manifesto-figure" data-depth=".06" src="assets/halftone.webp" width="954" height="1500" loading="lazy" alt="Halftone portrait of a man in round sunglasses and a leather jacket">
+        <h2 id="about-title" class="weighted">
+          <span class="wl">Where you're</span>
+          <span class="wl">from is part</span>
+          <span class="wl">of where</span>
+          <span class="wl">you're going.</span>
+        </h2>
+        <p class="manifesto-copy">Afield means away from familiar surroundings. We believe the things you carry, your roots, your ideas, your perspective, are what make the journey yours. Crafted in Japan. Worn everywhere.</p>
+      </section>
+
+      <!-- CLOSING -->
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="heat heat-closing" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="closing-copy">
+          <h2 id="closing-title" class="reveal">Go a little<br>further.</h2>
+          <p>Independent streetwear. Culture, movement and individuality.</p>
+          <a class="button" href="shop.html">Shop the collection <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <p class="closing-mark" data-fit aria-hidden="true"><span>AFIELD</span></p>
+        <img class="closing-figure" data-depth=".05" src="assets/silhouette.webp" width="912" height="1300" loading="lazy" alt="">
       </section>
     </main>
 
     <footer class="footer">
-      <div class="footer-top"><a class="footer-brand" href="#top" aria-label="AFIELD home">AFIELD</a><p>MADE TO MOVE BEYOND.</p></div>
-      <div class="footer-bottom">
-        <p>© AFIELD. ALL RIGHTS RESERVED.</p>
-        <nav aria-label="Footer navigation"><a href="#collection">COLLECTION</a><a href="#story">OUR STORY</a><a href="#world">THE WORLD</a></nav>
-        <p>INDEPENDENT BY NATURE.</p>
-      </div>
+      <p>© AFIELD</p>
+      <nav aria-label="Footer navigation">
+        <a href="shop.html">Shop</a>
+        <a href="#stories">Stories</a>
+        <a href="#about">About</a>
+      </nav>
+      <p>Made to move beyond.</p>
     </footer>
+
+    <dialog class="quick" aria-labelledby="quick-title">
+      <div class="quick-image"><img alt="" width="800" height="1000"></div>
+      <div class="quick-body">
+        <button type="button" class="round quick-close" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+        <p class="quick-code"></p>
+        <h2 id="quick-title"></h2>
+        <p class="quick-desc"></p>
+        <fieldset class="sizes"><legend>Choose your size</legend><div class="size-row" data-name="quick-size"><span class="size-mark" aria-hidden="true"></span></div></fieldset>
+        <p class="quick-price price"></p>
+        <div class="quick-foot">
+          <button type="button" class="button quick-add">Add to bag <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="text-link quick-more" href="shop.html">Full details <svg aria-hidden="true"><use href="#arrow-right"/></svg></a>
+        </div>
+        <p class="added" role="status"></p>
+        <p class="quick-note note">A preview bag. Checkout isn't connected yet.</p>
+      </div>
+    </dialog>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="arrow-right" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="close" viewBox="0 0 16 16"><path d="m3.5 3.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    </svg>
   </body>
 </html>

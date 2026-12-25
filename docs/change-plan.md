@@ -1,0 +1,55 @@
+# AFIELD — Change Plan
+
+**Mode:** Improve (redesign)
+**Direction:** Japanese-themed streetwear store, Uniqlo-level ambition
+
+---
+
+## Changes
+
+| # | Change | Why (finding) | Pages / files | Risk | Done when |
+|---|---|---|---|---|---|
+| 1 | Japanese aesthetic redesign via Hallmark | No Japanese influence exists (#2) | All pages, DESIGN.md, styles.css | High — replaces current visual language | Hero section built, DESIGN.md updated, user approves before/after |
+| 2 | Build Home page | Only 1 page exists (#1) | index.html, styles.css | Med | Hero, featured products, brand teaser, editorial preview all present |
+| 3 | Build Shop page | No catalog (#3) | shop.html, styles.css | Med | Product grid with category filtering, sort, responsive layout |
+| 4 | Build Product page | No product detail (#3) | product.html, styles.css | Med | Image gallery, sizing, description, add-to-cart UI, related products |
+| 5 | Build Stories page | No editorial structure (#4) | stories.html, styles.css | Low | Article listing grid, article detail template |
+| 6 | Build About page | #about link goes nowhere (#11) | about.html, styles.css | Low | Brand story, philosophy, team/values section |
+| 7 | Shared header/footer/nav | Single-page has no routing (#1) | All pages, script.js | Med | Consistent nav across all pages, mobile menu works everywhere |
+| 8 | Fix ticker | Dead markup (#5) | styles.css | Low | Animated marquee or removed |
+| 9 | Responsive images + hero a11y | No srcset, empty alt, no aspect-ratio (#6) | All pages | Low | srcset on all images, descriptive alts, aspect-ratio on hero |
+| 10 | Fix semantic markup | `<em>` misuse (#7) | All pages | Low | Outline text uses `<span>` not `<em>` |
+| 11 | Mobile menu focus trap | No focus trap (#8) | script.js | Low | Focus trapped when menu is open |
+| 12 | Bump min font size to 12px | 10px below legibility (#9) | styles.css | Low | No text below 12px |
+| 13 | Add social meta / OG tags | Missing (#10) | All pages | Low | OG image, title, description on every page |
+
+## Not changing
+- Brand name AFIELD — user confirmed keep
+- Dark overall mood — user confirmed keep
+- Vanilla JS approach (no frameworks) — works, no reason to change
+
+## Changed since
+- Color palette and homepage design: replaced from the user's references (2026-12-25). See DESIGN.md. Earlier version in archive/2026-12-25-dusk
+
+## Added 2026-12-25 — store pages
+- `shop.html`, `product.html` and `checkout.html` built in the existing black-and-orange
+  system; stylesheet and script split into shared (`core`) and per-page files.
+- Drop 01 added to `data.js`, which is now the single catalog for every page.
+- Bag kept in `localStorage`; checkout deliberately collects no payment details.
+
+## Redirects
+- `#collection` → `/shop.html`
+- `#story` → `/stories.html`
+- `#world` → `/about.html`
+- `#about` → `/about.html`
+
+## Build order
+1. **Sample** — Hallmark redesign: Japanese-themed hero section → new DESIGN.md (Stop 4: user approves)
+2. **Structure** — Shared header/footer, page shells, nav routing
+3. **Home** — Redesigned landing with featured products, brand teaser
+4. **Shop** — Catalog grid with filtering
+5. **Product** — Detail page template
+6. **Stories** — Editorial listing + article template
+7. **About** — Brand philosophy page
+8. **Standards fixes** — srcset, alts, semantic markup, focus trap, font sizes, OG tags, ticker
+9. **Review + polish** — Final website-review pass, critique-and-repair
