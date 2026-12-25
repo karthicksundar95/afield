@@ -36,6 +36,9 @@ if (dropBanner) {
   if (film && !calmHere.matches) {
     // the mesh behind the film follows the shirt the film is showing
     film.addEventListener('timeupdate', () => {
+      // only while the film is the thing on screen — otherwise it would overrule a
+      // colour the person picked themselves and the stills would fight the clock
+      if (!dropBanner.classList.contains('has-film')) return;
       const next = colorwayAt(film.currentTime);
       if (next !== dropBanner.dataset.colorway) paint(next);
     });

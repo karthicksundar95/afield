@@ -163,15 +163,24 @@ async function listing() {
   });
   check('the banner film is set up to blend and loop', Array.isArray(film) && !film.length, String(film));
 
-  // choosing a colourway swaps the garment and recolours the mesh behind it
+  // choosing a colourway swaps the garment and recolours the mesh behind it.
+  // Hold the film first: it loops and drives the mesh off its own clock, so an unpaused
+  // clip can roll past the picked colourway while this check waits on the transition.
+  await p.evaluate(() => { const f = document.querySelector('.drop-film'); f.pause(); f.currentTime = 0; });
+  // and start from a known colourway: pausing leaves the banner on whatever the film reached
+  await p.click('.drop-colors button[data-colorway="black"]');
+  await p.evaluate(() => document.querySelector('.drop-film').pause());
+  await p.waitForTimeout(1100);
   const before = await p.$eval('.drop', (d) => getComputedStyle(d).getPropertyValue('--g1').trim());
   await p.click('.drop-colors button[data-colorway="pine"]');
+  await p.evaluate(() => document.querySelector('.drop-film').pause());
   // the mesh eases to the new colour, so wait for the transition rather than reading mid-flight
   await p.waitForFunction((from) => getComputedStyle(document.querySelector('.drop')).getPropertyValue('--g1').trim() !== from, before, { timeout: 3000 }).catch(() => {});
   await p.waitForTimeout(1100);
   const after = await p.$eval('.drop', (d) => getComputedStyle(d).getPropertyValue('--g1').trim());
   check('colourway recolours the banner gradient', before !== after && after !== '', `${before} -> ${after}`);
-  check('colourway swaps the garment', await p.$eval('.drop-figure img.is-on', (i) => i.dataset.colorway === 'pine'));
+  const onNow = await p.$$eval('.drop-figure img.is-on', (is) => is.map((i) => i.dataset.colorway).join(','));
+  check('colourway swaps the garment', onNow === 'pine', onNow);
   check('only one garment shows at a time', (await p.locator('.drop-figure img.is-on').count()) === 1);
 
   await p.click('[data-quick="af-04"]');

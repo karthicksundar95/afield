@@ -42,9 +42,14 @@
 .drop-film {
   position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%;
   object-fit: cover; opacity: 0; transition: opacity 1.2s var(--out);
-  /* The film was shot on a near-black plate, so a feathered mask is enough to dissolve its
-     frame into the page. Screen blending did that too, but washed the print out. */
-  --film-mask: radial-gradient(74% 72% at 50% 45%, #000 38%, rgb(0 0 0 / .5) 68%, transparent 89%);
+  /* The film carries its own runway: a dark cyclorama, a floor and the reflection under his
+     boots. That reflection is what grounds him, so the mask only feathers the four edges and
+     leaves the middle — and the floor — intact. The old tight oval cut the legs off and put
+     the cut-out look back. */
+  --film-mask:
+    linear-gradient(to right, transparent 0, #000 13%, #000 87%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 11%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
   -webkit-mask-image: var(--film-mask); mask-image: var(--film-mask);
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;

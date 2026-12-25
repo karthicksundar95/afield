@@ -49,10 +49,12 @@ generated from a prompt — the print is the owner's own file throughout. The fr
 template #16263 and the back view #16262.
 
 `drop/hukum-walk.mp4` / `.webm` is different in kind: it **is** AI generated. The supplied
-washed-black photograph was composited onto a black plate and fed to Kittl's HappyWan 720p
-model as a start frame, which animated it into an eight second runway walk where the shirt
-moves through the three colourways. 120 Kittl tokens. `drop/hukum-walk-poster.webp` is its
-first frame.
+washed-black photograph and the front artwork were given to Kittl's HappyWan 720p model as
+reference images — not as a locked start frame, which is what made the first attempt stand
+still: that photograph is cropped at the thigh, so there were no legs to walk with. Freed
+from the crop, the model builds a full-length figure on a seamless dark runway with a floor
+and a reflection under the boots, and walks six seconds while the shirt moves through the
+three colourways. 90 Kittl tokens. `drop/hukum-walk-poster.webp` is a frame from it.
 
 **This is synthetic footage of a real, identifiable person.** The model did not walk that
 runway; the clip was made from a still of them. A release covering still photography does

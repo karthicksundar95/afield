@@ -57,7 +57,7 @@ const DROP = {
   city: 'London',
   /* The banner film walks through the three colourways. These are the seconds at which
      each one takes over, so the mesh behind the film can follow it. */
-  film: { duration: 8.1, cues: [['black', 0], ['pine', 2.3], ['bone', 5.9]] },
+  film: { duration: 5.97, cues: [['black', 0], ['pine', 1.9], ['bone', 3.9]] },
 };
 const colorwayAt = (t) => {
   let id = DROP.film.cues[0][0];
