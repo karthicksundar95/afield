@@ -34,6 +34,7 @@ photographs so the garment reads against the colourway panel; the artwork files 
 | drop/hukum-black-1.webp, drop/hukum-black-2.webp | Owner-supplied, washed black colourway |
 | drop/hukum-pine-1.webp, drop/hukum-pine-2.webp, drop/hukum-pine-back.webp | Owner-supplied, pine colourway |
 | drop/hukum-bone-back.webp | Owner-supplied, bone colourway |
+| drop/hukum-{black,pine,bone}-{front,back}-flat.webp | Garment-only shots built in Kittl from the owner's own artwork |
 
 The artwork depicts a real, living performer. See README.md for the rights that must be
 cleared before publishing.
@@ -41,5 +42,8 @@ cleared before publishing.
 **Content gaps:** there is no front-on photograph of the bone colourway and no back view
 of the washed black colourway. [NEEDS: both shots, so every colourway shows front and back.]
 
-The banner still shows the tee on a model. [NEEDS: a garment-only shot of each colourway,
-flat or on an invisible mannequin, so the banner can rotate the tee itself.]
+The six garment-only shots were made in Kittl: the supplied artwork was cut out and placed
+on a studio t-shirt mockup, the garment was cut out of that render, and the cotton was
+tinted to each colourway in a local pass that leaves the print untouched. No image was
+generated from a prompt — the print is the owner's own file throughout. The front view is
+template #16263 and the back view #16262.

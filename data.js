@@ -78,6 +78,10 @@ const CATALOG = [
         id: 'black', name: 'Washed Black', swatch: '#232020', stage: '#a7a7a7',
         glow: ['#c10801', '#e85002', '#d9c3ab'],
         images: [
+          { src: 'assets/drop/hukum-black-front-flat.webp', small: 'assets/drop/hukum-black-front-flat-620.webp', w: 900, h: 1200, flat: true,
+            alt: 'The HUKUM tee in washed black, front print, shown on its own' },
+          { src: 'assets/drop/hukum-black-back-flat.webp', small: 'assets/drop/hukum-black-back-flat-620.webp', w: 900, h: 1200, flat: true,
+            alt: 'The HUKUM tee in washed black, full back print, shown on its own' },
           { src: 'assets/drop/hukum-black-1.webp', w: 677, h: 1200, alt: 'Model wearing the HUKUM tee in washed black, front print' },
           { src: 'assets/drop/hukum-black-2.webp', w: 719, h: 1200, alt: 'Model wearing the HUKUM tee in washed black, standing in side light' },
           ART.front, ART.back,
@@ -87,6 +91,10 @@ const CATALOG = [
         id: 'pine', name: 'Pine', swatch: '#4c6560', stage: '#f9f9f9',
         glow: ['#12443c', '#4c6560', '#cfd8cf'],
         images: [
+          { src: 'assets/drop/hukum-pine-front-flat.webp', small: 'assets/drop/hukum-pine-front-flat-620.webp', w: 900, h: 1200, flat: true,
+            alt: 'The HUKUM tee in pine, front print, shown on its own' },
+          { src: 'assets/drop/hukum-pine-back-flat.webp', small: 'assets/drop/hukum-pine-back-flat-620.webp', w: 900, h: 1200, flat: true,
+            alt: 'The HUKUM tee in pine, full back print, shown on its own' },
           { src: 'assets/drop/hukum-pine-1.webp', w: 701, h: 1200, alt: 'Model wearing the HUKUM tee in pine, front print' },
           { src: 'assets/drop/hukum-pine-back.webp', w: 640, h: 1200, alt: 'Model seen from behind wearing the HUKUM tee in pine, full back print' },
           { src: 'assets/drop/hukum-pine-2.webp', w: 930, h: 1200, alt: 'Model seated wearing the HUKUM tee in pine' },
@@ -97,6 +105,10 @@ const CATALOG = [
         id: 'bone', name: 'Bone', swatch: '#e8e1d0', stage: '#141414',
         glow: ['#7a5a36', '#c79a5e', '#e8e1d0'],
         images: [
+          { src: 'assets/drop/hukum-bone-front-flat.webp', small: 'assets/drop/hukum-bone-front-flat-620.webp', w: 900, h: 1200, flat: true,
+            alt: 'The HUKUM tee in bone, front print, shown on its own' },
+          { src: 'assets/drop/hukum-bone-back-flat.webp', small: 'assets/drop/hukum-bone-back-flat-620.webp', w: 900, h: 1200, flat: true,
+            alt: 'The HUKUM tee in bone, full back print, shown on its own' },
           { src: 'assets/drop/hukum-bone-back.webp', w: 648, h: 1200, alt: 'Model seen from behind wearing the HUKUM tee in bone, full back print' },
           ART.front, ART.back,
         ],

@@ -38,12 +38,17 @@
 }
 .drop-figure-cue svg { width: 14px; height: 14px; }
 .drop-figure:hover .drop-figure-cue, .drop-figure:focus-visible .drop-figure-cue { opacity: 1; translate: none; }
+/* The garment hangs on its own, so it can turn slowly in the light. */
 .drop-figure img {
   position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain;
-  opacity: 0; scale: .94; rotate: -5deg; filter: drop-shadow(0 40px 60px rgb(0 0 0 / .55));
-  transition: opacity .55s, scale .9s var(--spring), rotate .9s var(--spring);
+  opacity: 0; scale: .9; rotate: -7deg; filter: drop-shadow(0 50px 70px rgb(0 0 0 / .6));
+  transition: opacity .6s, scale 1s var(--spring), rotate 1s var(--spring);
 }
-.drop-figure img.is-on { opacity: 1; scale: 1; rotate: 0deg; }
+.drop-figure img.is-on { opacity: 1; scale: 1; rotate: 0deg; animation: hang 9s ease-in-out infinite alternate; }
+@keyframes hang {
+  from { transform: translateY(-1.2%) rotate(-1.6deg); }
+  to { transform: translateY(1.2%) rotate(1.6deg); }
+}
 /* Without scripting there is nothing to swap, so show the first and hide the rest. */
 body:not(.js) .drop-figure img:not(.is-on) { display: none; }
 body:not(.js) .drop-figure img.is-on { opacity: 1; scale: 1; rotate: 0deg; }
@@ -256,6 +261,7 @@ body:not(.js) .drop-colors { display: none; }
   .drop { transition: none; }
   .ticker p { animation: none; }
   .drop-figure img { transition: opacity .2s; }
+  .drop-figure img.is-on { animation: none; }
   .js .card { opacity: 1; translate: none; }
   .card-quick { opacity: 1; translate: none; }
 }

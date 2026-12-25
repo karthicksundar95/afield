@@ -171,14 +171,19 @@ async function listing() {
 async function product() {
   const p = await open('product.html?p=hukum', { viewport: { width: 1440, height: 900 } });
   check('product title comes from the catalog', (await p.textContent('#pdp-title')) === 'HUKUM Oversized Tee');
-  check('black colourway has four images', (await p.locator('.thumb').count()) === 4);
+  const counts = await p.evaluate(() => Object.fromEntries(
+    findProduct('hukum').colors.map((c) => [c.id, c.images.length])));
+  check('the gallery shows every image of the colourway', (await p.locator('.thumb').count()) === counts.black);
+  check('every colourway opens on its garment-only shot', await p.evaluate(
+    () => findProduct('hukum').colors.every((c) => c.images[0].flat && c.images[1].flat)));
   await p.locator('.color-label input[value="pine"]').check();
-  check('colourway switch rebuilds the gallery', (await p.locator('.thumb').count()) === 5);
+  check('colourway switch rebuilds the gallery', (await p.locator('.thumb').count()) === counts.pine);
   check('colourway switch changes the image', (await p.getAttribute('.stage img', 'src')).includes('pine'));
   check('colourway name updates', (await p.textContent('.color-value')) === 'Pine');
   await p.click('.stage-next');
   check('next image moves the gallery', (await p.getAttribute('.stage img', 'src')).includes('pine-back'));
-  await p.locator('.thumb').nth(3).click();
+  const artAt = await p.evaluate(() => findColor(findProduct('hukum'), 'pine').images.findIndex((i) => i.art));
+  await p.locator('.thumb').nth(artAt).click();
   check('thumbnail opens the artwork', await p.$eval('.stage img', (i) => i.classList.contains('art')));
   check('artwork gets a light stage', await p.$eval('.stage', (s) => getComputedStyle(s).backgroundColor === 'rgb(231, 224, 211)'));
 
