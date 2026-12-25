@@ -32,33 +32,31 @@
   --fx: calc(var(--pad) + var(--drop-gap) + (100% - 2 * var(--pad) - var(--drop-gap)) * .7747);
 }
 
-/* ── The runway. The film was shot in a dark cyclorama with a lit floor, so the banner
-   is that room continued past the edges of the clip: same horizon, same pool of light,
-   same falloff. Nothing here is decoration — it is what stops the video reading as a
-   rectangle dropped on a gradient. Tones sampled from the clip itself. ── */
-.runway { position: absolute; z-index: 0; inset: 0; overflow: hidden; background: #070707; }
+/* ── The room is black, and that is the whole trick. The clip was shot on a dark
+   cyclorama, so its own four edges are already nearly black — fade it out over black and
+   there is nothing to see. Every earlier attempt lit the area behind it, and then the
+   feather had something to fade *to*: lift the shadows on a screenshot and the rectangle
+   was plainly there on three sides. So the figure now stands in a void, lit only by the
+   clip's own light, and the colour the drop is showing lives over on the type side where
+   no edge can meet it. ── */
+.runway { position: absolute; z-index: 0; inset: 0; overflow: hidden; background: var(--black); }
 
-/* The wall: haze lit from behind the figure, in whichever colourway is showing. */
+/* The heat sits behind the headline, far from the figure, and still takes the colourway.
+   It must stay clear of the film: --fx marks the figure's middle, and this fades out well
+   before it. */
 .runway::before {
   content: ''; position: absolute; inset: 0;
   background:
-    radial-gradient(46vmax 36vmax at var(--fx) 34%,
-      color-mix(in oklab, var(--g1, var(--ember)) 46%, transparent), transparent 70%),
-    radial-gradient(24vmax 22vmax at var(--fx) 50%,
-      color-mix(in oklab, var(--g2, var(--flame)) 34%, transparent), transparent 72%),
-    radial-gradient(30vmax 18vmax at var(--fx) 16%, rgb(90 104 110 / .3), transparent 72%);
-  filter: blur(34px);
+    radial-gradient(38vmax 34vmax at 22% 46%,
+      color-mix(in oklab, var(--g1, var(--ember)) 34%, transparent), transparent 68%),
+    radial-gradient(22vmax 20vmax at 34% 62%,
+      color-mix(in oklab, var(--g2, var(--flame)) 24%, transparent), transparent 70%);
+  filter: blur(46px);
+  /* hard stop well short of the figure, so nothing lit ever meets the clip's edge */
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 34%, transparent 56%);
+  mask-image: linear-gradient(to right, #000 0, #000 34%, transparent 56%);
 }
 
-/* The room falls away at the edges, as it does in the clip. */
-.runway-edge {
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(86% 72% at var(--fx) 44%, transparent 18%, rgb(0 0 0 / .5) 62%, rgb(0 0 0 / .9) 100%),
-    /* and the room closes to black at the foot, so the banner hands over to the ticker
-       without a seam */
-    linear-gradient(transparent 76%, rgb(0 0 0 / .55) 92%, var(--black));
-}
 /* Grain, so none of those gradients band on a wide screen. */
 .runway::after {
   content: ''; position: absolute; inset: 0; opacity: .2; mix-blend-mode: overlay;
@@ -75,25 +73,61 @@
 
 .drop-stage { position: relative; z-index: 3; display: grid; justify-items: center; gap: 24px; }
 .drop-figure { position: relative; display: block; height: var(--fig-h); aspect-ratio: 3 / 4; width: auto; max-width: 100%; }
-/* The floor hangs off the figure rather than off the section, because the only thing it
-   has to agree with is the film: its horizon is 85% down the 3:4 box, so that is where
-   this one starts, whatever the padding or the viewport does. It runs out past both
-   edges of the page so the room does not stop where the clip does. */
+/* The clip's floor is bright right to its bottom edge, so fading it out over a short run
+   left a band. It now fades over a long one, and this takes over underneath: a pool of
+   light at his feet, and nothing else. It is one blurred ellipse on purpose — a shape
+   with no straight edge anywhere cannot hand the rectangle back. */
 .drop-figure::before {
   content: ''; position: absolute; z-index: 0; pointer-events: none;
-  left: -100vw; right: -100vw; top: 85%; bottom: -100vh;
+  left: -42%; right: -42%; top: 62%; height: 52%;
   background:
-    /* the room closing to black away from the light */
-    radial-gradient(64vmax 42vmax at 50% 0%, transparent 24%, rgb(0 0 0 / .55) 62%, rgb(0 0 0 / .93) 100%),
-    /* the join itself, a thin bloom where floor meets wall */
-    radial-gradient(26vmax 3px at 50% 0%, rgb(226 236 240 / .6), transparent 72%),
-    /* the pool he stands in, in whichever colourway is showing */
-    radial-gradient(22vmax 30vmax at 50% -2%,
-      color-mix(in oklab, var(--g3, var(--sand)) 50%, transparent), transparent 62%),
-    radial-gradient(34vmax 26vmax at 50% -6%, rgb(120 137 144 / .62), transparent 66%),
-    /* and the floor itself, lit at the horizon and sinking towards the viewer */
-    linear-gradient(#141a1c 0, #0b0f10 72px, #070809 168px, var(--black) 300px);
+    radial-gradient(closest-side, rgb(162 180 188 / .5), rgb(162 180 188 / .14) 58%, transparent 78%),
+    radial-gradient(closest-side at 50% 54%,
+      color-mix(in oklab, var(--g3, var(--sand)) 40%, transparent), transparent 70%);
+  filter: blur(22px);
 }
+/* ── The swirl. Each time the colourway turns over, the tee in the new colour circles the
+   model and arrives in front of him. It is one flat cut-out on an explicit orbit rather
+   than a real 3D ring: a ring would need the garment to turn with it, and a flat image
+   seen edge-on has no width left — it would vanish twice a lap. So it stays facing the
+   viewer and the depth is carried by size, brightness and blur, which is what the eye
+   reads anyway. Behind him it is small, dim and soft; in front it is large, bright and
+   sharp, and it dissolves on the last pass as the film's own shirt has already changed. ── */
+.drop-swirl {
+  position: absolute; z-index: 2; inset: 0; pointer-events: none;
+  display: grid; place-items: center; perspective: 1400px;
+}
+.drop-swirl img {
+  width: 54%; height: auto; opacity: 0;
+  filter: drop-shadow(0 26px 34px rgb(0 0 0 / .55));
+  will-change: transform, opacity, filter;
+}
+.drop-swirl.is-turning img { animation: orbit 1.65s cubic-bezier(.42, 0, .3, 1) forwards; }
+@keyframes orbit {
+  /* behind him, far off and soft */
+  0%   { transform: translate3d(0, 0, 0) scale(.28) rotateY(0deg) rotate(0deg); opacity: 0; filter: blur(7px) brightness(.22); }
+  7%   { opacity: .62; }
+  /* out to the left, coming round the front */
+  16%  { transform: translate3d(-58%, -3%, 0) scale(.5) rotateY(22deg) rotate(-7deg); opacity: .8; filter: blur(3.4px) brightness(.46); }
+  25%  { transform: translate3d(-40%, -1%, 0) scale(.84) rotateY(12deg) rotate(-4deg); opacity: .94; filter: blur(1px) brightness(.92); }
+  /* first pass in front */
+  34%  { transform: translate3d(0, 0, 0) scale(1.02) rotateY(0deg) rotate(0deg); opacity: 1; filter: blur(0) brightness(1.12); }
+  43%  { transform: translate3d(40%, -1%, 0) scale(.84) rotateY(-12deg) rotate(4deg); opacity: .94; filter: blur(1px) brightness(.92); }
+  52%  { transform: translate3d(58%, -3%, 0) scale(.5) rotateY(-22deg) rotate(7deg); opacity: .8; filter: blur(3.4px) brightness(.46); }
+  /* round the back again, tighter and quicker */
+  62%  { transform: translate3d(0, -5%, 0) scale(.3) rotateY(0deg) rotate(0deg); opacity: .55; filter: blur(6px) brightness(.24); }
+  73%  { transform: translate3d(-44%, -2%, 0) scale(.56) rotateY(18deg) rotate(-5deg); opacity: .85; filter: blur(2.6px) brightness(.6); }
+  84%  { transform: translate3d(-22%, 0, 0) scale(.92) rotateY(7deg) rotate(-2deg); opacity: .97; filter: blur(.4px) brightness(1.05); }
+  /* and settles in front, then gives the shirt back to the film */
+  93%  { transform: translate3d(0, 0, 0) scale(1.1) rotateY(0deg) rotate(0deg); opacity: 1; filter: blur(0) brightness(1.2); }
+  100% { transform: translate3d(0, 0, 0) scale(1.3) rotateY(0deg) rotate(0deg); opacity: 0; filter: blur(2px) brightness(1.3); }
+}
+
+/* The tab for the colour being shown lifts as the swirl starts, so the two read as one
+   event rather than two things that happen to agree. */
+.drop-colors button[aria-pressed='true'].is-turning { animation: tab-take .5s var(--spring); }
+@keyframes tab-take { 0% { scale: 1; } 40% { scale: 1.07; } 100% { scale: 1; } }
+
 .drop-figure-cue {
   position: absolute; z-index: 2; inset: auto 0 0; justify-self: center;
   display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -111,31 +145,35 @@
      leaves the middle — and the floor — intact. The old tight oval cut the legs off and put
      the cut-out look back. */
   --film-mask:
-    linear-gradient(to right, transparent 0, #000 19%, #000 81%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 15%, #000 86%, transparent 100%);
+    linear-gradient(to right, transparent 0, rgb(0 0 0 / .5) 9%, #000 24%, #000 76%, rgb(0 0 0 / .5) 91%, transparent 100%),
+    /* the top has the most room to breathe; the foot keeps nearly all of itself, because
+       the pool of light under his boots is the only thing grounding him now */
+    linear-gradient(to bottom, transparent 0, rgb(0 0 0 / .5) 7%, #000 19%, #000 64%, rgb(0 0 0 / .45) 88%, transparent 100%);
   -webkit-mask-composite: source-in; mask-composite: intersect;
   -webkit-mask-image: var(--film-mask); mask-image: var(--film-mask);
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
 .has-film .drop-film { opacity: 1; }
-.has-film .drop-figure img { opacity: 0 !important; animation: none !important; }
+.has-film .drop-figure > img { opacity: 0 !important; animation: none !important; }
 .drop-film::-webkit-media-controls { display: none; }
 
-/* The garment hangs on its own, so it can turn slowly in the light. */
-.drop-figure img {
+/* The garment hangs on its own, so it can turn slowly in the light. Child combinator
+   throughout: the swirling tee is an img inside .drop-figure too, and these rules — one
+   of which is `animation: none !important` — would otherwise hold it still. */
+.drop-figure > img {
   position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain;
   opacity: 0; scale: .9; rotate: -7deg; filter: drop-shadow(0 50px 70px rgb(0 0 0 / .6));
   transition: opacity .6s, scale 1s var(--spring), rotate 1s var(--spring);
 }
-.drop-figure img.is-on { opacity: 1; scale: 1; rotate: 0deg; animation: hang 9s ease-in-out infinite alternate; }
+.drop-figure > img.is-on { opacity: 1; scale: 1; rotate: 0deg; animation: hang 9s ease-in-out infinite alternate; }
 @keyframes hang {
   from { transform: translateY(-1.2%) rotate(-1.6deg); }
   to { transform: translateY(1.2%) rotate(1.6deg); }
 }
 /* Without scripting there is nothing to swap, so show the first and hide the rest. */
-body:not(.js) .drop-figure img:not(.is-on) { display: none; }
-body:not(.js) .drop-figure img.is-on { opacity: 1; scale: 1; rotate: 0deg; }
+body:not(.js) .drop-figure > img:not(.is-on) { display: none; }
+body:not(.js) .drop-figure > img.is-on { opacity: 1; scale: 1; rotate: 0deg; }
 body:not(.js) .drop-colors { display: none; }
 .drop-colors { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .drop-colors button {
@@ -342,9 +380,11 @@ body:not(.js) .drop-colors { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .drop { transition: none; }
+  .drop-swirl.is-turning img { animation: none; }
+  .drop-colors button.is-turning { animation: none; }
   .ticker p { animation: none; }
-  .drop-figure img { transition: opacity .2s; }
-  .drop-figure img.is-on { animation: none; }
+  .drop-figure > img { transition: opacity .2s; }
+  .drop-figure > img.is-on { animation: none; }
   .js .card { opacity: 1; translate: none; }
   .card-quick { opacity: 1; translate: none; }
 }

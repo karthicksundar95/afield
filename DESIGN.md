@@ -15,7 +15,9 @@
 | Kinetic type, variable font, stagger | Hero lines enter in sequence and gain weight; manifesto weight follows scroll |
 | Mesh gradient, noise grain | Glow behind the hero and closing figures; grain prevents banding |
 | Colour-reactive light | The drop banner's room takes the colourway it is showing, eased through `@property` custom properties |
-| A banner that is the film's own room | The clip was shot in a dark cyclorama with a lit floor, so the banner continues that room past the clip's edges: the drawn floor hangs off the figure's box and meets the wall 85% down it, exactly where the filmed one does. The clip is feathered at the edges rather than cut out, and the light follows its timeline |
+| A film with no frame | The clip fades out over black and nothing else. Its own four edges are nearly black, so there is nothing for the feather to reveal; the drop's colour lives over behind the headline, cut off well before the figure. Anything lit behind the clip hands the rectangle straight back |
+| One pool of light | Under his feet, a single blurred ellipse. No straight edge anywhere in it, which is why it can carry past where the clip stops |
+| Orbiting garment | On every colourway change the tee circles the model and lands in front of him, then dissolves as the film's own shirt has already turned. Depth is size, brightness and blur, not 3D — a flat cut-out seen edge-on has no width left |
 | Brushed-metal sheen | The sign-off mark is filled with a chrome gradient that travels across it |
 
 **Wordmark:** one word in two inks — `af` in branding orange, `ield` in white, closed by an

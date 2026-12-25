@@ -166,28 +166,41 @@ async function listing() {
   // The banner paints the same room the film was shot in, and the whole illusion rests on
   // the drawn floor meeting the wall where the filmed one does: 85% down the figure's box.
   // If the padding, the figure height or the column ratio move, this is what catches it.
-  const innerWidthPx = await p.evaluate(() => innerWidth);
-  const room = await p.evaluate(() => {
-    const fig = document.querySelector('.drop-figure');
-    const box = fig.getBoundingClientRect();
-    const floor = getComputedStyle(fig, '::before');
-    return { want: box.height * 0.85, got: parseFloat(floor.top),
-             bleed: parseFloat(floor.left), figMidX: box.left + box.width / 2 };
+  // The film fades out over black and nothing else, because anything lit behind it gives
+  // the feather something to fade to and the rectangle becomes visible. These two keep it
+  // that way: the banner's own backdrop is black, and the colour wash stops well short of
+  // the figure.
+  const dark = await p.evaluate(() => {
+    const fig = document.querySelector('.drop-figure').getBoundingClientRect();
+    const run = document.querySelector('.runway');
+    const wash = getComputedStyle(run, '::before').maskImage || getComputedStyle(run, '::before').webkitMaskImage;
+    return { base: getComputedStyle(run).backgroundColor, wash, figLeft: fig.left,
+             washEnd: innerWidth * 0.56 };
   });
-  check('the drawn floor meets the film at its own horizon', Math.abs(room.want - room.got) <= 2,
-    `want ${Math.round(room.want)}, got ${Math.round(room.got)}`);
-  check('the floor runs out past both edges of the page', room.bleed <= -innerWidthPx + 1,
-    String(room.bleed));
-  const lightX = await p.evaluate(() => {
-    const d = document.querySelector('.drop');
-    const px = getComputedStyle(d).getPropertyValue('--fx').trim();
-    const probe = document.createElement('div');
-    probe.style.cssText = `position:absolute;left:${px};width:0;height:0`;
-    d.appendChild(probe);
-    const x = probe.getBoundingClientRect().left; probe.remove(); return x;
+  check('the banner sits on black, not on a lit room', dark.base === 'rgb(0, 0, 0)', dark.base);
+  check('the colour wash is cut off before the figure', /linear-gradient/.test(dark.wash) && dark.washEnd < dark.figLeft,
+    `wash ends ${Math.round(dark.washEnd)}, figure starts ${Math.round(dark.figLeft)}`);
+  const feather = await p.evaluate(() => getComputedStyle(document.querySelector('.drop-film')).maskImage);
+  check('the film is feathered on every edge', (feather.match(/linear-gradient/g) || []).length === 2, feather.slice(0, 60));
+
+  // The tee orbits the model whenever the colourway turns over. It is an img inside
+  // .drop-figure, same as the stills, and the stills carry `animation: none !important`
+  // under .has-film — so this also guards the child combinator that keeps them apart.
+  await p.click('.drop-colors button[data-colorway="bone"]');
+  const orbit = await p.evaluate(() => {
+    const im = document.querySelector('.drop-swirl img');
+    return { name: getComputedStyle(im).animationName, running: im.getAnimations().length, src: im.getAttribute('src'),
+             turning: im.closest('.drop-swirl').classList.contains('is-turning'),
+             tab: document.querySelector('.drop-colors button[data-colorway="bone"]').classList.contains('is-turning') };
   });
-  check('the room lights where the figure actually stands', Math.abs(lightX - room.figMidX) <= 8,
-    `light ${Math.round(lightX)}, figure ${Math.round(room.figMidX)}`);
+  check('a colour change sends the tee round the model', orbit.name === 'orbit' && orbit.running === 1,
+    `${orbit.name} / ${orbit.running}`);
+  check('the orbiting tee is the colour that is taking over', /hukum-bone-front-flat/.test(orbit.src), orbit.src);
+  check('the colour tab moves with the swirl', orbit.turning && orbit.tab);
+  // and it comes back to rest, or picking the same colour again would never replay it
+  await p.evaluate(() => document.querySelector('.drop-swirl img').getAnimations()[0]?.finish());
+  check('the swirl clears itself when it lands',
+    await settles(p, () => !document.querySelector('.drop-swirl').classList.contains('is-turning')));
 
   // choosing a colourway swaps the garment and recolours the mesh behind it.
   // Hold the film first: it loops and drives the mesh off its own clock, so an unpaused

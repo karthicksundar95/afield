@@ -5,9 +5,39 @@ const say = (msg) => { const s = $('#status'); if (s) s.textContent = msg; };
 const dropBanner = $('.drop');
 if (dropBanner) {
   const drop = findProduct(DROP.product);
-  const figures = $$('.drop-figure img', dropBanner);
-  const paint = (id) => {
+  // direct children only: the swirling tee is an img in here as well
+  const figures = $$('.drop-figure > img', dropBanner);
+  const swirl = $('.drop-swirl', dropBanner);
+  const swirlImg = swirl && $('img', swirl);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // Send the tee round him in the colour that is taking over. Restarting a running CSS
+  // animation needs the class off, a forced reflow, then the class back on — without the
+  // reflow the browser coalesces both changes and nothing replays.
+  const sendRound = (color) => {
+    if (!swirl || calm.matches) return;
+    const flat = color.images.find((i) => i.flat);
+    if (!flat) return;
+    swirlImg.src = flat.src;
+    const tab = $(`.drop-colors button[data-colorway="${color.id}"]`, dropBanner);
+    for (const el of [swirl, tab]) {
+      if (!el) continue;
+      el.classList.remove('is-turning');
+      void el.offsetWidth;
+      el.classList.add('is-turning');
+    }
+  };
+  // Clear the flag when the orbit finishes, so the element is back at rest and picking the
+  // same colour again still replays it.
+  if (swirl) {
+    swirlImg.addEventListener('animationend', () => swirl.classList.remove('is-turning'));
+    $('.drop-colors', dropBanner).addEventListener('animationend', (e) => {
+      e.target.closest('button')?.classList.remove('is-turning');
+    });
+  }
+
+  const paint = (id, turn = true) => {
     const color = findColor(drop, id);
+    if (turn && dropBanner.dataset.colorway !== color.id) sendRound(color);
     dropBanner.dataset.colorway = color.id;
     const [g1, g2, g3] = color.glow;
     dropBanner.style.setProperty('--g1', g1);
@@ -20,7 +50,7 @@ if (dropBanner) {
     $$('.drop-colors button', dropBanner).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.colorway === color.id)));
   };
   const film = $('.drop-film', dropBanner);
-  const calmHere = matchMedia('(prefers-reduced-motion: reduce)');
+  const calmHere = calm;
 
   $('.drop-colors', dropBanner).addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -31,7 +61,7 @@ if (dropBanner) {
       try { film.currentTime = cueFor(b.dataset.colorway) + 0.15; film.play(); } catch { /* not seekable yet */ }
     }
   });
-  paint(dropBanner.dataset.colorway || drop.colors[0].id);
+  paint(dropBanner.dataset.colorway || drop.colors[0].id, false);
 
   if (film && !calmHere.matches) {
     // the mesh behind the film follows the shirt the film is showing
