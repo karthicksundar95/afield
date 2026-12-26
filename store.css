@@ -412,6 +412,7 @@ body:not(.js) .drop-colors { display: none; }
   justify-self: start; padding: 4px 10px; border-radius: 999px;
   font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
 }
+.pay-badge[data-mode='off'] { color: var(--light); border: 1px solid var(--gray); }
 .pay-badge[data-mode='test'] { color: var(--black); background: var(--light); }
 .pay-badge[data-mode='live'] { color: var(--black); background: var(--orange); }
 

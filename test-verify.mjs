@@ -345,26 +345,38 @@ async function product() {
      asks for a card number on this site. ── */
   check('no card details are collected on this site',
     (await p.locator('input[autocomplete^="cc-"], input[name*="card" i]').count()) === 0);
-  check('payment is blocked with no key set',
-    await p.$eval('.pay-button', (b) => b.disabled) && await p.$eval('.pay', (e) => e.dataset.pay === 'off'));
-  check('and it says why', /Razorpay is not connected/.test(await p.textContent('.pay-note')));
-  check('the mode badge is hidden with no key', await p.$eval('.pay-badge', (e) => e.hidden));
-  // a sandbox key in a currency the account does not take: still refused, different reason
+  // The gate warns, it does not block: the whole flow must be walkable so that only the
+  // last step, the one needing a merchant account, is the one that fails.
+  check('payment stays pressable with no key set',
+    !(await p.$eval('.pay-button', (b) => b.disabled)) && await p.$eval('.pay', (e) => e.dataset.pay === 'off'));
+  check('and it says what will happen', /refuse the key/.test(await p.textContent('.pay-note')));
+  check('the badge says there is no key', /No key/.test(await p.textContent('.pay-badge')));
+  // a sandbox key in a currency the account does not take: warned about, still pressable
   await p.evaluate(() => { RAZORPAY.keyId = 'rzp_test_probe'; dispatchEvent(new Event('afield:country')); });
-  check('an unsupported currency blocks payment',
-    await p.$eval('.pay', (e) => e.dataset.pay === 'currency') && await p.$eval('.pay-button', (b) => b.disabled));
-  // in a currency it does take, it opens
+  check('an unsupported currency warns without blocking',
+    await p.$eval('.pay', (e) => e.dataset.pay === 'currency') && !(await p.$eval('.pay-button', (b) => b.disabled)));
   await p.selectOption('.country-picker select', 'IN');
-  check('a supported currency unblocks payment',
+  check('a supported currency clears the warning',
     await settles(p, () => document.querySelector('.pay').dataset.pay === 'test'
       && !document.querySelector('.pay-button').disabled));
   check('test mode is labelled', (await p.textContent('.pay-badge')).includes('test'));
   check('test mode says no money moves', /no money moves/.test(await p.textContent('.pay-note')));
-  // a live key with no server to verify against must never take an order
+  // a live key with no server to verify against is the loudest warning there is
   await p.evaluate(() => { RAZORPAY.keyId = 'rzp_live_probe'; dispatchEvent(new Event('afield:country')); });
-  check('a live key without verification is refused',
-    await p.$eval('.pay', (e) => e.dataset.pay === 'unsafe') && await p.$eval('.pay-button', (b) => b.disabled));
-  await p.evaluate(() => { RAZORPAY.keyId = ''; setCountry('GB'); });
+  check('a live key without verification is warned about',
+    await p.$eval('.pay', (e) => e.dataset.pay === 'unsafe') && /LIVE key/.test(await p.textContent('.pay-note')));
+  // a key can be handed in by URL, so the real flow can be tried without committing one
+  await p.evaluate(() => { RAZORPAY.keyId = ''; localStorage.removeItem('afield-rzp-key'); });
+  check('no key means no key', (await p.evaluate(() => payMode())) === 'off');
+  await p.goto(p.url().split('?')[0] + '?rzp_key=rzp_test_fromurl');
+  await p.waitForTimeout(300);
+  check('a key in the URL is picked up', (await p.evaluate(() => payMode())) === 'test');
+  check('and remembered for next time',
+    (await p.evaluate(() => localStorage.getItem('afield-rzp-key'))) === 'rzp_test_fromurl');
+  await p.evaluate(() => { localStorage.removeItem('afield-rzp-key'); });
+  await p.goto(p.url().split('?')[0]);
+  await p.waitForTimeout(300);
+  await p.evaluate(() => setCountry('GB'));
   await settles(p, () => document.querySelector('.sum-total').textContent === '£26.97');
   // the gateway is charged in the smallest unit, and the rupee has one even though prices
   // are shown rounded to whole rupees — getting this wrong undercharges by 100x

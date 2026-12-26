@@ -368,22 +368,30 @@ if (checkout) {
       gate();
     };
 
-    /* What the button is allowed to do right now, and why. Recomputed on every bag and
-       country change, because both can take the shop out of what the gateway accepts. */
+    /* What the state of play is, in words. This WARNS; it does not block. The button
+       opens Razorpay whatever shape the configuration is in, because the point of the
+       integration is that the whole flow can be walked — the SDK loads, the order is
+       requested, the modal opens, the methods are listed — and only the last step, the
+       one that needs a real merchant account, is allowed to fail. Refusing earlier would
+       hide exactly the part worth seeing. The only thing that truly disables the button
+       is an empty bag. */
     function gate() {
       const { currency, amount } = amountMinor(bagTotal());
       const mode = payMode();
       let reason = '';
       if (mode === 'off') {
         payBox.dataset.pay = 'off';
-        reason = 'Razorpay is not connected on this preview. [NEEDS: a Razorpay Key ID in pay.js.]';
+        reason = 'No Razorpay key is set, so the window will open and then refuse the key. ' +
+          'Add one in pay.js, or append ?rzp_key=rzp_test_… to this page’s URL once to try the real flow.';
       } else if (!payCurrencyOk(currency)) {
         payBox.dataset.pay = 'currency';
-        reason = `This account takes ${RAZORPAY_CURRENCIES.join(', ')}, and your bag is priced in ${currency}. ` +
-          'Switch the delivery country at the foot of the page, or enable international payments on the Razorpay account.';
+        reason = `This account is set up for ${RAZORPAY_CURRENCIES.join(', ')} and your bag is priced in ${currency}, ` +
+          'so Razorpay will likely decline. Switch the delivery country at the foot of the page, ' +
+          'or enable international payments on the account.';
       } else if (mode === 'live' && !payVerified()) {
         payBox.dataset.pay = 'unsafe';
-        reason = 'A live key is set but there is no server to verify payments, so no order can be taken. [NEEDS: the order and verify endpoints in pay.js.]';
+        reason = 'A LIVE key is set and there is no server to verify payments against. Real money can move, ' +
+          'and nothing here can confirm it did. [NEEDS: the order and verify endpoints in pay.js before launch.]';
       } else {
         payBox.dataset.pay = payVerified() ? 'ready' : 'test';
         reason = payVerified() ? '' : 'Test mode: Razorpay opens and accepts test cards, but no money moves and no order is recorded server-side.';
@@ -391,12 +399,11 @@ if (checkout) {
       payNote.textContent = reason;
       payNote.hidden = !reason;
       if (payBadge) {
-        payBadge.hidden = mode === 'off';
-        payBadge.textContent = mode === 'live' ? 'Live payments' : 'Razorpay test mode';
+        payBadge.hidden = false;
+        payBadge.textContent = { off: 'No key — demo flow', test: 'Razorpay test mode', live: 'Live payments' }[mode];
         payBadge.dataset.mode = mode;
       }
-      const blocked = payBox.dataset.pay === 'off' || payBox.dataset.pay === 'currency' || payBox.dataset.pay === 'unsafe';
-      payButton.disabled = busy || blocked || amount <= 0;
+      payButton.disabled = busy || amount <= 0;
     }
     addEventListener('afield:country', gate);
     addEventListener('afield:bag', gate);
@@ -439,6 +446,10 @@ if (checkout) {
       } catch (err) {
         stage('idle');
         payState.textContent = `Razorpay couldn't be opened — ${err.message}.`;
+      }
+      if (payMode() === 'off') {
+        payState.textContent = 'Razorpay is open. It will refuse the key at the last step, because none is set — ' +
+          'every step before that one is the real thing.';
       }
     });
 

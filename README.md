@@ -31,23 +31,33 @@ split into `core` + `home`), and the older `base.css` and `tokens.css`. Safe to 
 
 ## This is a preview, not a working shop
 
-- **Razorpay is wired up, but has no key and no server.** `pay.js` drives Razorpay
-  Standard Checkout: the button, the modal, the amount, the buyer prefill and every
-  outcome (paid, failed, dismissed, unverified) are real and will work the moment a Key ID
-  is set. Two things cannot live in a static site and are therefore missing:
+- **Razorpay runs end to end; only the last step needs an account.** `pay.js` drives
+  Razorpay Standard Checkout: the SDK loads, the amount and buyer are passed, the real
+  modal opens with UPI, cards, netbanking and wallets, and every outcome (paid, failed,
+  dismissed, unverified) is handled. The Pay button is never blocked for configuration
+  reasons — only an empty bag disables it — so the whole flow can be walked and only the
+  final authorisation, the part that needs a merchant account, fails.
+
+  To try it with a real modal without committing a key, append `?rzp_key=rzp_test_…` to
+  the checkout URL once; it is remembered in `localStorage` under `afield-rzp-key`. A Key
+  ID is not a secret — every Razorpay site sends it to the browser. **The Key SECRET is**,
+  and belongs on a server only.
+
+  Two things cannot live in a static site and are therefore missing:
   - an **order endpoint** that creates a Razorpay Order with the secret key, and
   - a **verify endpoint** that recomputes the HMAC signature after payment.
 
   Until both exist the page runs in Razorpay's amount-only mode. That is fine for a test
-  key. With a **live** key the button refuses to open at all, on purpose: a payment no
-  server has verified is not an order, and the browser's word for it can be forged.
+  key. With a **live** key the page warns loudly and still opens, because that was asked
+  for — but a payment no server has verified is not an order, and the browser's word for
+  it can be forged, so this must not ship to real customers as it stands.
 - **The card number is never asked for on this site**, and must never be. It is typed
   inside Razorpay's own window, on Razorpay's origin. Adding a card field here would pull
   the whole site into PCI DSS scope. A test enforces that no such field exists.
 - **Razorpay's currency list is a guess.** `RAZORPAY_CURRENCIES` in `pay.js` lists only
   `INR`. Every other currency needs International Payments enabled on the account and that
-  currency activated; until the real list is filled in, the shop refuses to open the modal
-  outside it rather than letting the gateway decline at the last moment.
+  currency activated; outside the list the page warns that Razorpay will likely decline,
+  but still lets the attempt through.
 - **No order record, confirmation email or fulfilment handoff exists.** A successful
   payment shows a reference on screen and clears the bag. That is all it does.
 - **Prices and garment specs are placeholders.** Tax, shipping and returns rules are still

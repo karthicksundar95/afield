@@ -21,7 +21,12 @@
 const RAZORPAY = {
   /* [NEEDS: the Key ID from Razorpay Dashboard → Settings → API Keys. Test keys begin
      rzp_test_, live keys rzp_live_. The Key SECRET belongs on the server only — if it is
-     ever pasted into this file it is public, and must be regenerated.] */
+     ever pasted into this file it is public, and must be regenerated.]
+
+     A Key ID is not a secret — it is sent to the browser by every Razorpay site — so it
+     can also be supplied without editing this file, which is how you try the real flow
+     before committing a key: add ?rzp_key=rzp_test_… to the checkout URL once, and it is
+     remembered for this browser. `afield-rzp-key` in localStorage clears it. */
   keyId: '',
 
   /* [NEEDS: POST {amount, currency, receipt, notes} → {id, amount, currency}.
@@ -41,11 +46,25 @@ const RAZORPAY = {
   themeColor: '#E85002',
 };
 
-/* off → no key, so the button explains itself instead of lying. test → a sandbox key, no
-   money moves. live → real money, and the missing verify step becomes a blocker. */
+/* A Key ID from, in order: this file, the browser's remembered one, or the URL. */
+const RZP_KEY_STORE = 'afield-rzp-key';
+const payKey = () => {
+  if (RAZORPAY.keyId) return RAZORPAY.keyId;
+  try {
+    const fromUrl = new URLSearchParams(location.search).get('rzp_key');
+    if (fromUrl) { localStorage.setItem(RZP_KEY_STORE, fromUrl); return fromUrl; }
+    return localStorage.getItem(RZP_KEY_STORE) || '';
+  } catch { return ''; }                       // private mode, or a file:// with no storage
+};
+
+/* off → no key anywhere. test → a sandbox key, no money moves. live → real money.
+   This only chooses what to SAY. It no longer decides whether the button works: the
+   whole Razorpay flow runs regardless, and Razorpay refuses at the end if it must.
+   Stopping short of the gateway hides exactly the part worth seeing. */
 const payMode = () => {
-  if (!RAZORPAY.keyId) return 'off';
-  return RAZORPAY.keyId.startsWith('rzp_live_') ? 'live' : 'test';
+  const key = payKey();
+  if (!key) return 'off';
+  return key.startsWith('rzp_live_') ? 'live' : 'test';
 };
 const payVerified = () => Boolean(RAZORPAY.orderEndpoint && RAZORPAY.verifyEndpoint);
 
@@ -104,7 +123,6 @@ const verifyPayment = async (payload) => {
    dismissed by the buyer closing the modal. */
 async function openRazorpay({ amount, currency, receipt, buyer = {}, notes = {}, onStage, onPaid, onFail, onClose }) {
   const stage = (s) => onStage && onStage(s);
-  if (payMode() === 'off') throw new Error('No Razorpay key is configured');
   if (!amount || amount <= 0) throw new Error('There is nothing to pay for');
 
   stage('loading');
@@ -112,7 +130,7 @@ async function openRazorpay({ amount, currency, receipt, buyer = {}, notes = {},
   const order = await createOrder(amount, currency, receipt, notes);
 
   const options = {
-    key: RAZORPAY.keyId,
+    key: payKey(),
     name: RAZORPAY.brand,
     description: receipt,
     currency: order ? order.currency : currency,
@@ -141,6 +159,9 @@ async function openRazorpay({ amount, currency, receipt, buyer = {}, notes = {},
   if (order) options.order_id = order.id;
   if (RAZORPAY.logo) options.image = RAZORPAY.logo;
 
+  /* Razorpay validates the key when the modal opens, not when it is constructed, so a
+     missing or wrong key surfaces as its own error inside the modal — which is the point:
+     every step before that one is real and can be walked through. */
   const rzp = new window.Razorpay(options);
   /* Distinct from a throw: the modal stays open and lets them try another method, so this
      must report the reason without tearing the interface down. */
