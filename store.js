@@ -10,13 +10,18 @@ if (dropBanner) {
   const swirl = $('.drop-swirl', dropBanner);
   const swirlImg = swirl && $('img', swirl);
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  // The tee circles him, bumps to the front and then holds there until the next colour is
-  // due. So this is a small state machine, not a one-shot: if one is already resting it
-  // has to be sent away first, and the next one waits in `queued` while that happens.
+  // The tee flies in one side, holds at the centre, and leaves by the other side when the
+  // next colour is due. So this is a small state machine, not a one-shot: if one is
+  // already resting it has to be sent away first, and the next one waits in `queued`.
   let queued = null;
+  // Which way the next one travels. Flipped only as a tee lands, never while one is
+  // leaving — the exit has to carry on the way its own entry came in.
+  let dir = 1;
   const landTee = (flat) => {
     queued = null;
     swirlImg.src = flat.src;
+    dir = -dir;
+    swirl.style.setProperty('--dir', String(dir));
     swirl.classList.remove('is-out', 'is-in');
     void swirl.offsetWidth;   // without this the browser coalesces both and nothing replays
     swirl.classList.add('is-in');
@@ -27,7 +32,7 @@ if (dropBanner) {
     if (!flat) return;
     const tab = $(`.drop-colors button[data-colorway="${color.id}"]`, dropBanner);
     if (tab) { tab.classList.remove('is-turning'); void tab.offsetWidth; tab.classList.add('is-turning'); }
-    // one is on screen: clear it out of the way, and come back for this one
+    // one is resting: send it out the far side, and come back for this one
     if (swirl.classList.contains('is-in') && !swirl.classList.contains('is-out')) {
       queued = flat;
       swirl.classList.add('is-out');
@@ -227,14 +232,19 @@ const checkout = $('.checkout');
 if (checkout) {
   const linesEl = $('.lines');
   const empty = $('.empty');
+  const paidEl = $('.paid');
   const page = $('.checkout-page');
+  // Once a payment goes through the bag is cleared, and an empty bag normally means
+  // "nothing here yet". This is what tells the two apart.
+  let paid = false;
 
   const render = () => {
     const lines = readBag();
-    const any = lines.length > 0;
+    const any = lines.length > 0 && !paid;
     checkout.hidden = !any;
-    empty.hidden = any;
-    page.dataset.state = any ? 'full' : 'empty';
+    empty.hidden = any || paid;
+    if (paidEl) paidEl.hidden = !paid;
+    page.dataset.state = paid ? 'paid' : (lines.length ? 'full' : 'empty');
     linesEl.replaceChildren();
 
     lines.forEach((line, i) => {
@@ -318,6 +328,122 @@ if (checkout) {
       say(`Quantity ${line.qty}`);
     }
   });
+
+  /* ── Paying, through Razorpay's own window ──────────────────────────────────────────
+     The button has four jobs and they are not the same job: say why it cannot be pressed,
+     open the modal, survive every way the modal can end, and never claim an order exists
+     when nothing server-side has confirmed one. ── */
+  /* The delivery country and the shipping country are the same fact, so they are the
+     same value. Changing either changes both, and with them every price on the page and
+     the currency the gateway is asked for. */
+  const shipCountry = $('#ship-country');
+  if (shipCountry) {
+    shipCountry.replaceChildren(...COUNTRIES.map(([code, name]) => {
+      const o = document.createElement('option');
+      o.value = code; o.textContent = name; return o;
+    }));
+    const sync = () => { shipCountry.value = COUNTRY; };
+    sync();
+    addEventListener('afield:country', sync);
+    shipCountry.addEventListener('change', () => setCountry(shipCountry.value));
+  }
+
+  const payBox = $('.pay', checkout);
+  const payButton = $('.pay-button', checkout);
+  if (payBox && payButton && typeof openRazorpay === 'function') {
+    const payState = $('.pay-state', payBox);
+    const payNote = $('.pay-note', payBox);
+    const payBadge = $('.pay-badge', checkout);
+    const form = $('#delivery');
+    let busy = false;
+
+    // The label lives in its own span so swapping it can never disturb the arrow.
+    const label = document.createElement('span');
+    const arrow = $('svg', payButton);
+    payButton.replaceChildren(label, arrow);
+    const stage = (s) => {
+      busy = s !== 'idle';
+      label.textContent = ({ loading: 'Opening Razorpay…', open: 'Waiting for Razorpay…', verifying: 'Confirming payment…' })[s] || payButton.dataset.label;
+      arrow.hidden = busy;
+      gate();
+    };
+
+    /* What the button is allowed to do right now, and why. Recomputed on every bag and
+       country change, because both can take the shop out of what the gateway accepts. */
+    function gate() {
+      const { currency, amount } = amountMinor(bagTotal());
+      const mode = payMode();
+      let reason = '';
+      if (mode === 'off') {
+        payBox.dataset.pay = 'off';
+        reason = 'Razorpay is not connected on this preview. [NEEDS: a Razorpay Key ID in pay.js.]';
+      } else if (!payCurrencyOk(currency)) {
+        payBox.dataset.pay = 'currency';
+        reason = `This account takes ${RAZORPAY_CURRENCIES.join(', ')}, and your bag is priced in ${currency}. ` +
+          'Switch the delivery country at the foot of the page, or enable international payments on the Razorpay account.';
+      } else if (mode === 'live' && !payVerified()) {
+        payBox.dataset.pay = 'unsafe';
+        reason = 'A live key is set but there is no server to verify payments, so no order can be taken. [NEEDS: the order and verify endpoints in pay.js.]';
+      } else {
+        payBox.dataset.pay = payVerified() ? 'ready' : 'test';
+        reason = payVerified() ? '' : 'Test mode: Razorpay opens and accepts test cards, but no money moves and no order is recorded server-side.';
+      }
+      payNote.textContent = reason;
+      payNote.hidden = !reason;
+      if (payBadge) {
+        payBadge.hidden = mode === 'off';
+        payBadge.textContent = mode === 'live' ? 'Live payments' : 'Razorpay test mode';
+        payBadge.dataset.mode = mode;
+      }
+      const blocked = payBox.dataset.pay === 'off' || payBox.dataset.pay === 'currency' || payBox.dataset.pay === 'unsafe';
+      payButton.disabled = busy || blocked || amount <= 0;
+    }
+    addEventListener('afield:country', gate);
+    addEventListener('afield:bag', gate);
+
+    payButton.addEventListener('click', async () => {
+      if (busy) return;
+      // The delivery address is ours to collect, so it is checked here; the card is
+      // Razorpay's to collect, so it is not checked here at all.
+      if (form && !form.reportValidity()) {
+        payState.textContent = 'Fill in the delivery details first.';
+        return;
+      }
+      const { currency, amount } = amountMinor(bagTotal());
+      const receipt = `AFIELD-${Date.now().toString(36).toUpperCase()}`;
+      payState.textContent = '';
+      try {
+        await openRazorpay({
+          amount, currency, receipt,
+          buyer: { name: form?.name?.value, email: form?.email?.value },
+          notes: { items: String(bagCount()), drop: DROP.name },
+          onStage: stage,
+          onClose: () => { payState.textContent = 'Payment window closed. Nothing was charged.'; },
+          onFail: (err) => {
+            stage('idle');
+            payState.textContent = `Payment didn't go through${err.description ? ` — ${err.description}` : ''}. Nothing was charged. You can try again.`;
+          },
+          onPaid: (res, result) => {
+            stage('idle');
+            paid = true;
+            writeBag([]);                       // this fires afield:bag, which re-renders
+            if (paidEl) {
+              $('.paid-ref', paidEl).textContent = result && result.unverified
+                ? `Razorpay reference ${res.razorpay_payment_id}. This payment has not been verified by a server, so it is not a confirmed order.`
+                : `Order ${receipt} · Razorpay reference ${res.razorpay_payment_id}.`;
+            }
+            say('Payment complete');
+            page.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          },
+        });
+      } catch (err) {
+        stage('idle');
+        payState.textContent = `Razorpay couldn't be opened — ${err.message}.`;
+      }
+    });
+
+    stage('idle');
+  }
 
   addEventListener('afield:bag', render);
   render();

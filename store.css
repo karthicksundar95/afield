@@ -86,21 +86,27 @@
       color-mix(in oklab, var(--g3, var(--sand)) 40%, transparent), transparent 70%);
   filter: blur(22px);
 }
-/* ── The swirl. Each time the colourway turns over the tee in the new colour circles the
-   model once, bumps straight at the camera, and then STOPS — held still down by the
-   colour's own name with a halo behind it — until the next colour is due, when it pushes
-   past the viewer and clears the way. Three states, not one loop: swirl-in holds its last
-   frame, swirl-out runs only when the next colour arrives.
+/* ── The swirl. Each time the colourway turns over, the tee in the new colour spirals in
+   from one side — one and a half tightening laps around the model, each pass closer and
+   larger than the last — resolves dead centre facing the viewer, holds there with a halo
+   behind it, and then leaves by the far side when the next colour is due.
 
-   It is an explicit keyframed orbit rather than a real 3D ring. A ring has to turn the
-   garment with it, and a flat cut-out seen edge-on has no width left — it would vanish
-   twice a lap. So it stays facing the viewer and the depth is carried by size, brightness
-   and blur, which is what the eye reads anyway. ── */
+   The orbit is a decaying spiral, not a circle: radius runs 92 → 66 → 40 → 22 → 10 → 0,
+   so it reads as something being drawn in rather than something going round and round.
+   Depth is carried by scale, brightness and blur with a little rotateY banking, because a
+   flat cut-out turned properly edge-on has no width left and would vanish twice a lap.
+   The ease decelerates hard, so the laps are quick and the arrival is slow.
+
+   Three states, not one loop: swirl-in holds its last frame; swirl-out runs only when the
+   next colour arrives. The direction alternates (--dir), so two colours in a row never
+   sweep the same way. ── */
 .drop-swirl {
   position: absolute; z-index: 2; inset: 0; pointer-events: none;
-  display: grid; place-items: center; perspective: 1200px;
+  display: grid; place-items: center; perspective: 1400px;
+  /* Which way it travels this time: 1 spirals in from the left, -1 from the right. */
+  --dir: 1;
   /* Where it comes to rest: forward, large, and low enough to sit against the colour
-     names. Both keyframe sets read these, so the hold and the exit cannot drift apart. */
+     names. Both keyframe sets read this, so the hold and the exit cannot drift apart. */
   --rest: translate3d(0, 22%, 0) scale(1.26);
 }
 .drop-swirl img {
@@ -122,39 +128,54 @@
   filter: blur(34px);
 }
 
-.drop-swirl.is-in img { animation: swirl-in .82s cubic-bezier(.3, 0, .18, 1) forwards; }
+.drop-swirl.is-in img { animation: swirl-in .92s cubic-bezier(.16, .62, .2, 1) forwards; }
 .drop-swirl.is-in .drop-swirl-glow {
-  animation: halo .82s ease-out forwards, breathe 5.5s .9s ease-in-out infinite;
+  animation: halo .92s ease-out forwards, breathe 5.5s 1s ease-in-out infinite;
 }
 /* Listed after, so adding is-out wins the cascade without is-in having to come off —
    taking it off first would drop the forwards fill and flash the garment away. */
-.drop-swirl.is-out img { animation: swirl-out .26s cubic-bezier(.4, 0, 1, .6) forwards; }
+.drop-swirl.is-out img { animation: swirl-out .34s cubic-bezier(.55, 0, .78, .3) forwards; }
 .drop-swirl.is-out .drop-swirl-glow { animation: halo-out .26s linear forwards; }
 
 @keyframes swirl-in {
-  /* behind him, far off and soft */
-  0%   { transform: translate3d(0, -4%, 0) scale(.26); opacity: 0; filter: blur(7px) brightness(.2); }
-  9%   { opacity: .6; }
-  /* one lap: out to the left, across the front, away to the right, round the back */
-  22%  { transform: translate3d(-56%, -2%, 0) scale(.5) rotate(-7deg); opacity: .84; filter: blur(3.4px) brightness(.46); }
-  36%  { transform: translate3d(-32%, 0, 0) scale(.86) rotate(-3deg); opacity: .96; filter: blur(.8px) brightness(.96); }
-  48%  { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; filter: blur(0) brightness(1.08); }
-  60%  { transform: translate3d(32%, 0, 0) scale(.86) rotate(3deg); opacity: .96; filter: blur(.8px) brightness(.96); }
-  72%  { transform: translate3d(56%, -2%, 0) scale(.5) rotate(7deg); opacity: .84; filter: blur(3.4px) brightness(.46); }
-  81%  { transform: translate3d(0, -4%, 0) scale(.28) rotate(0deg); opacity: .6; filter: blur(6px) brightness(.24); }
-  /* then straight at the camera, overshooting past where it settles */
-  92%  { transform: translate3d(0, 25%, 0) scale(1.4); opacity: 1;
+  /* far out to one side, small, soft and already banking into the turn */
+  0%   { transform: translate3d(calc(var(--dir) * -92%), 4%, 0) rotateY(calc(var(--dir) * 26deg)) rotate(calc(var(--dir) * -13deg)) scale(.4);
+         opacity: 0; filter: blur(9px) brightness(.35); }
+  10%  { transform: translate3d(calc(var(--dir) * -66%), 0%, 0) rotateY(calc(var(--dir) * 21deg)) rotate(calc(var(--dir) * -10deg)) scale(.58);
+         opacity: .95; filter: blur(4px) brightness(.6); }
+  /* first pass across the front of him */
+  24%  { transform: translate3d(calc(var(--dir) * -18%), 8%, 0) rotateY(calc(var(--dir) * 9deg)) rotate(calc(var(--dir) * -4deg)) scale(.95);
+         opacity: 1; filter: blur(.6px) brightness(1.05); }
+  /* away to the far side and round behind him — furthest, so smallest and dimmest */
+  38%  { transform: translate3d(calc(var(--dir) * 40%), 1%, 0) rotateY(calc(var(--dir) * -16deg)) rotate(calc(var(--dir) * 9deg)) scale(.62);
+         opacity: .92; filter: blur(3.2px) brightness(.6); }
+  50%  { transform: translate3d(calc(var(--dir) * 16%), -5%, 0) rotateY(calc(var(--dir) * -24deg)) rotate(0deg) scale(.4);
+         opacity: .78; filter: blur(6px) brightness(.32); }
+  /* out the back the other way, tighter now */
+  62%  { transform: translate3d(calc(var(--dir) * -22%), 2%, 0) rotateY(calc(var(--dir) * 17deg)) rotate(calc(var(--dir) * -7deg)) scale(.57);
+         opacity: .94; filter: blur(3.4px) brightness(.5); }
+  /* second pass across the front, closer and larger than the first */
+  76%  { transform: translate3d(calc(var(--dir) * -10%), 14%, 0) rotateY(calc(var(--dir) * 7deg)) rotate(calc(var(--dir) * -2.5deg)) scale(1.06);
+         opacity: 1; filter: blur(0) brightness(1.12); }
+  /* the spiral closes: straight at the camera, a hair past where it settles */
+  88%  { transform: translate3d(calc(var(--dir) * 5%), 25%, 0) rotateY(calc(var(--dir) * 2deg)) rotate(0deg) scale(1.34);
+         opacity: 1;
          filter: blur(0) brightness(1.24) drop-shadow(0 0 30px color-mix(in oklab, var(--g2, var(--flame)) 72%, transparent)); }
-  /* and stops. This frame is held until the next colour is due. */
+  /* and stops, square to the viewer. This frame is held until the next colour is due. */
   100% { transform: var(--rest); opacity: 1;
          filter: blur(0) brightness(1.1) drop-shadow(0 0 24px color-mix(in oklab, var(--g2, var(--flame)) 62%, transparent)); }
 }
+/* No second spiral on the way out — it has been seen. It carries straight on past the
+   viewer and off the side it was heading for. */
 @keyframes swirl-out {
   0%   { transform: var(--rest); opacity: 1;
          filter: blur(0) brightness(1.1) drop-shadow(0 0 24px color-mix(in oklab, var(--g2, var(--flame)) 62%, transparent)); }
-  100% { transform: translate3d(0, 26%, 0) scale(1.64); opacity: 0; filter: blur(5px) brightness(1.3); }
+  30%  { transform: translate3d(calc(var(--dir) * 18%), 20%, 0) rotate(calc(var(--dir) * 5deg)) scale(1.16);
+         opacity: 1; filter: blur(.6px) brightness(1.04); }
+  100% { transform: translate3d(calc(var(--dir) * 88%), 6%, 0) rotateY(calc(var(--dir) * -20deg)) rotate(calc(var(--dir) * 18deg)) scale(.5);
+         opacity: 0; filter: blur(8px) brightness(.5); }
 }
-@keyframes halo    { 0%, 62% { opacity: 0; } 92% { opacity: .95; } 100% { opacity: .82; } }
+@keyframes halo    { 0%, 64% { opacity: 0; } 90% { opacity: .95; } 100% { opacity: .82; } }
 @keyframes halo-out { to { opacity: 0; } }
 @keyframes breathe { 0%, 100% { scale: 1; } 50% { scale: 1.09; } }
 
@@ -368,9 +389,32 @@ body:not(.js) .drop-colors { display: none; }
 .field label { font-size: 13px; color: var(--light); }
 .field input, .field select { height: 52px; padding: 0 16px; border: 1px solid var(--dark); border-radius: 14px; background: var(--panel); color: var(--white); font: inherit; }
 .field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
-.pay-off { display: grid; gap: 12px; padding: 24px; border: 1px dashed var(--gray); border-radius: 20px; }
-.pay-off h3 { font-size: 18px; font-weight: 600; }
-.pay-off p { color: var(--light); font-size: 14px; max-width: 54ch; }
+/* ── Payment. A dashed border while the gateway is unusable, a solid one once it is: the
+   edge of the block is the status, before any text is read. ── */
+.pay { display: grid; gap: 12px; padding: 24px; border: 1px dashed var(--gray); border-radius: 20px; }
+.pay[data-pay='ready'], .pay[data-pay='test'] { border-style: solid; border-color: color-mix(in oklab, var(--orange) 46%, transparent); }
+.pay h3 { font-size: 18px; font-weight: 600; }
+.pay p { color: var(--light); font-size: 14px; max-width: 54ch; }
+.pay-intro strong { color: var(--white); font-weight: 700; }
+.pay-intro em { font-style: normal; color: var(--white); }
+/* Whatever Razorpay last did. Empty most of the time, so it must take no room when it is
+   — an empty block here would push the summary out of line with the form. */
+.pay-state:empty, .pay-note:empty { display: none; }
+.pay-state { color: var(--white) !important; }
+.pay[data-pay='off'] .pay-note, .pay[data-pay='unsafe'] .pay-note, .pay[data-pay='currency'] .pay-note {
+  color: color-mix(in oklab, var(--orange) 70%, var(--white)) !important;
+}
+/* The mode badge. A live key and a test key must never look alike at a glance. */
+.pay-badge {
+  justify-self: start; padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.pay-badge[data-mode='test'] { color: var(--black); background: var(--light); }
+.pay-badge[data-mode='live'] { color: var(--black); background: var(--orange); }
+
+.paid { display: grid; gap: 18px; justify-items: start; padding: 48px 0 96px; }
+.paid h2 { font-size: clamp(36px, 5vw, 72px); margin-left: -.04em; color: var(--orange); }
+.paid-ref { font-size: 15px; color: var(--white); font-variant-numeric: tabular-nums; max-width: 54ch; }
 .summary { position: sticky; top: 96px; display: grid; gap: 14px; padding: clamp(20px, 2.4vw, 32px); border-radius: var(--radius); background: var(--panel); }
 .summary h2 { font-size: 24px; letter-spacing: -.03em; }
 .sum-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 15px; }

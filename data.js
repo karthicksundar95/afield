@@ -177,6 +177,22 @@ const money = (pence, country = COUNTRY) => {
     style: 'currency', currency, minimumFractionDigits: places, maximumFractionDigits: places,
   }).format(value);
 };
+/* Currencies with no subunit at all: a gateway is charged in whole units for these, and
+   in hundredths for everything else. This is NOT the same thing as MONEY's `step`, which
+   only says how finely a price is rounded for display — the rupee is shown rounded to
+   whole rupees here, but Razorpay still charges in paise. Conflating the two undercharges
+   by a factor of a hundred. */
+const ZERO_DECIMAL = ['JPY'];
+
+/* The same conversion money() does, but as a number in the currency's smallest unit —
+   what a payment gateway charges in. Kept beside money() so the two can never disagree
+   about what a bag costs. */
+const amountMinor = (pence, country = COUNTRY) => {
+  const currency = currencyOf(country);
+  const { rate, step } = MONEY[currency];
+  const value = Math.round((pence / 100) * rate / step) * step;
+  return { currency, amount: Math.round(value * (ZERO_DECIMAL.includes(currency) ? 1 : 100)) };
+};
 const findProduct = (id) => CATALOG.find((p) => p.id === id);
 const findColor = (product, id) => product.colors.find((c) => c.id === id) || product.colors[0];
 /* The drop reads as three tiles, one per colourway, not one product. */

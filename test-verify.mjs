@@ -183,40 +183,72 @@ async function listing() {
   const feather = await p.evaluate(() => getComputedStyle(document.querySelector('.drop-film')).maskImage);
   check('the film is feathered on every edge', (feather.match(/linear-gradient/g) || []).length === 2, feather.slice(0, 60));
 
-  // The tee orbits the model whenever the colourway turns over, bumps to the front and
-  // then holds there until the next colour is due. It is an img inside .drop-figure, same
-  // as the stills, and the stills carry `animation: none !important` under .has-film — so
-  // this also guards the child combinator that keeps the two apart.
+  // The tee flies in from one side whenever the colourway turns over, holds at the centre
+  // until the next colour is due, and then leaves by the other side. It is an img inside
+  // .drop-figure, same as the stills, and the stills carry `animation: none !important`
+  // under .has-film — so this also guards the child combinator that keeps the two apart.
   await p.click('.drop-colors button[data-colorway="bone"]');
   check('the colour tab moves with the swirl',
     await p.$eval('.drop-colors button[data-colorway="bone"]', (b) => b.classList.contains('is-turning')));
-  check('a colour change sends the tee round the model',
+  check('a colour change flies the tee in',
     await settles(p, () => {
       const im = document.querySelector('.drop-swirl img');
       return getComputedStyle(im).animationName === 'swirl-in' && /hukum-bone-front-flat/.test(im.src);
     }), 'waiting for swirl-in on the bone tee');
+  // It must start off to one side, not grow out of the middle — that was the old move.
+  const entry = await p.evaluate(() => {
+    const sw = document.querySelector('.drop-swirl'), im = sw.querySelector('img');
+    const a = [...im.getAnimations()].find((x) => x.animationName === 'swirl-in');
+    a.currentTime = 0;
+    const f = document.querySelector('.drop-figure').getBoundingClientRect();
+    const r = im.getBoundingClientRect();
+    return { dir: Number(getComputedStyle(sw).getPropertyValue('--dir')),
+             dx: (r.left + r.width / 2) - (f.left + f.width / 2) };
+  });
+  // dir 1 travels left-to-right, so it must begin left of centre, and the reverse.
+  check('the tee starts off to one side', Math.abs(entry.dx) > 100 && Math.sign(entry.dx) === -entry.dir,
+    JSON.stringify(entry));
   // and then stops, and stays stopped — the frame is held, not looped
-  await p.evaluate(() => document.querySelector('.drop-swirl img').getAnimations()[0]?.finish());
+  await p.evaluate(() => [...document.querySelector('.drop-swirl img').getAnimations()]
+    .find((a) => a.animationName === 'swirl-in')?.finish());
   await p.waitForTimeout(240);
   const held = await p.evaluate(() => {
     const sw = document.querySelector('.drop-swirl');
     const im = sw.querySelector('img');
-    const a = im.getAnimations()[0];
+    const a = [...im.getAnimations()].find((x) => x.animationName === 'swirl-in');
+    const f = document.querySelector('.drop-figure').getBoundingClientRect();
+    const r = im.getBoundingClientRect();
     return { on: sw.classList.contains('is-in'), out: sw.classList.contains('is-out'),
-             opacity: getComputedStyle(im).opacity, state: a && a.playState };
+             opacity: getComputedStyle(im).opacity, state: a && a.playState,
+             dx: Math.round((r.left + r.width / 2) - (f.left + f.width / 2)),
+             dir: Number(getComputedStyle(sw).getPropertyValue('--dir')) };
   });
-  check('the tee holds still once it lands',
-    held.on && !held.out && Number(held.opacity) > 0.9 && held.state === 'finished',
+  check('the tee holds still at the centre once it lands',
+    held.on && !held.out && Number(held.opacity) > 0.9 && held.state === 'finished' && Math.abs(held.dx) <= 2,
     JSON.stringify(held));
-  // the next colour clears it out of the way first, then takes its place
+  // the next colour sends it out the far side first, then takes its place
   await p.click('.drop-colors button[data-colorway="pine"]');
-  check('the next colour pushes the last one out of the way',
-    await p.$eval('.drop-swirl', (el) => el.classList.contains('is-out')));
-  check('and then takes its place',
+  check('the next colour sends the last one out', await p.$eval('.drop-swirl', (el) => el.classList.contains('is-out')));
+  const exit = await p.evaluate(() => {
+    const sw = document.querySelector('.drop-swirl'), im = sw.querySelector('img');
+    const a = [...im.getAnimations()].find((x) => x.animationName === 'swirl-out');
+    a.currentTime = a.effect.getComputedTiming().activeDuration;
+    const f = document.querySelector('.drop-figure').getBoundingClientRect();
+    const r = im.getBoundingClientRect();
+    return { dir: Number(getComputedStyle(sw).getPropertyValue('--dir')),
+             dx: (r.left + r.width / 2) - (f.left + f.width / 2) };
+  });
+  // It leaves on the opposite side from the one it entered: same sign as its direction.
+  check('and it leaves by the other side', Math.abs(exit.dx) > 100 && Math.sign(exit.dx) === exit.dir,
+    JSON.stringify(exit));
+  check('and then the next colour takes its place',
     await settles(p, () => {
       const im = document.querySelector('.drop-swirl img');
       return /hukum-pine-front-flat/.test(im.src) && im.closest('.drop-swirl').classList.contains('is-in');
     }), 'waiting for the pine tee to land');
+  // Two in a row must not sweep the same way, or it reads as a conveyor belt.
+  check('consecutive colours travel opposite ways',
+    Number(await p.$eval('.drop-swirl', (el) => getComputedStyle(el).getPropertyValue('--dir'))) === -held.dir);
 
   // choosing a colourway swaps the garment and recolours the mesh behind it.
   // Hold the film first: it loops and drives the mesh off its own clock, so an unpaused
@@ -307,8 +339,48 @@ async function product() {
     return (!img.naturalWidth || b.width > a.width + 1 || b.height > a.height + 1) ? [img.src] : [];
   }));
   check('bag thumbnails fit their frame', !spill.length, spill.join(' '));
-  check('payment is not connected', await p.$eval('.summary .button', (b) => b.disabled));
-  check('no card details are collected', (await p.locator('input[autocomplete^="cc-"], input[name*="card" i]').count()) === 0);
+  /* ── Razorpay ──────────────────────────────────────────────────────────────────────
+     The gateway is a modal on Razorpay's own origin, so what can be checked here is the
+     gate in front of it: that it refuses to open when it cannot work, says why, and never
+     asks for a card number on this site. ── */
+  check('no card details are collected on this site',
+    (await p.locator('input[autocomplete^="cc-"], input[name*="card" i]').count()) === 0);
+  check('payment is blocked with no key set',
+    await p.$eval('.pay-button', (b) => b.disabled) && await p.$eval('.pay', (e) => e.dataset.pay === 'off'));
+  check('and it says why', /Razorpay is not connected/.test(await p.textContent('.pay-note')));
+  check('the mode badge is hidden with no key', await p.$eval('.pay-badge', (e) => e.hidden));
+  // a sandbox key in a currency the account does not take: still refused, different reason
+  await p.evaluate(() => { RAZORPAY.keyId = 'rzp_test_probe'; dispatchEvent(new Event('afield:country')); });
+  check('an unsupported currency blocks payment',
+    await p.$eval('.pay', (e) => e.dataset.pay === 'currency') && await p.$eval('.pay-button', (b) => b.disabled));
+  // in a currency it does take, it opens
+  await p.selectOption('.country-picker select', 'IN');
+  check('a supported currency unblocks payment',
+    await settles(p, () => document.querySelector('.pay').dataset.pay === 'test'
+      && !document.querySelector('.pay-button').disabled));
+  check('test mode is labelled', (await p.textContent('.pay-badge')).includes('test'));
+  check('test mode says no money moves', /no money moves/.test(await p.textContent('.pay-note')));
+  // a live key with no server to verify against must never take an order
+  await p.evaluate(() => { RAZORPAY.keyId = 'rzp_live_probe'; dispatchEvent(new Event('afield:country')); });
+  check('a live key without verification is refused',
+    await p.$eval('.pay', (e) => e.dataset.pay === 'unsafe') && await p.$eval('.pay-button', (b) => b.disabled));
+  await p.evaluate(() => { RAZORPAY.keyId = ''; setCountry('GB'); });
+  await settles(p, () => document.querySelector('.sum-total').textContent === '£26.97');
+  // the gateway is charged in the smallest unit, and the rupee has one even though prices
+  // are shown rounded to whole rupees — getting this wrong undercharges by 100x
+  const minor = await p.evaluate(() => ({ gb: amountMinor(899, 'GB'), in: amountMinor(899, 'IN'), jp: amountMinor(899, 'JP') }));
+  check('prices convert to the gateway\'s smallest unit',
+    minor.gb.amount === 899 && minor.in.amount === 95300 && minor.jp.amount === 1717,
+    JSON.stringify(minor));
+  // the two country controls are one fact
+  check('the delivery country follows the shipping country',
+    (await p.inputValue('#ship-country')) === 'GB');
+  await p.selectOption('#ship-country', 'DE');
+  check('and changing it back reprices everything',
+    await settles(p, () => document.querySelector('.sum-total').textContent.startsWith('€')
+      && document.querySelector('.country-picker select').value === 'DE'));
+  await p.evaluate(() => setCountry('GB'));
+  await settles(p, () => document.querySelector('.sum-total').textContent === '£26.97');
   await p.click('.line .remove');
   check('removing the last line empties the bag', await settles(p, () => !document.querySelector('.empty').hidden && document.querySelector('.checkout').hidden));
   check('empty bag resets the badge', (await p.textContent('.bag-count')) === '0');

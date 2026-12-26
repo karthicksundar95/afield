@@ -21,6 +21,8 @@ Checks: `npm install` once, then `node test-verify.mjs` (add `layout`, `home`, `
 - `data.js` — the catalog. One source of truth for every page; the tests fail if the
   hand-written cards in `shop.html` drift from it.
 - `core.css` / `core.js` — tokens, chrome and the components every page shares.
+- `pay.js` — Razorpay Standard Checkout: the key, the gateway's currency list, the SDK
+  loader, and the order and verify endpoints that still need a server behind them.
 - `home.css` / `home.js`, `store.css` / `store.js` — per page.
 - `assets/drop/` — HUKUM photography and artwork.
 
@@ -29,11 +31,27 @@ split into `core` + `home`), and the older `base.css` and `tokens.css`. Safe to 
 
 ## This is a preview, not a working shop
 
-- **Checkout is not connected.** No payment provider, no order is created, and the page
-  deliberately asks for no card details. The bag is kept in your browser only; nothing is
-  sent anywhere, and the delivery fields are never saved.
-- **Prices and garment specs are placeholders**, priced in Japanese yen. A London drop
-  probably wants pounds, plus tax, shipping and returns rules.
+- **Razorpay is wired up, but has no key and no server.** `pay.js` drives Razorpay
+  Standard Checkout: the button, the modal, the amount, the buyer prefill and every
+  outcome (paid, failed, dismissed, unverified) are real and will work the moment a Key ID
+  is set. Two things cannot live in a static site and are therefore missing:
+  - an **order endpoint** that creates a Razorpay Order with the secret key, and
+  - a **verify endpoint** that recomputes the HMAC signature after payment.
+
+  Until both exist the page runs in Razorpay's amount-only mode. That is fine for a test
+  key. With a **live** key the button refuses to open at all, on purpose: a payment no
+  server has verified is not an order, and the browser's word for it can be forged.
+- **The card number is never asked for on this site**, and must never be. It is typed
+  inside Razorpay's own window, on Razorpay's origin. Adding a card field here would pull
+  the whole site into PCI DSS scope. A test enforces that no such field exists.
+- **Razorpay's currency list is a guess.** `RAZORPAY_CURRENCIES` in `pay.js` lists only
+  `INR`. Every other currency needs International Payments enabled on the account and that
+  currency activated; until the real list is filled in, the shop refuses to open the modal
+  outside it rather than letting the gateway decline at the last moment.
+- **No order record, confirmation email or fulfilment handoff exists.** A successful
+  payment shows a reference on screen and clears the bag. That is all it does.
+- **Prices and garment specs are placeholders.** Tax, shipping and returns rules are still
+  missing, and the exchange rates are fixed by hand.
 - Search the source for `[NEEDS:` to find every known content gap.
 
 ## Clear these rights before publishing

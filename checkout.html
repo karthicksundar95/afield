@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="store.css">
     <script src="data.js" defer></script>
     <script src="core.js" defer></script>
+    <script src="pay.js" defer></script>
     <script src="store.js" defer></script>
   </head>
   <body>
@@ -87,21 +88,25 @@
                 <input id="postcode" name="postcode" type="text" autocomplete="postal-code" required>
               </div>
               <div class="field field--span">
-                <label for="country">Country</label>
-                <select id="country" name="country" autocomplete="country-name">
-                  <option>United Kingdom</option>
-                  <option>Japan</option>
-                  <option>Other — [NEEDS: shipping regions]</option>
-                </select>
+                <label for="ship-country">Country</label>
+                <!-- Filled from COUNTRIES and kept in step with the shipping picker in the
+                     footer: the same choice sets the currency and the payment currency, so
+                     two lists that can disagree would be two different prices. -->
+                <select id="ship-country" name="country" autocomplete="country-name"></select>
               </div>
             </div>
             <p class="note" style="margin-top:14px">Nothing typed here is sent anywhere or saved. [NEEDS: a real order and address service before launch.]</p>
           </form>
 
-          <section class="block pay-off" aria-labelledby="pay-title">
+          <section class="block pay" aria-labelledby="pay-title" data-pay="off">
             <h3 id="pay-title">Payment</h3>
-            <p>Payment isn't connected on this preview, so no order can be placed and no card details are asked for.</p>
-            <p>[NEEDS: a payment provider, order confirmation, tax and shipping rates, and the refund and returns policy.]</p>
+            <p class="pay-intro">
+              Card, UPI, netbanking and wallets, handled by <strong>Razorpay</strong>. Pressing
+              <em>Pay</em> opens Razorpay's own secure window — your card number is typed there,
+              never on this site, and never reaches AFIELD.
+            </p>
+            <p class="pay-state" role="status"></p>
+            <p class="note pay-note"></p>
           </section>
         </div>
 
@@ -111,9 +116,17 @@
           <div class="sum-row"><span>Subtotal</span><span class="sum-subtotal price" data-price="0">£0.00</span></div>
           <div class="sum-row sum-row--muted"><span>Shipping</span><span>Not set</span></div>
           <div class="sum-row sum-row--total"><span>Total</span><span class="sum-total price" data-price="0">£0.00</span></div>
-          <button type="button" class="button button--wide" disabled aria-describedby="pay-why">Pay <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <p class="note" id="pay-why">Checkout isn't connected on this preview. The total excludes shipping.</p>
+          <button type="button" class="button button--wide pay-button" data-label="Pay" aria-describedby="pay-why">Pay <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p class="pay-badge" hidden></p>
+          <p class="note" id="pay-why">The total excludes shipping, which isn't set yet.</p>
         </aside>
+      </section>
+
+      <section class="paid wrap" hidden aria-labelledby="paid-title">
+        <h2 id="paid-title">Paid.</h2>
+        <p class="paid-ref"></p>
+        <p class="note">[NEEDS: a confirmation email, an order record and a fulfilment handoff. Nothing is stored yet, so keep this reference.]</p>
+        <a class="button" href="shop.html">Back to the shop <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </section>
 
       <section class="empty wrap" hidden>
