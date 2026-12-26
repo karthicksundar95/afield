@@ -62,6 +62,9 @@ split into `core` + `home`), and the older `base.css` and `tokens.css`. Safe to 
   payment shows a reference on screen and clears the bag. That is all it does.
 - **Prices and garment specs are placeholders.** Tax, shipping and returns rules are still
   missing, and the exchange rates are fixed by hand.
+- **Accounts, verification and order email do not exist.** The plan for them, including
+  the data model, the webhook design and the consent rules, is in
+  [`docs/accounts-and-email.md`](docs/accounts-and-email.md). Nothing in it is built.
 - Search the source for `[NEEDS:` to find every known content gap.
 
 ## Clear these rights before publishing
