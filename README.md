@@ -21,6 +21,9 @@ Checks: `npm install` once, then `node test-verify.mjs` (add `layout`, `home`, `
 - `data.js` — the catalog. One source of truth for every page; the tests fail if the
   hand-written cards in `shop.html` drift from it.
 - `core.css` / `core.js` — tokens, chrome and the components every page shares.
+- `extra.css` / `extra.js` — the loud layer: intro, cursor, rail, marquee bands, index,
+  count strip, spec sheet, pull quote and the sideways archive. Purely additive. Remove
+  both files and the four pages are exactly the site that was there before.
 - `pay.js` — Razorpay Standard Checkout: the key, the gateway's currency list, the SDK
   loader, and the order and verify endpoints that still need a server behind them.
 - `home.css` / `home.js`, `store.css` / `store.js` — per page.

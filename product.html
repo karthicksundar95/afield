@@ -16,9 +16,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="core.css">
     <link rel="stylesheet" href="store.css">
+    <link rel="stylesheet" href="extra.css">
     <script src="data.js" defer></script>
     <script src="core.js" defer></script>
     <script src="store.js" defer></script>
+    <script src="extra.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -44,6 +46,14 @@
       <a href="index.html#about">About</a>
       <a href="checkout.html">Bag</a>
     </nav>
+    <!-- Left rail: progress, section index, and the time in London. aria-hidden: it is a
+         readout of where you already are, and reading it aloud would only be noise. -->
+    <aside class="rail" aria-hidden="true">
+      <p class="rail-index"><b>01</b> / 01</p>
+      <div class="rail-track"><i></i></div>
+      <p class="rail-clock">00:00 LDN</p>
+    </aside>
+
     <main id="main">
       <div class="page-head">
         <nav class="crumbs" aria-label="Breadcrumb">

@@ -109,6 +109,43 @@ async function home() {
       const m = /translate3d\(([-\d.]+)px/.exec(document.querySelector('.heat').style.transform);
       return m && Math.abs(Number(m[1])) < 1;
     }), 'the glow never settled');
+  /* ── The loud layer ─────────────────────────────────────────────────────────────────
+     extra.css and extra.js sit on top of the base and must never be load-bearing: every
+     number, word and link they touch has to be right before they run, and right if they
+     never run. That is what most of these check. ── */
+  check('the intro removes itself rather than lingering',
+    await settles(p, () => !document.querySelector('.intro')), 'the curtain never left');
+  check('the rail knows where it is and what time it is in London',
+    /^\d{2} \/ \d{2}$/.test((await p.textContent('.rail-index')).replace(/\s+/g, ' ').trim())
+    && /^\d{2}:\d{2} LDN$/.test(await p.textContent('.rail-clock')));
+  // the marquee only looks seamless if the contents are duplicated past the viewport
+  const band = await p.$eval('.band-row', (r) => ({ w: r.scrollWidth, vw: innerWidth, kids: r.children.length }));
+  check('the marquee is long enough to loop seamlessly', band.w > band.vw * 2 && band.kids >= 4, JSON.stringify(band));
+
+  await p.evaluate(() => scrollTo({ top: document.querySelector('.count-strip').offsetTop - 300, behavior: 'instant' }));
+  check('the counters land on the real numbers',
+    await settles(p, () => [...document.querySelectorAll('[data-count]')]
+      .every((e) => e.textContent.trim() === String(e.dataset.count).padStart(Number(e.dataset.pad), '0'))),
+    JSON.stringify(await p.$$eval('[data-count]', (es) => es.map((e) => e.textContent))));
+
+  // the strip travels sideways, and the document must not
+  await p.evaluate(() => scrollTo({ top: document.querySelector('.archive').offsetTop, behavior: 'instant' }));
+  await p.waitForTimeout(400);
+  const arch = await p.evaluate(() => ({
+    moved: Math.abs(Number(/translate3d\(([-\d.]+)px/.exec(document.querySelector('.archive-track').style.transform)?.[1] ?? 0)),
+    doc: document.documentElement.scrollWidth - innerWidth,
+  }));
+  check('the archive strip moves sideways', arch.moved > 50, JSON.stringify(arch));
+  check('and the page does not', arch.doc <= 0, JSON.stringify(arch));
+
+  // the scramble rewrites a heading for a moment; what it must never do is leave it wrong
+  check('scrambled headings end up as their real words',
+    await settles(p, () => document.querySelector('.archive-head h2').textContent.trim() === 'The archive.'
+      && document.querySelector('.index-head h2').textContent.trim() === 'The index.'
+      && !document.querySelector('.scrambling')),
+    await p.textContent('.archive-head h2'));
+  check('the cursor exists on a mouse', (await p.locator('.cursor').count()) === 1);
+
   check('and so do the letters',
     await settles(p, () => [...document.querySelectorAll('.line-back .ltr')]
       .every((e) => parseFloat(getComputedStyle(e).getPropertyValue('--w')) < 70)));

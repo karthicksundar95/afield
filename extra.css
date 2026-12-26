@@ -1,0 +1,269 @@
+/* ══════════════════════════════════════════════════════════════════════════════════════
+   AFIELD — the loud layer.
+
+   Everything here sits ON TOP of core/home/store. Nothing in those files was touched: if
+   this stylesheet and extra.js are both removed, the site is exactly what it was. That is
+   the rule this layer is built to, and the reason every selector below is either a new
+   class or a new element inside an existing section.
+
+   It is deliberately a lot. Density is the point — a drop page should feel like a flyer
+   that has been photocopied too many times, not like a product grid. What it must never
+   do is make the base unreadable or unusable, so: everything respects reduced motion,
+   nothing here is the only route to anything, and the custom cursor never replaces a
+   real focus ring.
+   ══════════════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. THE INTRO ───────────────────────────────────────────────────────────────────────
+   Once a session. A black curtain, a counter in tabular figures, a channel of status text
+   that reads like something booting, then the whole thing leaves in six vertical slices.
+   Gated in JS on sessionStorage so it is an arrival, not a toll booth. ── */
+.intro {
+  position: fixed; z-index: 200; inset: 0; display: grid; place-items: center;
+  background: var(--black); pointer-events: none;
+}
+.intro[hidden] { display: none; }
+.intro-slices { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
+.intro-slices i { background: var(--black); transform-origin: 50% 0; }
+.intro.out .intro-slices i { animation: slice-up .9s cubic-bezier(.76, 0, .24, 1) forwards; }
+.intro.out .intro-slices i:nth-child(2) { animation-delay: .06s; }
+.intro.out .intro-slices i:nth-child(3) { animation-delay: .12s; }
+.intro.out .intro-slices i:nth-child(4) { animation-delay: .18s; }
+.intro.out .intro-slices i:nth-child(5) { animation-delay: .24s; }
+.intro.out .intro-slices i:nth-child(6) { animation-delay: .30s; }
+@keyframes slice-up { to { transform: scaleY(0); } }
+
+.intro-inner {
+  position: relative; z-index: 1; display: grid; gap: 18px; justify-items: center;
+  transition: opacity .4s, scale .6s var(--out);
+}
+.intro.out .intro-inner { opacity: 0; scale: 1.06; }
+.intro-count {
+  font-size: clamp(72px, 18vw, 280px); font-weight: 900; font-stretch: 70%;
+  line-height: .8; letter-spacing: -.05em; font-variant-numeric: tabular-nums;
+  color: var(--white);
+}
+.intro-count i { font-style: normal; color: var(--orange); }
+.intro-bar { width: min(62vw, 520px); height: 2px; background: var(--dark); overflow: hidden; }
+.intro-bar span { display: block; height: 100%; width: 0; background: var(--orange); }
+.intro-log {
+  height: 1.2em; overflow: hidden; font-size: 11px; font-weight: 600; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--gray);
+}
+
+/* ── 2. THE CURSOR ──────────────────────────────────────────────────────────────────────
+   A ring that lags the pointer and swells into a labelled disc over anything that does
+   something. The real cursor is NOT hidden: hiding it is how these break for anyone whose
+   pointer has drifted, and it breaks text selection. It is left alone and this rides with
+   it. Mouse only, and gone entirely under reduced motion. ── */
+.cursor {
+  position: fixed; z-index: 190; top: 0; left: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border: 1px solid var(--white); border-radius: 50%; pointer-events: none; opacity: 0;
+  display: grid; place-items: center;
+  transition: width .32s var(--spring), height .32s var(--spring), margin .32s var(--spring),
+              background .25s, border-color .25s, opacity .3s;
+}
+.cursor.on { opacity: 1; }
+.cursor span {
+  font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--black); opacity: 0; transition: opacity .2s; white-space: nowrap;
+}
+.cursor.hot {
+  width: 86px; height: 86px; margin: -43px 0 0 -43px;
+  background: var(--orange); border-color: var(--orange);
+}
+.cursor.hot span { opacity: 1; }
+.cursor.tiny { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--white); }
+
+/* ── 3. THE RAIL ────────────────────────────────────────────────────────────────────────
+   Left edge, fixed: how far down you are, which section you are in, and a live London
+   clock. The clock is not decoration — the drop is a date and a venue, and the site should
+   look like it knows what time it is. ── */
+.rail {
+  position: fixed; z-index: 90; left: 12px; top: 50%; translate: 0 -50%;
+  display: grid; gap: 16px; justify-items: center; pointer-events: none;
+  font-size: 10px; font-weight: 700; letter-spacing: .3em;
+  font-variant-numeric: tabular-nums;
+  /* `mix-blend-mode: difference` was the first way I made this legible on both the black
+     and the orange sections, and it turns white into cyan over orange — a colour this
+     palette does not have. Plain white at 60% does the same job without inventing one. */
+  color: rgb(249 249 249 / .6);
+}
+/* Vertical on the TEXT, not on the rail: in a vertical writing mode the grid's block
+   axis is horizontal, and setting it on the container laid the three parts out in a row
+   instead of a column. Set here, the whole rail is a 12px strip that clears the
+   headings, which horizontal labels did not. */
+.rail-index, .rail-clock { writing-mode: vertical-rl; }
+.rail-track {
+  width: 1px; height: 34svh; position: relative; overflow: hidden;
+  background: rgb(249 249 249 / .22);
+}
+.rail-track i { position: absolute; inset: 0 0 auto; height: 0; background: var(--orange); }
+.rail-index { color: var(--white); }
+.rail-index b { font-weight: 700; }
+
+/* ── 4. MARQUEE BANDS ───────────────────────────────────────────────────────────────────
+   Two rows running opposite ways, one filled and one hollow, with the fill inverted so
+   the band reads as a single moving object rather than two sentences. ── */
+.band {
+  position: relative; z-index: 1; overflow: hidden; padding: 10px 0;
+  border-block: 1px solid var(--dark); background: var(--black);
+}
+.band + .band { border-top: 0; }
+.band-row { display: flex; width: max-content; will-change: transform; }
+.band-row span {
+  display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap;
+  font-size: clamp(30px, 5.4vw, 86px); font-weight: 900; font-stretch: 76%;
+  letter-spacing: -.035em; text-transform: uppercase; line-height: 1;
+}
+.band--solid { background: var(--orange); border-color: var(--orange); }
+.band--solid .band-row span { color: var(--black); }
+.band--hollow .band-row span { color: transparent; -webkit-text-stroke: 1px var(--light); }
+.band em { font-style: normal; color: var(--orange); }
+.band--solid em { color: var(--white); }
+.band-dot { width: .22em; height: .22em; border-radius: 50%; background: currentColor; flex: none; }
+
+/* ── 5. THE INDEX ───────────────────────────────────────────────────────────────────────
+   A numbered contents list. Two columns of rules, a number, a word, an arrow. On hover the
+   row fills from the left and the type flips to black — a wipe, not a fade, because a wipe
+   has a direction and a direction has intent. ── */
+.index-block { padding: clamp(72px, 8vw, 128px) var(--pad) clamp(56px, 6vw, 96px); }
+.index-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+  margin-bottom: clamp(28px, 3vw, 48px); padding-bottom: 18px; border-bottom: 1px solid var(--dark);
+}
+.index-head h2 { font-size: clamp(30px, 4.6vw, 72px); letter-spacing: -.045em; margin-left: -.04em; }
+.index-head p { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gray); }
+.index-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 72px); }
+.index-row {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: 3.4em 1fr auto;
+  align-items: center; gap: 14px; padding: clamp(14px, 1.6vw, 22px) 0;
+  border-bottom: 1px solid var(--dark); overflow: hidden;
+}
+.index-row::before {
+  content: ''; position: absolute; z-index: -1; inset: 0; background: var(--orange);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--out);
+}
+.index-row:hover::before, .index-row:focus-within::before { transform: scaleX(1); }
+.index-row .n { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: var(--gray); font-variant-numeric: tabular-nums; }
+.index-row .t {
+  font-size: clamp(22px, 3.4vw, 54px); font-weight: 600; letter-spacing: -.04em; line-height: 1;
+  transition: font-stretch .5s var(--out), padding-left .5s var(--out);
+}
+.index-row a { text-decoration: none; color: inherit; }
+.index-row a::after { content: ''; position: absolute; inset: 0; }
+.index-row svg { width: 18px; height: 18px; transition: transform .5s var(--spring); }
+.index-row:hover .t, .index-row:focus-within .t { font-stretch: 112%; padding-left: 10px; }
+.index-row:hover, .index-row:focus-within { color: var(--black); }
+.index-row:hover .n, .index-row:focus-within .n { color: var(--black); }
+.index-row:hover svg, .index-row:focus-within svg { transform: translate(5px, -5px) scale(1.15); }
+
+/* ── 6. THE COUNT ───────────────────────────────────────────────────────────────────────
+   Four facts, very large, in tabular figures so the digits do not jiggle as they climb. ── */
+.count-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--dark);
+}
+.count-cell {
+  padding: clamp(28px, 3.4vw, 56px) clamp(14px, 2vw, 28px);
+  border-left: 1px solid var(--dark); display: grid; gap: 8px; align-content: start;
+}
+.count-cell:first-child { border-left: 0; }
+.count-cell b {
+  font-size: clamp(38px, 6.4vw, 104px); font-weight: 900; font-stretch: 72%; line-height: .84;
+  letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--white);
+}
+.count-cell b i { font-style: normal; color: var(--orange); font-size: .44em; vertical-align: .9em; margin-left: .08em; }
+.count-cell span { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gray); }
+
+/* ── 7. THE SPEC SHEET ──────────────────────────────────────────────────────────────────
+   The densest thing on the site, on purpose: a wall of small type you are not expected to
+   read end to end. It is there to be scanned and to feel like there is more here than you
+   can take in, which is what a good lookbook back page does. ── */
+.spec { padding: clamp(72px, 8vw, 128px) var(--pad); background: var(--panel); }
+.spec-top {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 80px);
+  align-items: end; margin-bottom: clamp(32px, 4vw, 64px);
+}
+.spec-top h2 { font-size: clamp(34px, 6vw, 96px); letter-spacing: -.05em; line-height: .92; margin-left: -.045em; }
+.spec-top h2 em { font-style: normal; color: var(--orange); }
+.spec-top p { color: var(--light); max-width: 46ch; }
+.spec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--dark); }
+.spec-col { background: var(--panel); padding: clamp(18px, 2vw, 30px); display: grid; gap: 14px; align-content: start; }
+.spec-col h3 {
+  font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--orange);
+  padding-bottom: 10px; border-bottom: 1px solid var(--dark);
+}
+.spec-col dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; font-size: 12.5px; line-height: 1.35; }
+.spec-col dt { color: var(--gray); white-space: nowrap; }
+.spec-col dd { color: var(--white); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ── 8. THE PULL QUOTE ──────────────────────────────────────────────────────────────────
+   One sentence, set bigger than it has any right to be, with the orange mark cutting in. ── */
+.pull { position: relative; padding: clamp(80px, 11vw, 190px) var(--pad); overflow: hidden; }
+.pull blockquote {
+  position: relative; z-index: 1; max-width: 16ch; margin: 0 auto;
+  font-size: clamp(42px, 9vw, 150px); font-weight: 900; font-stretch: 78%; line-height: .88;
+  letter-spacing: -.05em; text-align: center; text-transform: uppercase;
+}
+.pull blockquote em { font-style: normal; color: var(--orange); }
+.pull figcaption {
+  position: relative; z-index: 1; margin-top: clamp(20px, 2.4vw, 36px); text-align: center;
+  font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gray);
+}
+.pull-ghost {
+  position: absolute; z-index: 0; inset: 0; display: grid; place-items: center; pointer-events: none;
+  font-size: 44vw; font-weight: 900; font-stretch: 62%; line-height: 1; letter-spacing: -.06em;
+  color: transparent; -webkit-text-stroke: 1px rgb(249 249 249 / .07);
+}
+
+/* ── 9. THE ARCHIVE STRIP ───────────────────────────────────────────────────────────────
+   Sideways. The page scrolls down, this moves across, and the overflow is kept INSIDE the
+   section — the document itself must never scroll sideways or the whole layout is broken
+   on a phone. ── */
+.archive { padding: clamp(64px, 7vw, 110px) 0; overflow: hidden; }
+.archive-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 0 var(--pad) 26px; }
+.archive-head h2 { font-size: clamp(26px, 3.4vw, 54px); letter-spacing: -.045em; margin-left: -.04em; }
+.archive-head p { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gray); }
+.archive-track { display: flex; gap: 14px; padding-inline: var(--pad); width: max-content; will-change: transform; }
+.archive-card {
+  position: relative; flex: none; width: clamp(200px, 23vw, 330px); aspect-ratio: 3 / 4;
+  overflow: hidden; border-radius: var(--radius); background: var(--panel);
+}
+.archive-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; filter: grayscale(1) contrast(1.12); transition: filter .6s, scale .8s var(--out); }
+.archive-card:hover img { filter: none; scale: 1.05; }
+.archive-card figcaption {
+  position: absolute; z-index: 1; inset: auto 0 0; padding: 14px;
+  display: flex; justify-content: space-between; gap: 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--white);
+  background: linear-gradient(transparent, rgb(0 0 0 / .8));
+}
+.archive-card figcaption b { color: var(--orange); font-weight: 700; }
+
+/* ── 10. SCRAMBLE ───────────────────────────────────────────────────────────────────────
+   Headings settle out of noise as they arrive. The final text is in the DOM the whole
+   time — the scramble only rewrites a clone, so a screen reader and a search engine both
+   see the real words and never the noise. ── */
+.scrambling { color: var(--white); }
+
+/* ── Mobile ─────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .index-grid, .spec-grid, .spec-top { grid-template-columns: minmax(0, 1fr); }
+  .spec-grid { gap: 1px; }
+  .count-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .count-cell:nth-child(3) { border-left: 0; }
+  .count-cell:nth-child(-n+2) { border-bottom: 1px solid var(--dark); }
+  .rail { display: none; }
+  .pull-ghost { font-size: 86vw; }
+}
+@media (max-width: 560px) {
+  .index-row { grid-template-columns: 2.6em 1fr auto; }
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .cursor { display: none; }
+  .band-row { animation: none !important; transform: none !important; }
+  .archive-track { transform: none !important; }
+  .intro.out .intro-slices i { animation: none; }
+}

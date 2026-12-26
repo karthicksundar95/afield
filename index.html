@@ -16,11 +16,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="core.css">
     <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="extra.css">
     <script src="data.js" defer></script>
     <script src="core.js" defer></script>
     <script src="home.js" defer></script>
+    <script src="extra.js" defer></script>
   </head>
   <body>
+    <!-- The arrival. Removed from the DOM once it has played, and never shown twice in
+         one session. aria-hidden because it says nothing a screen reader needs. -->
+    <div class="intro" aria-hidden="true">
+      <div class="intro-slices"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="intro-inner">
+        <p class="intro-count">000<i>.</i></p>
+        <div class="intro-bar"><span></span></div>
+        <p class="intro-log">Establishing coordinates</p>
+      </div>
+    </div>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -45,6 +58,14 @@
       <a href="checkout.html">Bag</a>
     </nav>
 
+    <!-- Left rail: progress, section index, and the time in London. aria-hidden: it is a
+         readout of where you already are, and reading it aloud would only be noise. -->
+    <aside class="rail" aria-hidden="true">
+      <p class="rail-index"><b>01</b> / 05</p>
+      <div class="rail-track"><i></i></div>
+      <p class="rail-clock">00:00 LDN</p>
+    </aside>
+
     <main id="main">
 
       <!-- HERO: type behind, figure, type in front -->
@@ -62,6 +83,19 @@
           <a class="button" href="shop.html">Explore the collection <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </section>
+
+      <!-- Two bands, opposite ways, one filled and one hollow. JS duplicates the contents
+           until they are twice the viewport, so the loop is seamless at any width. -->
+      <div class="band band--solid" aria-hidden="true">
+        <div class="band-row" data-dir="1" data-speed="56">
+          <span>HUKUM <i class="band-dot"></i> 15.01.2027 <i class="band-dot"></i> THE O2 GREENWICH <i class="band-dot"></i> LONDON <i class="band-dot"></i> SEE YOU DOWN THE FRONT <i class="band-dot"></i></span>
+        </div>
+      </div>
+      <div class="band band--hollow" aria-hidden="true">
+        <div class="band-row" data-dir="-1" data-speed="38">
+          <span>AWAY FROM FAMILIAR SURROUNDINGS <i class="band-dot"></i> <em>AFIELD</em> <i class="band-dot"></i> CRAFTED IN JAPAN <i class="band-dot"></i> WORN EVERYWHERE <i class="band-dot"></i></span>
+        </div>
+      </div>
 
       <!-- COLLECTION: bento -->
       <section class="collection" id="collection" aria-labelledby="collection-title">
@@ -114,9 +148,34 @@
         </div>
       </section>
 
+
+      <!-- THE INDEX: a contents page for the shop, numbered like a lookbook -->
+      <section class="index-block" aria-labelledby="index-title">
+        <div class="index-head">
+          <h2 id="index-title" data-scramble>The index.</h2>
+          <p>Five lines, one drop</p>
+        </div>
+        <div class="index-grid">
+          <div class="index-row"><span class="n">01</span><span class="t"><a href="shop.html#drop" data-cursor="Shop">HUKUM tee</a></span><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+          <div class="index-row"><span class="n">02</span><span class="t"><a href="shop.html#range" data-cursor="Shop">Outerwear</a></span><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+          <div class="index-row"><span class="n">03</span><span class="t"><a href="shop.html#range" data-cursor="Shop">Tees</a></span><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+          <div class="index-row"><span class="n">04</span><span class="t"><a href="shop.html#range" data-cursor="Shop">Bottoms</a></span><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+          <div class="index-row"><span class="n">05</span><span class="t"><a href="shop.html#range" data-cursor="Shop">Accessories</a></span><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+          <div class="index-row"><span class="n">06</span><span class="t"><a href="#stories" data-cursor="Drag">The ring</a></span><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+        </div>
+      </section>
+
+      <!-- THE COUNT -->
+      <div class="count-strip" aria-label="AFIELD in numbers">
+        <div class="count-cell"><b data-count="5" data-pad="2">05</b><span>Pieces in the range</span></div>
+        <div class="count-cell"><b data-count="3" data-pad="2">03</b><span>HUKUM colourways</span></div>
+        <div class="count-cell"><b data-count="9" data-pad="2">09</b><span>Currencies priced</span></div>
+        <div class="count-cell"><b data-count="20000" data-pad="5">20000</b><span>Seats at the O2</span></div>
+      </div>
+
       <!-- STORIES: draggable ring -->
       <section class="stories" id="stories" aria-labelledby="stories-title">
-        <div class="ring-stage" role="group" aria-label="Portraits. Drag, or use the arrow buttons, to turn the ring.">
+        <div class="ring-stage" data-cursor="Drag" role="group" aria-label="Portraits. Drag, or use the arrow buttons, to turn the ring.">
           <div class="ring">
             <img src="assets/ring-1.webp" width="660" height="880" loading="lazy" draggable="false" alt="Person in white sunglasses with a jacket over one shoulder">
             <img src="assets/ring-2.webp" width="660" height="880" loading="lazy" draggable="false" alt="Man in a cap and a pale puffer jacket">
@@ -140,6 +199,25 @@
         </div>
       </section>
 
+
+      <!-- THE ARCHIVE: moves sideways as the page scrolls. The overflow is kept inside the
+           section, so the document itself never gains a horizontal scrollbar. -->
+      <section class="archive" aria-labelledby="archive-title">
+        <div class="archive-head">
+          <h2 id="archive-title" data-scramble>The archive.</h2>
+          <p>Scroll &mdash; it moves</p>
+        </div>
+        <div class="archive-track">
+          <figure class="archive-card"><img src="assets/ring-1.webp" width="660" height="880" loading="lazy" alt="Person in white sunglasses with a jacket over one shoulder"><figcaption><span>Look 01</span><b>AF-03</b></figcaption></figure>
+          <figure class="archive-card"><img src="assets/ring-5.webp" width="660" height="880" loading="lazy" alt="Man in black mid-stride against a pale wall"><figcaption><span>Look 02</span><b>AF-02</b></figcaption></figure>
+          <figure class="archive-card"><img src="assets/ring-3.webp" width="660" height="880" loading="lazy" alt="Person with cropped blonde hair in a puffer and long black skirt"><figcaption><span>Look 03</span><b>AF-01</b></figcaption></figure>
+          <figure class="archive-card"><img src="assets/ring-7.webp" width="660" height="880" loading="lazy" alt="Man in a black overshirt and cap, seen from above"><figcaption><span>Look 04</span><b>AF-05</b></figcaption></figure>
+          <figure class="archive-card"><img src="assets/ring-2.webp" width="660" height="880" loading="lazy" alt="Man in a cap and a pale puffer jacket"><figcaption><span>Look 05</span><b>AF-04</b></figcaption></figure>
+          <figure class="archive-card"><img src="assets/ring-6.webp" width="660" height="880" loading="lazy" alt="Man in round sunglasses resting his chin on his hand"><figcaption><span>Look 06</span><b>AF-03</b></figcaption></figure>
+          <figure class="archive-card"><img src="assets/ring-8.webp" width="660" height="880" loading="lazy" alt="Blonde person in sunglasses and a leather jacket, crouching"><figcaption><span>Look 07</span><b>AF-01</b></figcaption></figure>
+        </div>
+      </section>
+
       <!-- MANIFESTO: halftone on orange, weight follows scroll -->
       <section class="manifesto" id="about" aria-labelledby="about-title">
         <img class="manifesto-figure" data-depth=".06" src="assets/halftone.webp" width="954" height="1500" loading="lazy" alt="Halftone portrait of a man in round sunglasses and a leather jacket">
@@ -151,6 +229,64 @@
         </h2>
         <p class="manifesto-copy">Afield means away from familiar surroundings. We believe the things you carry, your roots, your ideas, your perspective, are what make the journey yours. Crafted in Japan. Worn everywhere.</p>
       </section>
+
+
+      <!-- THE SPEC SHEET: the densest thing here, and deliberately so -->
+      <section class="spec" aria-labelledby="spec-title">
+        <div class="spec-top">
+          <h2 id="spec-title">Everything<br>we can <em>tell you.</em></h2>
+          <p>No story about heritage. Weights, widths, seams and where it was made. If a detail is still a placeholder it says so, because a spec sheet that guesses is worse than no spec sheet.</p>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-col">
+            <h3>Cloth</h3>
+            <dl>
+              <dt>Body</dt><dd>240 gsm</dd>
+              <dt>Fibre</dt><dd>100% cotton</dd>
+              <dt>Knit</dt><dd>Carded ring-spun</dd>
+              <dt>Finish</dt><dd>Enzyme washed</dd>
+              <dt>Shrinkage</dt><dd>&lt; 3%</dd>
+            </dl>
+          </div>
+          <div class="spec-col">
+            <h3>Construction</h3>
+            <dl>
+              <dt>Shoulder</dt><dd>Dropped</dd>
+              <dt>Neck</dt><dd>Ribbed 2x1</dd>
+              <dt>Seams</dt><dd>Twin needle</dd>
+              <dt>Side</dt><dd>Tubular</dd>
+              <dt>Print</dt><dd>Water based</dd>
+            </dl>
+          </div>
+          <div class="spec-col">
+            <h3>The drop</h3>
+            <dl>
+              <dt>Date</dt><dd>15.01.2027</dd>
+              <dt>Venue</dt><dd>The O2</dd>
+              <dt>City</dt><dd>London SE10</dd>
+              <dt>Doors</dt><dd>18:30</dd>
+              <dt>Run</dt><dd>Limited</dd>
+            </dl>
+          </div>
+          <div class="spec-col">
+            <h3>Origin</h3>
+            <dl>
+              <dt>Designed</dt><dd>London</dd>
+              <dt>Made</dt><dd>Japan</dd>
+              <dt>Ships from</dt><dd>UK</dd>
+              <dt>Returns</dt><dd>[NEEDS]</dd>
+              <dt>Tax</dt><dd>[NEEDS]</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- THE PULL QUOTE -->
+      <figure class="pull">
+        <p class="pull-ghost" aria-hidden="true">AF</p>
+        <blockquote>Away from <em>familiar</em> surroundings.</blockquote>
+        <figcaption>Afield &middot; definition &middot; adverb</figcaption>
+      </figure>
 
       <!-- CLOSING -->
       <section class="closing" aria-labelledby="closing-title">
