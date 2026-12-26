@@ -394,7 +394,10 @@ if (checkout) {
           'and nothing here can confirm it did. [NEEDS: the order and verify endpoints in pay.js before launch.]';
       } else {
         payBox.dataset.pay = payVerified() ? 'ready' : 'test';
-        reason = payVerified() ? '' : 'Test mode: Razorpay opens and accepts test cards, but no money moves and no order is recorded server-side.';
+        reason = payVerified() ? ''
+          : 'Test mode, on Razorpay’s public demo key: the window opens for real and accepts test cards and test UPI, '
+            + 'but no money moves, nothing reaches AFIELD, and no order is recorded server-side. '
+            + '[NEEDS: AFIELD’s own key in pay.js.]';
       }
       payNote.textContent = reason;
       payNote.hidden = !reason;

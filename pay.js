@@ -24,10 +24,17 @@ const RAZORPAY = {
      ever pasted into this file it is public, and must be regenerated.]
 
      A Key ID is not a secret — it is sent to the browser by every Razorpay site — so it
-     can also be supplied without editing this file, which is how you try the real flow
-     before committing a key: add ?rzp_key=rzp_test_… to the checkout URL once, and it is
-     remembered for this browser. `afield-rzp-key` in localStorage clears it. */
-  keyId: '',
+     can also be supplied without editing this file: add ?rzp_key=rzp_test_… to the
+     checkout URL once, and it is remembered for this browser. `afield-rzp-key` in
+     localStorage clears it.
+
+     What is set below is Razorpay's OWN published demo key, the one in their docs. It is
+     here so the flow works the moment the page is opened, with no setup: the modal opens
+     for real, test cards and test UPI are accepted, and a payment completes. It is not
+     AFIELD's account, so nothing it accepts belongs to AFIELD and no money of any kind
+     moves. [NEEDS: replace with AFIELD's own rzp_test_ key, and then the live key, before
+     this is anything more than a demonstration.] */
+  keyId: 'rzp_test_1DP5mmOlF5G5ag',
 
   /* [NEEDS: POST {amount, currency, receipt, notes} → {id, amount, currency}.
      Creates a Razorpay Order with the secret key. Leave empty and checkout falls back to

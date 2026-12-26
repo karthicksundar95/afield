@@ -347,6 +347,10 @@ async function product() {
     (await p.locator('input[autocomplete^="cc-"], input[name*="card" i]').count()) === 0);
   // The gate warns, it does not block: the whole flow must be walkable so that only the
   // last step, the one needing a merchant account, is the one that fails.
+  // Out of the box a demo key is set, so the flow works on first open with no setup.
+  check('a key is set out of the box', (await p.evaluate(() => payMode())) === 'test');
+  // Cleared, the button still opens Razorpay — the gate warns, it never blocks.
+  await p.evaluate(() => { RAZORPAY.keyId = ''; localStorage.removeItem('afield-rzp-key'); dispatchEvent(new Event('afield:country')); });
   check('payment stays pressable with no key set',
     !(await p.$eval('.pay-button', (b) => b.disabled)) && await p.$eval('.pay', (e) => e.dataset.pay === 'off'));
   check('and it says what will happen', /refuse the key/.test(await p.textContent('.pay-note')));
@@ -361,6 +365,9 @@ async function product() {
       && !document.querySelector('.pay-button').disabled));
   check('test mode is labelled', (await p.textContent('.pay-badge')).includes('test'));
   check('test mode says no money moves', /no money moves/.test(await p.textContent('.pay-note')));
+  // and, with the shipped default, whose key is being used
+  await p.evaluate(() => { RAZORPAY.keyId = 'rzp_test_1DP5mmOlF5G5ag'; dispatchEvent(new Event('afield:country')); });
+  check('the note says whose key it is', /demo key/.test(await p.textContent('.pay-note')));
   // a live key with no server to verify against is the loudest warning there is
   await p.evaluate(() => { RAZORPAY.keyId = 'rzp_live_probe'; dispatchEvent(new Event('afield:country')); });
   check('a live key without verification is warned about',
@@ -369,10 +376,12 @@ async function product() {
   await p.evaluate(() => { RAZORPAY.keyId = ''; localStorage.removeItem('afield-rzp-key'); });
   check('no key means no key', (await p.evaluate(() => payMode())) === 'off');
   await p.goto(p.url().split('?')[0] + '?rzp_key=rzp_test_fromurl');
+  await p.waitForTimeout(100);
+  await p.evaluate(() => { RAZORPAY.keyId = ''; });   // the file's own key would win otherwise
   await p.waitForTimeout(300);
-  check('a key in the URL is picked up', (await p.evaluate(() => payMode())) === 'test');
+  check('a key in the URL is picked up', (await p.evaluate(() => payKey())) === 'rzp_test_fromurl');
   check('and remembered for next time',
-    (await p.evaluate(() => localStorage.getItem('afield-rzp-key'))) === 'rzp_test_fromurl');
+    (await p.evaluate(() => { RAZORPAY.keyId = ''; return localStorage.getItem('afield-rzp-key'); })) === 'rzp_test_fromurl');
   await p.evaluate(() => { localStorage.removeItem('afield-rzp-key'); });
   await p.goto(p.url().split('?')[0]);
   await p.waitForTimeout(300);
