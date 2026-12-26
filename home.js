@@ -88,3 +88,121 @@ if (lines.length) {
   addEventListener('afield:scroll', weigh);
   weigh();
 }
+
+
+/* ── The headline weight wave ───────────────────────────────────────────────────────
+   Letters widen and brighten as the pointer passes them. The hard part is that fit()
+   has already set each line's width axis so the words span the measure exactly — and
+   for the big line that axis is 62, the narrowest the font goes. There is nothing left
+   to borrow, so the swell can only make the line WIDER, and a line that grows past its
+   measure collides with the page edge.
+
+   So each line is measured after it is painted and the wave is governed down until it
+   fits — see paint(). The big line has room for a large swell; the lower one has almost
+   none and settles on a small one. Same code, two very different amplitudes, and no
+   magic number in either.
+
+   The entrance animates font-weight, and font-variation-settings would outrank it, so
+   the letters stay inert until `.wave` goes on. */
+const heroTitle = $('.hero-title');
+if (heroTitle && !calm.matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const words = $$('.line > span', heroTitle);
+  // one span per letter; the gaps between words are flex gaps, so nothing to split there
+  const letters = words.flatMap((word) => {
+    word.replaceChildren(...[...word.textContent].map((ch) => {
+      const i = document.createElement('i');
+      i.className = 'ltr';
+      i.textContent = ch;
+      return i;
+    }));
+    return [...word.children].map((el) => ({ el, word, line: word.parentElement }));
+  });
+  const lines = [...new Set(letters.map((l) => l.line))];
+
+  const SIGMA = 210;      // px: how wide the swell is
+  const AMP = 90;         // width-axis units at the peak, before the line's budget cuts it
+  const DIM = 0.32;       // how far the untouched letters fall back
+  let aimX = null, aimY = null, running = false;
+  const cur = letters.map(() => 0);
+  const tgt = letters.map(() => 0);
+  const info = new Map();  // line → { base, letters }
+  const gov = new Map();   // line → how much of the wave it can currently afford
+
+  const widthOf = (line) => [...line.children].reduce((n, w) => n + w.getBoundingClientRect().width, 0);
+
+  /* Read where every letter sits and what the fitted base is. How much the line is
+     ALLOWED to swell is not calculated — see the governor in paint(). */
+  const calibrate = () => {
+    for (const line of lines) {
+      info.set(line, { base: parseFloat(getComputedStyle(line).fontStretch) || 100,
+                       letters: letters.filter((l) => l.line === line) });
+      gov.set(line, 1);
+    }
+    letters.forEach((l) => {
+      const r = l.el.getBoundingClientRect();
+      l.cx = r.left + r.width / 2;
+      l.cy = r.top + r.height / 2;
+    });
+  };
+
+  /* The governor. The width axis is not linear in pixels, and at the narrow end it is
+     not even close, so predicting the cost of a swell from a sample is guesswork that
+     was out by a factor of two. Instead the line is measured after it is painted: if it
+     has outgrown its measure the whole wave on that line is scaled back, and when there
+     is room again it is let out. It converges in a few frames, and it cannot be wrong
+     about the one thing that matters — whether the headline fits. */
+  const paint = () => {
+    let moving = false;
+    letters.forEach((l, i) => {
+      cur[i] += (tgt[i] - cur[i]) * 0.17;
+      if (Math.abs(tgt[i] - cur[i]) > 0.01) moving = true;
+      const { base } = info.get(l.line);
+      l.el.style.setProperty('--w', clamp(base + cur[i] * gov.get(l.line), 62, 125).toFixed(1));
+      // ink tracks the swell, so the lit letters read as nearer
+      l.el.style.setProperty('--o', (1 - DIM + DIM * clamp(cur[i] / 30, 0, 1)).toFixed(3));
+    });
+    for (const line of lines) {
+      const room = line.clientWidth * 0.99;
+      const w = widthOf(line);
+      const g = gov.get(line);
+      if (w > room) { gov.set(line, Math.max(0.04, g * (room / w) * 0.97)); moving = true; }
+      else if (g < 1 && w < room * 0.97) { gov.set(line, Math.min(1, g * 1.04)); moving = true; }
+    }
+    running = moving;
+    if (moving) requestAnimationFrame(paint);
+  };
+
+  const wake = () => { if (!running) { running = true; requestAnimationFrame(paint); } };
+
+  /* A gaussian under the pointer, then each line scaled to the budget calibrate() found.
+     The vertical term is squashed, so running along a line keeps the swell with you
+     rather than dropping it the moment the pointer strays off the cap height. */
+  const aimAt = (x, y) => {
+    for (const line of lines) {
+      const { base, letters: ls } = info.get(line);
+      const headroom = Math.min(AMP, 125 - base);
+      ls.forEach((l) => {
+        const g = x === null ? 0
+          : Math.exp(-(((l.cx - x) ** 2 + ((l.cy - y) * 0.55) ** 2) / (SIGMA * SIGMA)));
+        tgt[letters.indexOf(l)] = Math.min(AMP * g, headroom);
+      });
+    }
+    wake();
+  };
+
+  const hero = heroTitle.closest('section');
+  hero.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    aimX = e.clientX; aimY = e.clientY;
+    aimAt(aimX, aimY);
+  });
+  hero.addEventListener('pointerleave', () => { aimX = aimY = null; aimAt(null, null); });
+  addEventListener('resize', () => { calibrate(); if (aimX !== null) aimAt(aimX, aimY); });
+  // the page scrolls under a still hero, so only the vertical positions go stale
+  addEventListener('afield:scroll', () => {
+    letters.forEach((l) => { l.cy = l.el.getBoundingClientRect().top + l.el.offsetHeight / 2; });
+  });
+
+  const arm = () => { calibrate(); heroTitle.classList.add('wave'); };
+  document.fonts.ready.then(() => setTimeout(arm, 1500));
+}

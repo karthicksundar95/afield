@@ -13,6 +13,8 @@
 | Technique | Where |
 |---|---|
 | Kinetic type, variable font, stagger | Hero lines enter in sequence and gain weight; manifesto weight follows scroll |
+| The weight wave | Pointer-driven. The hero headline is split per letter and the ones under the cursor widen on Archivo's `wdth` axis and brighten, while the rest hold the fitted base and dim — a swell of mass that follows your hand. `fit()` has already pinned the big line to 62, the narrowest the font goes, so there is nothing to borrow and the wave can only widen; each line is therefore measured after it is painted and governed down until it fits, rather than having its cost predicted. The axis is not linear in pixels and a predicted budget was out by a factor of two. Inert until the entrance ends, because `rise` animates `font-weight` and `font-variation-settings` would silently outrank it |
+| Pointer parallax | The same `data-depth` values that drive the scroll parallax also answer the mouse, lerped toward it so the stack glides. Mouse only (`hover: hover and pointer: fine`): driven off a tap, the hero would jump sideways under the thumb |
 | Mesh gradient, noise grain | Glow behind the hero and closing figures; grain prevents banding |
 | Colour-reactive light | The drop banner's room takes the colourway it is showing, eased through `@property` custom properties |
 | A film with no frame | The clip fades out over black and nothing else. Its own four edges are nearly black, so there is nothing for the feather to reveal; the drop's colour lives over behind the headline, cut off well before the figure. Anything lit behind the clip hands the rectangle straight back |

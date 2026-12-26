@@ -6,7 +6,7 @@
 .line { position: absolute; left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; white-space: nowrap; }
 .line-back { z-index: 1; top: 13svh; font-size: min(25vw, 45svh); font-stretch: 62%; margin-inline: -.045em; }
 .line-front { z-index: 3; bottom: 128px; font-size: min(15.5vw, 27svh); }
-.line span { display: block; }
+.line > span { display: block; }
 .hero-figure {
   position: absolute; z-index: 2; left: 62%; bottom: -26svh; height: 112svh; width: auto; max-width: none;
   translate: -50% 0;
@@ -19,11 +19,27 @@
   position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 32px;
   display: flex; align-items: end; justify-content: space-between; gap: 24px;
 }
-.js .line span { animation: rise 1.1s var(--out) both; }
-.js .line-back span:last-child { animation-delay: .09s; }
-.js .line-front span:first-child { animation-delay: .24s; }
-.js .line-front span:last-child { animation-delay: .33s; }
+.js .line > span { animation: rise 1.1s var(--out) both; }
+.js .line-back > span:last-child { animation-delay: .09s; }
+.js .line-front > span:first-child { animation-delay: .24s; }
+.js .line-front > span:last-child { animation-delay: .33s; }
 .js .hero-figure { animation: figure-in 1.5s var(--out) both .08s; }
+/* ── The weight wave ────────────────────────────────────────────────────────────────
+   Archivo is a variable font and nothing here was using its width axis for anything but
+   fitting. As the pointer travels the headline, the letters it passes widen and brighten
+   and the ones it has left narrow and dim, so a swell of mass follows your hand across
+   the word. The letters do not move; they gain and lose body, which is the thing a
+   variable font can do that a static one cannot fake.
+
+   `--w` is the width axis, `--o` the ink. Both are written per letter from JS every
+   frame, so there is no transition here: easing it twice would lag behind the pointer. */
+/* font-style: normal because these are <i> elements, in keeping with the closing mark —
+   and Archivo ships no italic, so a browser left to itself synthesises an oblique. */
+.hero-title .ltr { font-style: normal; font-variation-settings: 'wdth' var(--w); color: rgb(249 249 249 / var(--o, 1)); }
+/* Until the entrance has finished the letters must stay out of it: `rise` animates
+   font-weight, and font-variation-settings would silently outrank it. */
+.hero-title:not(.wave) .ltr { font-variation-settings: normal; color: inherit; }
+
 @keyframes rise { from { clip-path: inset(0 -5% 100%); transform: translateY(45%); font-weight: 200; } to { clip-path: inset(-20% -5% -20%); transform: none; font-weight: 900; } }
 @keyframes figure-in { from { opacity: 0; scale: 1.06; } to { opacity: 1; scale: 1; } }
 

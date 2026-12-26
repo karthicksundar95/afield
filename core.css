@@ -166,7 +166,10 @@ svg { width: 16px; height: 16px; flex: none; }
 .js .reveal { clip-path: inset(0 0 100%); transform: translateY(35%); transition: clip-path 1.1s var(--out), transform 1.1s var(--out); }
 .js .in > .reveal { clip-path: inset(-10% -5% -15%); transform: none; }
 .probe { visibility: hidden; }
-.probe span { animation: none !important; }
+.probe > span { animation: none !important; }
+/* The measuring copy must be measured at the line's own width, not at whatever the
+   pointer last left the letters on, or every fit would chase the mouse. */
+.probe .ltr { font-variation-settings: normal !important; }
 
 /* ── Size picker, shared by the quick view and the product page ── */
 .sizes { margin: 28px 0; padding: 0; border: 0; }

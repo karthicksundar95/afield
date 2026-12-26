@@ -90,6 +90,54 @@ watch();
 const layers = () => $$('[data-depth]').map((el) => ({ el, depth: Number(el.dataset.depth), host: el.closest('section') })).filter((l) => l.host);
 let depthLayers = layers();
 let queued = false;
+
+/* ── Pointer parallax ───────────────────────────────────────────────────────────────
+   The same depths that drive the scroll parallax also answer the mouse, so the layers
+   of a section separate as you move across it rather than only as you scroll past it.
+   One number per section, -1 to 1 on each axis, lerped toward the pointer so the stack
+   glides instead of snapping to every event.
+
+   Only where there is a real pointer: on a touch screen `hover` reports none, and
+   driving this off a tap would jump the whole hero sideways under the thumb. ── */
+const fine = matchMedia('(hover: hover) and (pointer: fine)');
+const aim = new Map();            // section → { x, y, tx, ty } current and target
+let gliding = false;
+const PULL = 190;                 // px of travel at depth 1, at the edge of a section. The
+                                  // depths are small (.1, -.12), so this reads as 20px or so.
+
+function glide() {
+  let moving = false;
+  for (const a of aim.values()) {
+    a.x += (a.tx - a.x) * 0.08;
+    a.y += (a.ty - a.y) * 0.08;
+    if (Math.abs(a.tx - a.x) > 0.001 || Math.abs(a.ty - a.y) > 0.001) moving = true;
+  }
+  onScroll();
+  gliding = moving;
+  if (moving) requestAnimationFrame(glide);
+}
+const startGlide = () => { if (!gliding) { gliding = true; requestAnimationFrame(glide); } };
+
+if (fine.matches) {
+  for (const host of new Set(depthLayers.map((l) => l.host))) {
+    aim.set(host, { x: 0, y: 0, tx: 0, ty: 0 });
+    host.addEventListener('pointermove', (e) => {
+      if (calm.matches || e.pointerType !== 'mouse') return;
+      const r = host.getBoundingClientRect();
+      const a = aim.get(host);
+      a.tx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
+      a.ty = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
+      startGlide();
+    });
+    // back to rest on the way out, rather than frozen wherever the pointer left
+    host.addEventListener('pointerleave', () => {
+      const a = aim.get(host);
+      a.tx = a.ty = 0;
+      startGlide();
+    });
+  }
+}
+
 function onScroll() {
   queued = false;
   if (calm.matches) return;
@@ -99,7 +147,10 @@ function onScroll() {
     if (r.bottom < -100 || r.top > vh + 100) continue;
     // a section at the top of the page starts at rest; the others rest when centred
     const offset = host.offsetTop < 10 ? -r.top : vh / 2 - (r.top + r.height / 2);
-    el.style.transform = `translate3d(0, ${(offset * -depth).toFixed(1)}px, 0)`;
+    const a = aim.get(host);
+    const px = a ? a.x * depth * PULL : 0;
+    const py = a ? a.y * depth * PULL : 0;
+    el.style.transform = `translate3d(${px.toFixed(1)}px, ${(offset * -depth + py).toFixed(1)}px, 0)`;
   }
   dispatchEvent(new Event('afield:scroll'));
 }

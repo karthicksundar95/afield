@@ -58,6 +58,60 @@ async function home() {
     return a.bottom > b.top + 4 || c.bottom > a.top;
   });
   check('home hero layers do not collide', !clash);
+
+  /* ── The hero answers the pointer ───────────────────────────────────────────────────
+     Two effects, and the thing worth guarding on both is not that they happen but that
+     they stay inside their lane: the headline must never outgrow its measure, and the
+     parallax must come back to rest. ── */
+  await p.waitForTimeout(1700);                       // the entrance holds the letters inert
+  check('the headline is split into letters',
+    (await p.locator('.hero-title .ltr').count()) > 10
+    && await p.$eval('.hero-title', (e) => e.classList.contains('wave')));
+  check('letters are not synthesised into an oblique',
+    await p.$eval('.hero-title .ltr', (e) => getComputedStyle(e).fontStyle === 'normal'));
+
+  // Before the first pointermove --w is unset, and the rule falls back to the line's own
+  // fitted font-stretch. That is correct, not a gap: the wave costs nothing until used.
+  const atRest = await p.$$eval('.line-back .ltr',
+    (ls) => ls.map((e) => parseFloat(getComputedStyle(e).getPropertyValue('--w'))
+      || parseFloat(getComputedStyle(e.closest('.line')).fontStretch)));
+  await p.mouse.move(300, 250);
+  await p.waitForTimeout(600);
+  const swell = await p.evaluate(() => {
+    const l = document.querySelector('.line-back');
+    const w = [...l.querySelectorAll('.ltr')].map((e) => parseFloat(getComputedStyle(e).getPropertyValue('--w')));
+    const ink = [...l.querySelectorAll('.ltr')].map((e) => parseFloat(getComputedStyle(e).getPropertyValue('--o')));
+    return { w, ink, over: l.scrollWidth - l.clientWidth,
+             total: [...l.children].reduce((n, x) => n + x.getBoundingClientRect().width, 0),
+             room: l.clientWidth };
+  });
+  // the letters nearest the pointer gain body, the far ones keep the fitted base
+  check('letters swell under the pointer', swell.w[0] > atRest[0] + 20 && swell.w[0] > swell.w.at(-1) + 20,
+    JSON.stringify(swell.w));
+  check('and the far letters dim back', swell.ink[0] > swell.ink.at(-1) + 0.15, JSON.stringify(swell.ink));
+  // the governor's whole job: fit() set this line to the narrowest the font goes, so the
+  // wave can only widen it, and a headline that outgrows its measure hits the page edge
+  check('the swollen headline still fits its measure', swell.over <= 0 && swell.total <= swell.room,
+    JSON.stringify({ over: swell.over, total: Math.round(swell.total), room: swell.room }));
+
+  // the depth layers answer the pointer as well as the scroll, and both must return
+  const shifted = await p.evaluate(() => ({
+    heat: document.querySelector('.heat').style.transform,
+    fig: document.querySelector('.hero-figure').style.transform,
+  }));
+  const xOf = (t) => Number(/translate3d\(([-\d.]+)px/.exec(t)?.[1] ?? 0);
+  check('pointer parallax separates the layers',
+    Math.abs(xOf(shifted.heat)) > 3 && Math.sign(xOf(shifted.heat)) === -Math.sign(xOf(shifted.fig)),
+    JSON.stringify(shifted));
+  await p.mouse.move(720, 1400);                      // out of the hero
+  check('and the layers come back to rest',
+    await settles(p, () => {
+      const m = /translate3d\(([-\d.]+)px/.exec(document.querySelector('.heat').style.transform);
+      return m && Math.abs(Number(m[1])) < 1;
+    }), 'the glow never settled');
+  check('and so do the letters',
+    await settles(p, () => [...document.querySelectorAll('.line-back .ltr')]
+      .every((e) => parseFloat(getComputedStyle(e).getPropertyValue('--w')) < 70)));
   const spin = () => p.$eval('.ring', (r) => parseFloat(r.style.getPropertyValue('--spin')));
   await p.$eval('.ring-stage', (e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await p.waitForTimeout(400);
