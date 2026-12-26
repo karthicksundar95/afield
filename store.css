@@ -96,8 +96,9 @@
    Depth is carried by scale, brightness and blur with a little rotateY banking, because a
    flat cut-out turned properly edge-on has no width left and would vanish twice a lap.
    The ease decelerates hard, so the laps are a blur and the arrival is slow. The whole
-   entry is half a second: the spiral is the flourish, the stillness afterwards is the
-   point, and every millisecond saved here is one the tee spends held at the centre.
+   entry is a fifth of a second: the spiral is a flourish you half-catch, the stillness
+   afterwards is the point, and every millisecond saved here is one the tee spends held
+   at the centre.
 
    Three states, not one loop: swirl-in holds its last frame; swirl-out runs only when the
    next colour arrives. The direction alternates (--dir), so two colours in a row never
@@ -130,9 +131,9 @@
   filter: blur(34px);
 }
 
-.drop-swirl.is-in img { animation: swirl-in .5s cubic-bezier(.14, .68, .18, 1) forwards; }
+.drop-swirl.is-in img { animation: swirl-in .2s cubic-bezier(.1, .74, .16, 1) forwards; }
 .drop-swirl.is-in .drop-swirl-glow {
-  animation: halo .5s ease-out forwards, breathe 5.5s .6s ease-in-out infinite;
+  animation: halo .2s ease-out forwards, breathe 5.5s .3s ease-in-out infinite;
 }
 /* Listed after, so adding is-out wins the cascade without is-in having to come off —
    taking it off first would drop the forwards fill and flash the garment away. */
