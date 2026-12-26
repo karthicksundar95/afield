@@ -95,7 +95,9 @@
    so it reads as something being drawn in rather than something going round and round.
    Depth is carried by scale, brightness and blur with a little rotateY banking, because a
    flat cut-out turned properly edge-on has no width left and would vanish twice a lap.
-   The ease decelerates hard, so the laps are quick and the arrival is slow.
+   The ease decelerates hard, so the laps are a blur and the arrival is slow. The whole
+   entry is half a second: the spiral is the flourish, the stillness afterwards is the
+   point, and every millisecond saved here is one the tee spends held at the centre.
 
    Three states, not one loop: swirl-in holds its last frame; swirl-out runs only when the
    next colour arrives. The direction alternates (--dir), so two colours in a row never
@@ -128,14 +130,14 @@
   filter: blur(34px);
 }
 
-.drop-swirl.is-in img { animation: swirl-in .92s cubic-bezier(.16, .62, .2, 1) forwards; }
+.drop-swirl.is-in img { animation: swirl-in .5s cubic-bezier(.14, .68, .18, 1) forwards; }
 .drop-swirl.is-in .drop-swirl-glow {
-  animation: halo .92s ease-out forwards, breathe 5.5s 1s ease-in-out infinite;
+  animation: halo .5s ease-out forwards, breathe 5.5s .6s ease-in-out infinite;
 }
 /* Listed after, so adding is-out wins the cascade without is-in having to come off —
    taking it off first would drop the forwards fill and flash the garment away. */
-.drop-swirl.is-out img { animation: swirl-out .34s cubic-bezier(.55, 0, .78, .3) forwards; }
-.drop-swirl.is-out .drop-swirl-glow { animation: halo-out .26s linear forwards; }
+.drop-swirl.is-out img { animation: swirl-out .22s cubic-bezier(.55, 0, .78, .3) forwards; }
+.drop-swirl.is-out .drop-swirl-glow { animation: halo-out .18s linear forwards; }
 
 @keyframes swirl-in {
   /* far out to one side, small, soft and already banking into the turn */
